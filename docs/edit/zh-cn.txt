@@ -6,7 +6,7 @@ Under Cover Carry
 mods/UnderCoverCarry.zh-cn.txt
 使用服装模组时，在 [Clothing.Addons] 中添加物品栏中服装的哈希值。类型与版型必须符合 INI 文件的要求。短款和无袖上衣不符合要求。
 安装
-备份存档并关闭游戏。安装 VISE 和 ViceHook 后，将编译包 (out) 中的 mods 复制到 vodka.exe 所在的目录。仅下载源码 ZIP 无法运行。
+备份存档并关闭游戏。安装 VISE 和 ViceHook 后，将编译包 (ZIP) 中的 mods 复制到 vodka.exe 所在的目录。仅下载源码 ZIP 无法运行。
 操作
 按住 Tab 或 LB/L1，选中自己拥有的长枪。按 Q 或 E（AZERTY 键盘为 A 或 E），也可按方向键左或右。再按一次即可取消。松开武器轮按钮确认。重复操作即可取回。 带斜线的眼睛代表隐藏的武器。拾取的武器若没有匹配的所有权标识则无法隐藏。请穿上可识别的夹克、大衣或连帽衫。切换角色、存档或卸载前请取回武器。
 语言

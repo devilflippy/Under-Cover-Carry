@@ -6,7 +6,7 @@ Podano wartości domyślne. 1 włącza, 0 wyłącza. Po edycji uruchom grę pono
 mods/UnderCoverCarry.pl.txt
 Dla modów odzieży wpisz hash przedmiotu z ekwipunku w [Clothing.Addons]. Wybierz typ i krój dopuszczony w INI. Krótkie ubrania i stroje bez rękawów są wykluczone.
 Instalacja
-Zrób kopię zapisu i zamknij grę. Po instalacji VISE i ViceHook skopiuj mods ze skompilowanego pakietu (out) obok vodka.exe. Sam plik ZIP ze źródłami nie wystarczy.
+Zrób kopię zapisu i zamknij grę. Po instalacji VISE i ViceHook skopiuj mods ze skompilowanego pakietu (ZIP) obok vodka.exe. Sam plik ZIP ze źródłami nie wystarczy.
 Sterowanie
 Przytrzymaj Tab lub LB/L1 i wskaż własną broń długą. Naciśnij Q lub E (A lub E na AZERTY) albo lewo lub prawo na krzyżaku. Ponowne naciśnięcie anuluje wybór. Puść przycisk koła, aby zatwierdzić. Powtórz, aby odzyskać broń. Przekreślone oko oznacza ukrytą broń. Znaleziona broń bez zgodnego identyfikatora własności jest wykluczona. Załóż rozpoznawaną kurtkę, płaszcz lub bluzę z kapturem. Wyjmij broń przed zmianą postaci, zapisem lub usunięciem moda.
 Język

@@ -73,7 +73,7 @@ def build(path):
     def header(n):
         rect(0, 0, W, 114, INK)
         rect(0, 0, 8, 114, accent)
-        put(42, 33, "GTA VI    /    1.0.0 RC", "Bold", 10, accent)
+        put(42, 33, "GTA VI    /    1.0.0", "Bold", 10, accent)
         put(W-42, 33, lang, body, 11, PAPER, True)
         put(40, 76, title, "Bold", 31, PAPER)
         put(42, 99, label if n == 1 else settings, body, 12, PAPER)

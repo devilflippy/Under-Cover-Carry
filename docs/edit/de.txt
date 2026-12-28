@@ -6,7 +6,7 @@ Angezeigt sind die Standardwerte. 1 schaltet ein, 0 aus. Nach Änderungen neu st
 mods/UnderCoverCarry.de.txt
 Bei Kleidungsmods den Hash des Inventargegenstands unter [Clothing.Addons] eintragen. Typ und Schnitt müssen in der INI-Datei zugelassen sein. Kurze und ärmellose Oberteile sind ausgeschlossen.
 Installation
-Spielstand sichern und Spiel schließen. Nach der Installation von VISE und ViceHook mods aus dem kompilierten Paket (out) neben vodka.exe kopieren. Das Quellcode-ZIP allein reicht nicht aus.
+Spielstand sichern und Spiel schließen. Nach der Installation von VISE und ViceHook mods aus dem kompilierten Paket (ZIP) neben vodka.exe kopieren. Das Quellcode-ZIP allein reicht nicht aus.
 Steuerung
 Tab oder LB/L1 halten und eine eigene Langwaffe markieren. Q oder E (AZERTY A oder E) oder links oder rechts auf dem Steuerkreuz drücken. Erneutes Drücken bricht ab. Zum Bestätigen das Rad loslassen. Zum Zurückholen wiederholen. Das durchgestrichene Auge zeigt eine verborgene Waffe an. Gefundene Waffen ohne passende Eigentums-ID sind ausgeschlossen. Eine erkannte Jacke, ein Mantel oder ein Hoodie ist nötig. Vor Figurenwechsel, Speichern oder Deinstallation die Waffe zurückholen.
 Sprache

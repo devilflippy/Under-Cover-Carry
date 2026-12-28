@@ -6,7 +6,7 @@ Valores predeterminados. Usa 1 para activar y 0 para desactivar. Reinicia tras l
 mods/UnderCoverCarry.es.txt
 Para mods de ropa, añade el hash del artículo del inventario en [Clothing.Addons]. Usa un tipo y un corte admitidos en el INI. Se excluyen prendas cortas o sin mangas.
 Instalación
-Haz una copia de la partida y cierra el juego. Con VISE y ViceHook instalados, copia mods del paquete compilado (out) junto a vodka.exe. El ZIP del código fuente por sí solo no basta.
+Haz una copia de la partida y cierra el juego. Con VISE y ViceHook instalados, copia mods del paquete compilado (ZIP) junto a vodka.exe. El ZIP del código fuente por sí solo no basta.
 Controles
 Mantén Tab o LB/L1 y señala un arma larga en propiedad. Pulsa Q o E (A o E en AZERTY) o izquierda o derecha en la cruceta. Pulsa otra vez para cancelar. Suelta el botón de la rueda para confirmar. Repite para recuperar el arma. El ojo tachado indica un arma oculta. Se excluyen las armas recogidas sin identificador de propiedad coincidente. Ponte una chaqueta, abrigo o sudadera con capucha reconocidos. Recupera el arma antes de cambiar de personaje, guardar o desinstalar.
 Idioma

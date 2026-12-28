@@ -6,11 +6,13 @@ Conceal an owned long gun from the weapon wheel and retrieve it from the same sl
 
 Dissimule une arme longue qui t’appartient directement depuis la roue. Par défaut, tu peux en cacher une à la fois, avec une veste, un manteau ou un sweat à capuche compatible.
 
-**GTA VI · Story Mode · PC · 1.0.0 candidate**
+**GTA VI · Story Mode · PC · 1.0.0**
 
-Source preview. Final in-game validation is pending. The source archive does not include playable binaries.
+[Download Under-Cover-Carry-1.0.0.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.0/Under-Cover-Carry-1.0.0.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.0/SHA256SUMS.txt)
 
-Version en préparation. La validation finale en jeu reste à faire. L’archive des sources ne contient aucun module compilé.
+Use the mod ZIP in Releases. GitHub source archives do not include playable modules.
+
+Télécharge le ZIP du mod dans Releases. Les archives de code source ne contiennent aucun module compilé.
 
 ## Manuals / Guides
 
@@ -26,7 +28,7 @@ Back up your save. Use an isolated offline Story Mode profile. Close the game be
 
 The target is GTA VI 1.0.2.1 with VISE 0.7.1 and its ViceHook on Windows x64. These are development reference versions. Other builds can change the inventory or UI layout. The game, launcher, VISE and ViceHook are not bundled.
 
-Copy the contents of the compiled **out/mods** into **mods** beside vodka.exe. Keep UnderCoverCarry.asi, its INI and its language files together. No wheel customization mod is required.
+Copy the contents of the release **mods** folder into **mods** beside vodka.exe. Keep UnderCoverCarry.asi, its INI and its language files together. No wheel customization mod is required.
 
 1. After loading, allow about 35 seconds for initialization. Hold **Tab** or **LB/L1** and highlight an owned long gun.
 2. Press **Q or E** on QWERTY, **A or E** on AZERTY, or either horizontal direction on the D-pad. Press again before closing to cancel.
