@@ -1,0 +1,24 @@
+# Under-Cover-Carry / de / UTF-8
+# English key = translation
+
+One weapon already hidden = Eine Waffe ist bereits verborgen
+Jacket, coat or hoodie required = Jacke, Mantel oder Hoodie nötig
+Outfit not recognized = Kleidung nicht erkannt
+Hide on close = Beim Schließen verbergen
+Retrieve on close = Beim Schließen zurückholen
+Concealed = Verborgen
+Left click = Linksklick
+Right click = Rechtsklick
+Middle click = Mittelklick
+Wheel up = Rad hoch
+Wheel down = Rad runter
+Esc = Esc
+Space = Leertaste
+Enter = Eingabe
+Shift = Umschalt
+Backspace = Rücktaste
+Del = Entf
+Ins = Einfg
+Caps = Feststell
+Mouse 4 = Maus 4
+Mouse 5 = Maus 5

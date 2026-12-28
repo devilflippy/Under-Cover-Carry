@@ -1,0 +1,24 @@
+# Under-Cover-Carry / it / UTF-8
+# English key = translation
+
+One weapon already hidden = Hai già nascosto un’arma
+Jacket, coat or hoodie required = Serve una giacca, un cappotto o una felpa con cappuccio
+Outfit not recognized = Abbigliamento non riconosciuto
+Hide on close = Nascondi alla chiusura
+Retrieve on close = Recupera alla chiusura
+Concealed = Nascosta
+Left click = Clic sinistro
+Right click = Clic destro
+Middle click = Clic centrale
+Wheel up = Rotella su
+Wheel down = Rotella giù
+Esc = Esc
+Space = Spazio
+Enter = Invio
+Shift = Maiusc
+Backspace = Backspace
+Del = Canc
+Ins = Ins
+Caps = Bloc Maiusc
+Mouse 4 = Mouse 4
+Mouse 5 = Mouse 5

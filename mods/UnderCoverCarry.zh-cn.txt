@@ -1,0 +1,24 @@
+# Under-Cover-Carry / zh-cn / UTF-8
+# English key = translation
+
+One weapon already hidden = 已隐藏一把武器
+Jacket, coat or hoodie required = 需要穿夹克、大衣或连帽衫
+Outfit not recognized = 无法识别服装
+Hide on close = 关闭时隐藏
+Retrieve on close = 关闭时取回
+Concealed = 已隐藏
+Left click = 鼠标左键
+Right click = 鼠标右键
+Middle click = 鼠标中键
+Wheel up = 滚轮向上
+Wheel down = 滚轮向下
+Esc = Esc
+Space = 空格
+Enter = Enter
+Shift = Shift
+Backspace = Backspace
+Del = Del
+Ins = Ins
+Caps = Caps Lock
+Mouse 4 = 鼠标4
+Mouse 5 = 鼠标5

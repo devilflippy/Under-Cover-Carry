@@ -1,0 +1,24 @@
+Under Cover Carry
+Italiano
+Modalità Storia • Guida
+Impostazioni
+Valori predefiniti. Usa 1 per attivare e 0 per disattivare. Riavvia dopo le modifiche.
+mods/UnderCoverCarry.it.txt
+Per le mod di abbigliamento inserisci l’hash dell’articolo dell’inventario in [Clothing.Addons]. Scegli tipo e taglio ammessi nel file INI. Capi corti o senza maniche sono esclusi.
+Installazione
+Fai una copia del salvataggio e chiudi il gioco. Dopo aver installato VISE e ViceHook, copia mods dal pacchetto compilato (out) accanto a vodka.exe. Lo ZIP dei sorgenti da solo non basta.
+Comandi
+Tieni premuto Tab o LB/L1 ed evidenzia un’arma lunga di tua proprietà. Premi Q o E (A o E su AZERTY) oppure sinistra o destra sulla croce direzionale. Premi di nuovo per annullare. Rilascia il comando della ruota per confermare. Ripeti per recuperare l’arma. L’occhio barrato indica un’arma nascosta. Le armi raccolte senza ID di proprietà corrispondente sono escluse. Indossa una giacca, un cappotto o una felpa con cappuccio riconosciuti. Recupera l’arma prima di cambiare personaggio, salvare o disinstallare.
+Lingua
+In UnderCoverCarry.ini lascia Langue = auto per seguire la lingua del gioco oppure imposta Langue = it. Nel file UTF-8 indicato sotto modifica solo il testo a destra del segno di uguale. Riavvia il gioco.
+Disinstallazione
+A gioco chiuso salva le impostazioni e rimuovi solo i file della mod. Conserva le cartelle condivise.
+Dissimulation|1|Nascondi o recupera armi lunghe di tua proprietà.
+UneSeuleArme|1|Nascondi una sola arma alla volta.
+VetementRequis|1|Controlla il capospalla quando nascondi l’arma. Gli abiti sconosciuti sono esclusi.
+RaccourcisDissimulation|1|Mostra i tasti accanto agli spazi idonei.
+OeilBarre|1|Segnala le armi nascoste con un occhio barrato.
+RappelCoffre|1|Recupera le armi quando usi l’inventario del bagagliaio.
+RappelAnticipeCoffre|1|Anticipa il recupero a bagagliaio aperto, anche su un altro veicolo. Con 0 attendi la chiusura dell’inventario.
+AntiClignotement|1|Riduci lo sfarfallio della ruota a circa 60 Hz. Altri script possono rallentare.
+Active|1|Attiva il controller per questa mod.

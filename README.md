@@ -2,14 +2,58 @@
 
 ![Under Cover Carry — nightclub cover art](images/under-cover-carry.png)
 
-**GTA VI · Story Mode**  
-Conceal an owned long gun from the weapon wheel. The default rules allow one at a time and require a compatible jacket, coat or hoodie.
+Conceal an owned long gun from the weapon wheel and retrieve it from the same slot. By default, only one gun can be hidden and the character needs suitable outerwear.
 
-**Development preview.** The first playable release is pending final in-game validation. The artwork is an illustration, not gameplay footage.
+Dissimule une arme longue qui t’appartient directement depuis la roue. Par défaut, tu peux en cacher une à la fois, avec une veste, un manteau ou un sweat à capuche compatible.
 
----
+**GTA VI · Story Mode · PC · 1.0.0 candidate**
 
-**GTA VI · Mode histoire**  
-Dissimule une arme longue que tu possèdes depuis la roue des armes. Par défaut, une seule arme peut être dissimulée à la fois et il faut porter une veste, un manteau ou un sweat à capuche compatible.
+Source preview. Final in-game validation is pending. The source archive does not include playable binaries.
 
-**Version en préparation.** La première publication jouable attend la validation finale en jeu. Le visuel est une illustration.
+Version en préparation. La validation finale en jeu reste à faire. L’archive des sources ne contient aucun module compilé.
+
+## Manuals / Guides
+
+[English](docs/en.pdf) · [Français](docs/fr.pdf) · [Deutsch](docs/de.pdf) · [Italiano](docs/it.pdf) · [Español (España)](docs/es.pdf)
+
+[Español (Latinoamérica)](docs/es-mx.pdf) · [Português (Brasil)](docs/pt-br.pdf) · [Polski](docs/pl.pdf) · [Русский](docs/ru.pdf) · [日本語](docs/ja.pdf)
+
+[한국어](docs/ko.pdf) · [简体中文](docs/zh-cn.pdf) · [繁體中文](docs/zh-tw.pdf)
+
+## Getting started
+
+Back up your save. Use an isolated offline Story Mode profile. Close the game before installing, updating or removing files. Disable any earlier combined test modules in the test profile before using these separate builds. Keep a copy of settings and presets.
+
+The target is GTA VI 1.0.2.1 with VISE 0.7.1 and its ViceHook on Windows x64. These are development reference versions. Other builds can change the inventory or UI layout. The game, launcher, VISE and ViceHook are not bundled.
+
+Copy the contents of the compiled **out/mods** into **mods** beside vodka.exe. Keep UnderCoverCarry.asi, its INI and its language files together. No wheel customization mod is required.
+
+1. After loading, allow about 35 seconds for initialization. Hold **Tab** or **LB/L1** and highlight an owned long gun.
+2. Press **Q or E** on QWERTY, **A or E** on AZERTY, or either horizontal direction on the D-pad. Press again before closing to cancel.
+3. Release the wheel button. The crossed-out eye marks a hidden gun. Repeat to retrieve it.
+
+### Inventory and clothing limits
+
+- The mod compares the acquired inventory entry and the selected instance’s GUID. A pickup with no matching acquired entry is ineligible. A hidden gun is stowed. Its wheel card is maintained separately from the native carried list.
+- The clothing check uses equipped inventory records at concealment time. Changing clothes cannot block retrieval. The default rule rejects unknown, cropped and sleeveless items.
+- For added clothes, put the item's eight-digit inventory hash in [Clothing.Addons] in the INI, followed by an allowed garment type and cut. For example, **0x1234ABCD = jacket, regular** illustrates the syntax with a fictional ID. Ask the clothing author for the actual hash. Visual-only replacements without new IDs inherit the original classification.
+- Early trunk recall can trigger at another vehicle with an open trunk. Set RappelAnticipeCoffre to 0 to wait until the actual inventory closes. Explicit deposits take priority. Verify the inventory before saving.
+- Hidden state is session-local. Retrieve weapons before saving, changing character, reloading or removing the mod. Restart after a profile change if the original player or inventory handle is no longer valid.
+- [Quick Mount Wheel](https://github.com/devilflippy/Quick-Mount-Wheel) can use the optional hidden-weapon identifier to show calculated stats. Its workshop rules remain separate.
+
+## Editing and rebuilding
+
+- [Settings](mods/UnderCoverCarry.ini) are grouped by feature and include English explanations. The second page of each guide explains the switches in that language. Keep the original key names. Restart after edits.
+- In [mods](mods), edit the right side of each **English key = translation** line in **UnderCoverCarry.xx.txt**. Keep the spaces around the equals sign and save as UTF-8. Missing entries fall back to English. Keep each line under 398 bytes. Set **Langue = auto** or choose a code such as **fr** or **es-mx**.
+- The [editable guides](docs/edit) use one line per field. Rows below the text use **key|default|description**. Run **python tools/manuals.py** with Python 3 and ReportLab to regenerate the PDFs. The script uses Windows fonts. Set GUIDE_FONTS to override the font directory.
+- Use an **x64 Native Tools Command Prompt for VS 2022** with C++20 and the Windows SDK. Run **test.cmd** for offline tests, then **build.cmd**. The build writes to **out**. Neither command starts the game.
+- To uninstall, close the game and remove only the files supplied by this mod. Leave shared folders and dependencies in place.
+
+## Credits and license
+
+[MIT](LICENSE) · DevilFlippy. Unofficial project for Story Mode. No affiliation with Rockstar Games or Take-Two.
+
+- [VISE](https://github.com/letilav0/VISE) and [ViceHook](https://github.com/0x000NULL/vicehook) for the plugin and script interfaces. See [notices](licenses).
+- [Neon Weapon Wheel](https://github.com/lima-ux/neon-weapon-wheel) by lima-ux for wheel layout research.
+- [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit and contributors for wardrobe data. The MIT notice is included in [the catalog](src/catalogue_tenues.hpp).
+- The cover illustration was created with generative AI. It is not a gameplay screenshot.

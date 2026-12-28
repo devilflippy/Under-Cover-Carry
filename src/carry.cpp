@@ -1,0 +1,163 @@
+#include "words.hpp"
+#include "langue.hpp"
+#include "cadence.hpp"
+#include <utility>
+#include <windows.h>
+#include <algorithm>
+#include <cmath>
+#include <type_traits>
+#include "montage.hpp"
+#include "page.hpp"
+#include "vehicle.hpp"
+#include "raccourcis.hpp"
+#include "permutation.hpp"
+#include "options_roue.hpp"
+#include "tenue_joueur.hpp"
+namespace {
+void (*g_wait)(DWORD);void (*g_init)(uint64_t);void (*g_push)(uint64_t);uint64_t* (*g_call)();
+bool native(uint64_t id, const uint64_t* args, int n, uint64_t out[2]) {
+    g_init(id);
+    for (int i = 0; i < n; ++i) g_push(args[i]);
+    const uint64_t* r = g_call();
+    if (r) out[0] = r[0], out[1] = r[1];
+    return r != nullptr;
+}
+constexpr uint64_t kPlayerPed = 0x6471F11FF69D8A77;
+constexpr float kInner = .035f, kOuter = .10f;
+
+montage::Ped me() {
+    g_init(kPlayerPed);
+    const uint64_t* p = g_call();
+    return p ? montage::Ped{p[0], p[1]} : montage::Ped{};
+}
+
+using montage::Ped;
+using montage::invoke_native;
+using montage::native_true;
+using montage::peek;
+constexpr uint64_t conceal=0x4EE5B0CDE747CC22ULL,eligible=0x86E1DE5EAF482B6FULL,has=0x770BD74372134FD0ULL;
+alignas(16) Ped p;
+void take(uint32_t w){invoke_native(montage::kTake,p,w,true,0,false,false,0);}
+uint32_t held(){return (uint32_t)invoke_native(montage::kHeld,p);}
+using montage::Guid;
+using montage::Record;
+constexpr uint64_t removeToLocker=0x462AB879AFF3BBB1ULL,restoreItem=0xD7510256C5C1AE15ULL;
+void (*poly)(const float*,int,uint32_t);
+void badge(int place=4){
+ if(place<0||place>=8)return;
+ const float cx=.0695f+rangement::positions[place][0],cy=.5283f+rangement::positions[place][1];
+ auto draw=[cx,cy](float* a,int n,uint32_t c){
+  for(int i=0;i<n;++i){a[2*i]=dessin::sx(cx+a[2*i]*.001f);a[2*i+1]=cy+a[2*i+1]*.001f;}
+  poly(a,n,c);
+ };
+ constexpr uint32_t black=0x080808ff,white=0xffffffff;
+ for(int j:{0,1}){
+  float xy[52];
+  for(int i=0;i<26;++i){
+   float x=(i<=12?i:25-i)/6.f-1;
+   xy[i*2]=x*(14-2*j);xy[i*2+1]=(i<=12?-1:1)*(9-1.6f*j)*(1-x*x);
+  }
+  draw(xy,26,j?white:black);
+ }
+ auto dot=[&](float x,float y,float r,uint32_t c){
+  float xy[40];for(int i=0;i<20;++i){float a=i*.31415927f;xy[i*2]=x+r*cosf(a);xy[i*2+1]=y+r*sinf(a);}
+  draw(xy,20,c);
+ };
+ dot(0,0,5.7f,black);
+ for(int j:{0,1}){
+  float r=j?1.38f:3.f,d=.7071f*r,k=8.5f;
+  float xy[]={-k-d,k-d,k-d,-k-d,k+d,-k+d,-k+d,k+d};
+  uint32_t c=j?white:black;draw(xy,4,c);dot(k,-k,r,c);dot(-k,k,r,c);
+ }
+}
+void refreshCard(uint64_t a){
+ const uint64_t args[]={page::kRoot,a};uint64_t out[2]={};native(page::kObject,args,2,out);
+}
+bool normal(page::View& v){
+ return v.find() && page::screen_id()==4 && !v.modify() && page::peek<uint8_t>(v.root+page::kTabWeapon);
+}
+touches::Keys keys;
+manette::Pad pad;
+BOOL (*readPad)(manette::Raw*);
+int (*padKind)();
+qmw::Options optionsRoue{};
+
+// No frame logging or filesystem writes.
+inline void say(const char*,...) {}
+char ini[MAX_PATH]{};
+std::wstring wordsBase;
+void loadLanguage(){
+    char code[24]{};
+    GetPrivateProfileStringA("Langue","Langue","auto",code,sizeof code,ini);
+    std::string lang=code;
+    if(!langue::plain(lang)||!_stricmp(code,"auto")){
+        uint64_t out[2]{};
+        native(langue::kGame,nullptr,0,out);
+        lang=langue::of_game((uint32_t)out[0],langue::of_windows(GetUserDefaultUILanguage()));
+    }
+    static std::string loaded;
+    if(lang==loaded)return;
+    loaded=lang;
+    dessin::words.words.clear();
+    dessin::g_font=2;
+    for(const auto& c:langue::files(lang)){
+        const auto path=wordsBase+L"."+std::wstring(c.begin(),c.end())+L".txt";
+        if(auto f=_wfopen(path.c_str(),L"r")){
+            dessin::words.speak(f);
+            fclose(f);
+            dessin::g_font=langue::wide(c)?0:2;
+            break;
+        }
+    }
+}
+bool wheelPaces(){
+    static const auto wheel=GetModuleHandleW(L"QuickMountWheel.asi");
+    static const auto pace=wheel?reinterpret_cast<BOOL(*)()>(GetProcAddress(wheel,"QmwPacesWheel")):nullptr;
+    return pace && pace();
+}
+#include "inventory.hpp"
+void script(){
+ g_wait(2000);
+ optionsRoue=qmw::Options::depuisIni(ini);
+ if(!optionsRoue.dissimulation)return;
+ if(optionsRoue.vetement)gardeRobe.charger(ini);
+ if(!touches::option(ini,"Manette","Active",true))readPad=nullptr;
+ keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
+ if(montage::start(native,[](const char* s){say("%s",s);}) && page::start(montage::g_base)){
+ constexpr unsigned char sig[]={0xb8,0x11,5,0,0,0x48,0x8d,0x15,0x84,3,0xc8,5};
+ constexpr unsigned char sig2[]={0x56,0x57,0x53,0x48,0x83,0xec,0x20,0x48,0x8d,0x1d,0xc2,0x23,0xf6,8};
+ if(!memcmp((void*)(montage::g_base+0x4f3f020),sig,sizeof sig)&&!memcmp((void*)(montage::g_base+0x81ac0),sig2,sizeof sig2)){
+  manuel();
+ }
+ }
+}
+}
+BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
+ if(reason!=DLL_PROCESS_ATTACH)return TRUE;
+
+ wchar_t path[MAX_PATH]{};
+ auto length=GetModuleFileNameW(self,path,MAX_PATH);
+ if(length==0||length>=MAX_PATH)return FALSE;
+ wchar_t* ext=wcsrchr(path,L'.');
+ if(!ext || wcslen(ext)!=4)return FALSE;
+ wordsBase.assign(path,ext);
+ wcscpy(ext,L".ini");
+ BOOL lost=FALSE;
+ if(!WideCharToMultiByte(CP_ACP,0,path,-1,ini,sizeof ini,nullptr,&lost)||lost)return FALSE;
+ auto h=GetModuleHandleW(L"ViceHook.dll");if(!h)h=LoadLibraryW(L"ViceHook.dll");if(!h){say("ViceHook absent");return FALSE;}
+ auto from=[h](auto& f,const char* s){f=(std::remove_reference_t<decltype(f)>)(void*)GetProcAddress(h,s);return f!=nullptr;};
+ void (*add)(HMODULE,void(*)());
+ if(!from(add,"scriptRegister")||!from(g_wait,"scriptWait")||!from(g_init,"nativeInit")||!from(g_push,"nativePush64")||!from(g_call,"nativeCall")){say("Exports absents");return FALSE;}
+ if(!from(poly,"drawPoly"))return FALSE;
+ dessin::g_poly=poly;
+ if(!from(dessin::g_text,"drawTextFont")||!from(dessin::g_width,"getTextWidthFont"))return FALSE;
+ from(readPad,"getPadState");from(padKind,"getPadKind");
+ add(self,script);return TRUE;
+}
+extern "C" __declspec(dllexport) BOOL QmwHiddenGuid(int slot,uint32_t item,montage::Guid* out){
+ if(!out||(slot!=4&&slot!=6))return FALSE;
+ const auto& l=longues[slot];
+ if(!l.cachee||l.arme!=item||l.place!=slot)return FALSE;
+ *out=l.id;
+ return TRUE;
+}

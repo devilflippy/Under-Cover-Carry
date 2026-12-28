@@ -1,0 +1,24 @@
+Under Cover Carry
+Português (Brasil)
+Modo História • Guia
+Configurações
+Valores padrão. Use 1 para ativar e 0 para desativar. Reinicie após editar.
+mods/UnderCoverCarry.pt-br.txt
+Para mods de roupas, adicione o hash do item do inventário em [Clothing.Addons]. Use tipo e corte permitidos no INI. Peças curtas e sem mangas ficam de fora.
+Instalação
+Faça uma cópia do jogo salvo e feche o jogo. Com VISE e ViceHook instalados, copie mods do pacote compilado (out) para junto de vodka.exe. Só o ZIP do código-fonte não basta.
+Controles
+Segure Tab ou LB/L1 e destaque uma arma longa sua. Pressione Q ou E (A ou E em AZERTY) ou esquerda ou direita no direcional. Pressione de novo para cancelar. Solte o botão da roda para confirmar. Repita para recuperar a arma. O olho riscado indica uma arma escondida. Armas recolhidas sem o identificador de propriedade correto ficam de fora. Use uma jaqueta, casaco ou moletom com capuz reconhecido. Recupere a arma antes de trocar de personagem, salvar ou desinstalar.
+Idioma
+Em UnderCoverCarry.ini, deixe Langue = auto para seguir o jogo ou defina Langue = pt-br. No arquivo UTF-8 abaixo, altere apenas o texto à direita do sinal de igual. Reinicie o jogo.
+Desinstalação
+Com o jogo fechado, guarde suas configurações e remova apenas os arquivos do mod. Preserve as pastas compartilhadas.
+Dissimulation|1|Esconder e recuperar armas longas próprias.
+UneSeuleArme|1|Esconder só uma arma por vez.
+VetementRequis|1|Verificar a roupa ao esconder. Roupas desconhecidas são recusadas.
+RaccourcisDissimulation|1|Exibir atalhos junto aos espaços válidos.
+OeilBarre|1|Marcar armas escondidas com um olho riscado.
+RappelCoffre|1|Recuperar armas ao usar o inventário do porta-malas.
+RappelAnticipeCoffre|1|Antecipar a recuperação com o porta-malas aberto, até em outro veículo. Com 0, aguarda o fechamento do inventário.
+AntiClignotement|1|Reduzir a cintilação da roda a cerca de 60 Hz. Outros scripts podem ficar lentos.
+Active|1|Ativar o controle para este mod.

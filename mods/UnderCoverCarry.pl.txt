@@ -1,0 +1,24 @@
+# Under-Cover-Carry / pl / UTF-8
+# English key = translation
+
+One weapon already hidden = Jedna broń jest już ukryta
+Jacket, coat or hoodie required = Załóż kurtkę, płaszcz lub bluzę z kapturem
+Outfit not recognized = Nie rozpoznano stroju
+Hide on close = Ukryj po zamknięciu
+Retrieve on close = Przywróć po zamknięciu
+Concealed = Ukryta
+Left click = LPM
+Right click = PPM
+Middle click = ŚPM
+Wheel up = Rolka w górę
+Wheel down = Rolka w dół
+Esc = Esc
+Space = Spacja
+Enter = Enter
+Shift = Shift
+Backspace = Backspace
+Del = Del
+Ins = Ins
+Caps = Caps Lock
+Mouse 4 = Mysz 4
+Mouse 5 = Mysz 5

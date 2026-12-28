@@ -1,0 +1,24 @@
+Under Cover Carry
+繁體中文
+故事模式 / 使用指南
+設定
+下方為預設值。1 為開啟，0 為關閉。修改後請重新啟動遊戲。
+mods/UnderCoverCarry.zh-tw.txt
+使用服裝模組時，在 [Clothing.Addons] 中加入物品欄中服裝的雜湊值。類型與剪裁必須符合 INI 檔案的規定。短版和無袖上衣不符合要求。
+安裝
+備份存檔並關閉遊戲。安裝 VISE 和 ViceHook 後，將編譯套件 (out) 中的 mods 複製到 vodka.exe 所在的資料夾。只下載原始碼 ZIP 無法執行。
+操作
+按住 Tab 或 LB/L1，選取自己擁有的長槍。按 Q 或 E（AZERTY 鍵盤為 A 或 E），也可按方向鍵左或右。再按一次可取消。放開武器輪盤按鈕確認。重複操作即可取回。 有斜線的眼睛代表隱藏的武器。拾取的武器若無相符的所有權識別碼便無法隱藏。請穿上可辨識的夾克、大衣或連帽上衣。切換角色、存檔或解除安裝前請取回武器。
+語言
+在 UnderCoverCarry.ini 中保留 Langue = auto 即可跟隨遊戲語言，也可指定 Langue = zh-tw。請在下方 UTF-8 檔案中只編輯等號右側的文字，再重新啟動遊戲。
+解除安裝
+關閉遊戲並備份設定，僅移除此模組的檔案。請保留共用資料夾。
+Dissimulation|1|隱藏或取回自己擁有的長槍。
+UneSeuleArme|1|一次只允許隱藏一把武器。
+VetementRequis|1|隱藏時檢查外套。無法辨識的服裝不符合要求。
+RaccourcisDissimulation|1|在可用欄位旁顯示快速鍵。
+OeilBarre|1|用有斜線的眼睛標記隱藏的武器。
+RappelCoffre|1|使用後車廂武器清單時取回武器。
+RappelAnticipeCoffre|1|在開啟的後車廂旁提前取回，其他車輛也可能觸發。設為 0 時等到關閉清單。
+AntiClignotement|1|以約 60 Hz 減少輪盤閃爍，可能使其他指令碼變慢。
+Active|1|允許此模組使用控制器。

@@ -1,0 +1,24 @@
+Under Cover Carry
+Polski
+Tryb fabularny • Instrukcja
+Ustawienia
+Podano wartości domyślne. 1 włącza, 0 wyłącza. Po edycji uruchom grę ponownie.
+mods/UnderCoverCarry.pl.txt
+Dla modów odzieży wpisz hash przedmiotu z ekwipunku w [Clothing.Addons]. Wybierz typ i krój dopuszczony w INI. Krótkie ubrania i stroje bez rękawów są wykluczone.
+Instalacja
+Zrób kopię zapisu i zamknij grę. Po instalacji VISE i ViceHook skopiuj mods ze skompilowanego pakietu (out) obok vodka.exe. Sam plik ZIP ze źródłami nie wystarczy.
+Sterowanie
+Przytrzymaj Tab lub LB/L1 i wskaż własną broń długą. Naciśnij Q lub E (A lub E na AZERTY) albo lewo lub prawo na krzyżaku. Ponowne naciśnięcie anuluje wybór. Puść przycisk koła, aby zatwierdzić. Powtórz, aby odzyskać broń. Przekreślone oko oznacza ukrytą broń. Znaleziona broń bez zgodnego identyfikatora własności jest wykluczona. Załóż rozpoznawaną kurtkę, płaszcz lub bluzę z kapturem. Wyjmij broń przed zmianą postaci, zapisem lub usunięciem moda.
+Język
+W UnderCoverCarry.ini zostaw Langue = auto dla języka gry lub ustaw Langue = pl. W podanym pliku UTF-8 zmieniaj tylko tekst na prawo od znaku równości. Uruchom grę ponownie.
+Usuwanie moda
+Zamknij grę, zachowaj kopię ustawień i usuń tylko pliki moda. Zostaw wspólne foldery.
+Dissimulation|1|Ukrywanie i wyjmowanie własnej broni długiej.
+UneSeuleArme|1|Ukrywanie tylko jednej sztuki naraz.
+VetementRequis|1|Sprawdzanie okrycia przy ukrywaniu. Nieznane stroje są odrzucane.
+RaccourcisDissimulation|1|Skróty przy dostępnych polach.
+OeilBarre|1|Przekreślone oko przy ukrytej broni.
+RappelCoffre|1|Przywrócenie broni przy użyciu ekwipunku w bagażniku.
+RappelAnticipeCoffre|1|Wcześniejszy zwrot przy otwartym bagażniku, także innego auta. Przy 0 dopiero po zamknięciu ekwipunku.
+AntiClignotement|1|Ograniczenie migotania koła przy około 60 Hz. Inne skrypty mogą zwolnić.
+Active|1|Obsługa kontrolera w modzie.

@@ -1,0 +1,24 @@
+# Under-Cover-Carry / ko / UTF-8
+# English key = translation
+
+One weapon already hidden = 이미 무기 한 자루를 숨겼습니다
+Jacket, coat or hoodie required = 재킷, 코트 또는 후드티가 필요합니다
+Outfit not recognized = 의상을 인식할 수 없습니다
+Hide on close = 닫을 때 숨기기
+Retrieve on close = 닫을 때 꺼내기
+Concealed = 숨김
+Left click = 좌클릭
+Right click = 우클릭
+Middle click = 휠 클릭
+Wheel up = 휠 위로
+Wheel down = 휠 아래로
+Esc = Esc
+Space = 스페이스바
+Enter = Enter
+Shift = Shift
+Backspace = Backspace
+Del = Del
+Ins = Ins
+Caps = Caps Lock
+Mouse 4 = 마우스 4
+Mouse 5 = 마우스 5

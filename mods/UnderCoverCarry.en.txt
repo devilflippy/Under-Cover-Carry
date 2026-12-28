@@ -1,0 +1,24 @@
+# Under-Cover-Carry / en / UTF-8
+# English key = translation
+
+One weapon already hidden = One weapon already hidden
+Jacket, coat or hoodie required = Jacket, coat or hoodie required
+Outfit not recognized = Outfit not recognized
+Hide on close = Hide on close
+Retrieve on close = Retrieve on close
+Concealed = Concealed
+Left click = Left click
+Right click = Right click
+Middle click = Middle click
+Wheel up = Wheel up
+Wheel down = Wheel down
+Esc = Esc
+Space = Space
+Enter = Enter
+Shift = Shift
+Backspace = Backspace
+Del = Del
+Ins = Ins
+Caps = Caps
+Mouse 4 = Mouse 4
+Mouse 5 = Mouse 5

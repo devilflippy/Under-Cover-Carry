@@ -1,0 +1,24 @@
+# Under-Cover-Carry / es / UTF-8
+# English key = translation
+
+One weapon already hidden = Ya hay un arma oculta
+Jacket, coat or hoodie required = Necesitas chaqueta, abrigo o sudadera con capucha
+Outfit not recognized = Atuendo no reconocido
+Hide on close = Ocultar al cerrar
+Retrieve on close = Recuperar al cerrar
+Concealed = Oculta
+Left click = Clic izq.
+Right click = Clic der.
+Middle click = Clic central
+Wheel up = Rueda arriba
+Wheel down = Rueda abajo
+Esc = Esc
+Space = Espacio
+Enter = Intro
+Shift = Mayús
+Backspace = Retroceso
+Del = Supr
+Ins = Insert
+Caps = Bloq Mayús
+Mouse 4 = Ratón 4
+Mouse 5 = Ratón 5

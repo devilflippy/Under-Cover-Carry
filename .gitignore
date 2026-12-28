@@ -1,0 +1,14 @@
+/build/
+/out/
+*.exe
+*.dll
+*.asi
+*.obj
+*.lib
+*.exp
+*.pdb
+*.log
+*.memoire.txt
+__pycache__/
+*.zip
+.vs/

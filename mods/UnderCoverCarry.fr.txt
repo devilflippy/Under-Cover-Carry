@@ -1,0 +1,24 @@
+# Under-Cover-Carry / fr / UTF-8
+# English key = translation
+
+One weapon already hidden = Une arme déjà dissimulée
+Jacket, coat or hoodie required = Veste, manteau ou sweat à capuche requis
+Outfit not recognized = Tenue non reconnue
+Hide on close = Dissimuler à la fermeture
+Retrieve on close = Récupérer à la fermeture
+Concealed = Dissimulée
+Left click = Clic gauche
+Right click = Clic droit
+Middle click = Clic molette
+Wheel up = Molette haut
+Wheel down = Molette bas
+Esc = Échap
+Space = Espace
+Enter = Entrée
+Shift = Maj
+Backspace = Effacer
+Del = Suppr
+Ins = Inser
+Caps = Verr. maj
+Mouse 4 = Souris 4
+Mouse 5 = Souris 5
