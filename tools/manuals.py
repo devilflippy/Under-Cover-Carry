@@ -38,15 +38,20 @@ def wrap(text, face, size, width):
     return result
 
 
-def build(path):
+def build(path, output=DOC, installation=None):
     code = path.stem
     lines = path.read_text("utf-8-sig").splitlines()
     title, lang, label, settings, default, translation, extra, *rest = lines
     parts, rows = rest[:8], rest[8:]
+    folder = "mods/"
+    if installation:
+        folder = "plugins/"
+        translation = folder + translation.removeprefix("mods/")
+        parts[1] = installation
     body = font(code, EAST[code]) if code in EAST else "Regular"
     heading = body if code in EAST else "Bold"
     dark, accent = ("#8F234F", "#FF85AE") if title.startswith("Under") else ("#00685F", "#48E5CB")
-    target = DOC / (code + ".pdf")
+    target = output / (code + ".pdf")
     c = Canvas(str(target), pagesize=A4, invariant=1, pageCompression=1)
     c.setAuthor("DevilFlippy")
     c.setTitle(title + " | " + lang)
@@ -73,7 +78,7 @@ def build(path):
     def header(n):
         rect(0, 0, W, 114, INK)
         rect(0, 0, 8, 114, accent)
-        put(42, 33, "GTA VI    /    1.0.0", "Bold", 10, accent)
+        put(42, 33, "GTA VI    /    1.0.0" + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
         put(W-42, 33, lang, body, 11, PAPER, True)
         put(40, 76, title, "Bold", 31, PAPER)
         put(42, 99, label if n == 1 else settings, body, 12, PAPER)
@@ -114,7 +119,7 @@ def build(path):
     c.showPage()
     header(2)
     ini = title.replace(" ", "") + ".ini"
-    put(42, 144, "mods/" + ini, "Bold", 12, dark)
+    put(42, 144, folder + ini, "Bold", 12, dark)
     y = 165
     for line in wrap(default, body, 11, W-84):
         put(42, y, line, body, 11)
