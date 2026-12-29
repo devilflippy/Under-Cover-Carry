@@ -16,6 +16,10 @@ Dissimule une arme longue qui t’appartient directement depuis la roue. Par dé
 
 [6Mods package guide / Guide du paquet 6Mods](docs/edit/6mods/README.md) · Import preview checked in 6Mods 0.6.0. The game was not launched for this check.
 
+**Why keep the .txt files?** The mod loads menu translations from `UnderCoverCarry.<language>.txt`. Only `plugins/` goes into the game.
+
+**Pourquoi garder les .txt ?** Le mod lit les traductions des menus dans `UnderCoverCarry.<langue>.txt`. Seul le contenu de `plugins/` doit être installé.
+
 ### Manual installation / Installation manuelle
 
 [Download Under-Cover-Carry-1.0.0.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.0/Under-Cover-Carry-1.0.0.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.0/SHA256SUMS.txt)

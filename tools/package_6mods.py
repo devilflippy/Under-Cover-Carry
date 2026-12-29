@@ -9,9 +9,21 @@ import manuals
 
 NAME = "Under-Cover-Carry-1.0.0"
 DIGEST = "ada6a2eb7440876d4e6daa08122342199d3f7dceed3ce6f4fbbac92064c44602"
-COUNT = 15
+LANGUAGES = "de en es es-mx fr it ja ko pl pt-br ru zh-cn zh-tw".split()
 ROOT = Path(__file__).resolve().parents[1]
 EDIT = ROOT / "docs" / "edit" / "6mods"
+
+
+def check_layout(payload, docs):
+    allowed = {"UnderCoverCarry.asi", "UnderCoverCarry.ini"}
+    allowed.update(f"UnderCoverCarry.{lang}.txt" for lang in LANGUAGES)
+    expected = {"plugins/" + name for name in allowed}
+    guides = {"docs/README.md", "docs/LICENSE", "docs/licenses/vicehook.txt", "docs/licenses/vise.txt"}
+    guides.update(f"docs/{lang}.pdf" for lang in LANGUAGES)
+    if set(payload) != expected or set(docs) != guides:
+        raise ValueError(f"Unexpected or missing paths: {sorted((expected ^ payload.keys()) | (guides ^ docs.keys()))}")
+    if set(payload.values()).intersection(docs.values()):
+        raise ValueError("A document was also included among the installed files")
 
 
 def build(source):
@@ -28,8 +40,6 @@ def build(source):
                 payload[dest] = original.read(name)
             elif name == "LICENSE" or name.startswith("licenses/"):
                 docs["docs/" + name] = original.read(name)
-    if len(payload) != COUNT:
-        raise ValueError("Unexpected install count")
     instructions = dict(row.split("|", 1) for row in
                         (EDIT / "install.txt").read_text("utf-8").splitlines())
     manuals.font("Regular", "arial.ttf")
@@ -38,8 +48,7 @@ def build(source):
         for path in sorted((manuals.DOC / "edit").glob("*.txt")):
             manuals.build(path, Path(work), instructions[path.stem])
             docs["docs/" + path.stem + ".pdf"] = (Path(work) / (path.stem + ".pdf")).read_bytes()
-    if len(docs) != 17:
-        raise ValueError("Expected 13 guides, 3 license files and a README")
+    check_layout(payload, docs)
     target = ROOT / "out" / (NAME + "-6Mods.zip")
     target.parent.mkdir(exist_ok=True)
     entries = {**payload, **docs}
