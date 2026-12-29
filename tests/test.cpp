@@ -35,7 +35,35 @@ void checkTranslations() {
         assert(table.say("missing key") == "missing key");
     }
 }
+#include "hote.hpp"
+#include <cstring>
+static void test_host() {
+    using namespace hote;
+    const auto local = GetModuleHandleW(nullptr);
+    const auto other = GetModuleHandleW(L"kernel32.dll");
+    assert(local && other && local != other);
+    const auto mock = [&](const wchar_t* key) -> HMODULE {
+        if (!wcscmp(key, L"ViceHook.dll")) return other;
+        return !wcscmp(key, LR"(D:\Test\ViceHook.dll)") ||
+               !wcscmp(key, LR"(D:\Test\mods\ViceHook.dll)") ? local : nullptr;
+    };
+    assert(choose(LR"(D:\Test\Plugins\mod.asi)",mock)==local);
+    assert(choose(LR"(D:\Test\mods\mod.asi)",mock)==local);
+    assert(choose(LR"(D:\Custom\mod.asi)",mock)==other);
+    assert(identify([](const char*){return false;}) == Provider::missing);
+    assert(identify([](const char* k){return strcmp(k,"nativeCall") != 0;}) == Provider::missing);
+    assert(identify([](const char* k){return strcmp(k,"vise_compat_vicehook_init") != 0;}) == Provider::standalone);
+    assert(identify([](const char*){return true;}) == Provider::bridge);
+    float (*width)(const char*,float,int) = nullptr;
+    assert(!bindWidth([](auto&,const char*){return false;},width));
+    assert(bindWidth([](auto&,const char* k){return !strcmp(k,"getTextWidth");},width));
+    basicWidth=[](const char*,float size){return size;};
+    assert(width("test",1,0)==.74f);
+    assert(bindWidth([](auto&,const char* k){return !strcmp(k,"getTextWidthFont");},width));
+}
 int main(int argc,char** argv){
+    test_host();
+
     checkTranslations();
  using namespace rangement;
  dessin::g_poly=polygon;

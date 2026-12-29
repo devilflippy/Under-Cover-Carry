@@ -3,6 +3,7 @@
 #include "cadence.hpp"
 #include <utility>
 #include <windows.h>
+#include "hote.hpp"
 #include <algorithm>
 #include <cmath>
 #include <type_traits>
@@ -132,6 +133,13 @@ void script(){
  }
 }
 }
+// VISE detects dynamically bound ViceHook HUD clients by this optional
+// callback (cf54652c). DllMain still registers the script once for loaders
+// without callbacks. Do not call natives or register a second script here.
+extern "C" __declspec(dllexport) void ViceHookOnLoad() {
+    OutputDebugStringA("UnderCoverCarry: ViceHookOnLoad received.\n");
+}
+
 BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  if(reason!=DLL_PROCESS_ATTACH)return TRUE;
 
@@ -144,13 +152,15 @@ BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  wcscpy(ext,L".ini");
  BOOL lost=FALSE;
  if(!WideCharToMultiByte(CP_ACP,0,path,-1,ini,sizeof ini,nullptr,&lost)||lost)return FALSE;
- auto h=GetModuleHandleW(L"ViceHook.dll");if(!h)h=LoadLibraryW(L"ViceHook.dll");if(!h){say("ViceHook absent");return FALSE;}
- auto from=[h](auto& f,const char* s){f=(std::remove_reference_t<decltype(f)>)(void*)GetProcAddress(h,s);return f!=nullptr;};
+ const hote::Api from(path);
+ OutputDebugStringA("UnderCoverCarry ViceHook: ");
+ OutputDebugStringA(from.name());
+ OutputDebugStringA("\n");
  void (*add)(HMODULE,void(*)());
  if(!from(add,"scriptRegister")||!from(g_wait,"scriptWait")||!from(g_init,"nativeInit")||!from(g_push,"nativePush64")||!from(g_call,"nativeCall")){say("Exports absents");return FALSE;}
  if(!from(poly,"drawPoly"))return FALSE;
  dessin::g_poly=poly;
- if(!from(dessin::g_text,"drawTextFont")||!from(dessin::g_width,"getTextWidthFont"))return FALSE;
+ if(!from(dessin::g_text,"drawTextFont")||!hote::bindWidth(from,dessin::g_width))return FALSE;
  from(readPad,"getPadState");from(padKind,"getPadKind");
  add(self,script);return TRUE;
 }
