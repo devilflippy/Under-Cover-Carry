@@ -2,49 +2,35 @@
 
 ![Under Cover Carry — nightclub cover art](images/under-cover-carry.png)
 
-Conceal an owned long gun from the weapon wheel and retrieve it from the same slot. By default, only one gun can be hidden and the character needs suitable outerwear.
-
-Dissimule une arme longue qui t’appartient directement depuis la roue. Par défaut, tu peux en cacher une à la fois, avec une veste, un manteau ou un sweat à capuche compatible.
+Conceal an owned long gun from the weapon wheel and retrieve it from the same slot. By default, only one gun can be hidden and the character needs suitable outerwear, such as a jacket, a coat or a compatible hoodie.
 
 [Known issues and planned features](#known-issues-and-planned-features)
 
 **GTA VI · Story Mode · PC · 1.0.2**
 
-**[Download / Télécharger · Under-Cover-Carry-1.0.2-6Mods.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.sha256)
+**[Download · Under-Cover-Carry-1.0.2-6Mods.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.sha256)
 
 **6Mods + VISE** — Choose the matching Under-Cover-Carry-1.0.2-6Mods.zip in **My Mods → Install an archive from this PC**. Confirm that all **15 files** target **VISE plugins**. The 13 guides, README and license notices stay in `docs/` inside the ZIP. Use VISE's included ViceHook bridge. Keep one installation only. Retrieve concealed guns and back up your INI before removing a previous copy.
 
-**6Mods + VISE** — Dans **Mes mods → Installer une archive du PC**, sélectionne Under-Cover-Carry-1.0.2-6Mods.zip. Vérifie que les **15 fichiers** vont dans **Plugins VISE**. Les 13 guides, le README et les licences restent dans `docs/` dans le ZIP. Utilise le pont ViceHook fourni par VISE. Garde une seule installation. Récupère les armes dissimulées et sauvegarde tes réglages avant de retirer une ancienne copie.
-
-[6Mods package guide / Guide du paquet 6Mods](docs/edit/6mods/README.md)
+[6Mods package guide](docs/edit/6mods/README.md)
 
 **Why keep the .txt files?** The mod loads menu translations from `UnderCoverCarry/Languages/UnderCoverCarry.<language>.txt`. Only `plugins/` goes into the game.
 
-**Pourquoi garder les .txt ?** Le mod lit les traductions des menus dans `UnderCoverCarry/Languages/UnderCoverCarry.<langue>.txt`. Seul le contenu de `plugins/` doit être installé.
-
 ### 1.0.2 · DualSense & installation
 
-**EN** · This release adds PS5 DualSense support and fixes dropped L1 input when Windows batches USB reports. It also improves game detection with standalone ViceHook and the VISE bridge. The tested binaries retain the build ID `1.0.2-rc4` in diagnostic logs.
+This release adds PS5 DualSense support and fixes dropped L1 input when Windows batches USB reports. It also improves game detection with standalone ViceHook and the VISE bridge. The tested binaries retain the build ID `1.0.2-rc4` in diagnostic logs.
 
-**FR** · Cette version ajoute la prise en charge de la DualSense PS5 et corrige les interruptions de L1 quand Windows regroupe plusieurs rapports USB. La détection du jeu a aussi été améliorée avec ViceHook autonome et le pont VISE. Les modules validés conservent l’identifiant `1.0.2-rc4` dans les journaux.
+Retrieve concealed weapons before saving and exiting. Back up UnderCoverCarry.ini before installing. Keep `UnderCoverCarry/` next to `UnderCoverCarry.asi`. On first launch the mod creates `UnderCoverCarry/UnderCoverCarry.ini` from a remaining legacy file or the `UnderCoverCarry.default.ini` template. Existing personal settings take priority. Translations are in `UnderCoverCarry/Languages/`. This version retains direct DualSense support, the USB batch fix and Xbox via ViceHook.
 
-**FR** · Récupère les armes dissimulées avant de sauvegarder et de quitter le jeu. Sauvegarde ton UnderCoverCarry.ini avant l’installation. Garde le dossier `UnderCoverCarry/` à côté de `UnderCoverCarry.asi`. Le premier lancement crée `UnderCoverCarry/UnderCoverCarry.ini` depuis ton ancien fichier s’il est encore présent ou depuis le modèle `UnderCoverCarry.default.ini`. Les réglages personnels existants sont conservés. Les traductions sont dans `UnderCoverCarry/Languages/`. Cette version garde la lecture directe de la DualSense, le correctif des doubles rapports USB et le support Xbox via ViceHook.
-
-**EN** · Retrieve concealed weapons before saving and exiting. Back up UnderCoverCarry.ini before installing. Keep `UnderCoverCarry/` next to `UnderCoverCarry.asi`. On first launch the mod creates `UnderCoverCarry/UnderCoverCarry.ini` from a remaining legacy file or the `UnderCoverCarry.default.ini` template. Existing personal settings take priority. Translations are in `UnderCoverCarry/Languages/`. This version retains direct DualSense support, the USB batch fix and Xbox via ViceHook.
-
-### 1.0.1 · VISE HUD fix / Correctif d’affichage VISE
+### 1.0.1 · VISE HUD fix
 
 VISE could hide the concealment prompts and crossed-eye indicator. The plugin now identifies itself to VISE so it can draw the overlay. The defaults remain one concealed long gun and suitable outerwear. A change of outfit does not prevent retrieval.
 
-Les commandes de dissimulation et l’œil barré pouvaient disparaître sous VISE. VISE reconnaît désormais le module et peut afficher ces indicateurs. Par défaut, une seule arme longue peut être cachée et un vêtement adapté reste obligatoire. Tu peux toujours la récupérer après avoir changé de tenue.
+### Manual installation
 
-### Manual installation / Installation manuelle
-
-[Download / Télécharger · Under-Cover-Carry-1.0.2.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/SHA256SUMS.txt)
+[Download · Under-Cover-Carry-1.0.2.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/SHA256SUMS.txt)
 
 Use the mod ZIP in Releases. GitHub source archives do not include playable modules.
-
-Télécharge le ZIP du mod dans Releases. Les archives de code source ne contiennent aucun module compilé.
 
 ## Known issues and planned features
 
@@ -73,11 +59,9 @@ No release date yet.
 
 For an idea, just describe what you would like and why.
 
-## Manuals for the manual ZIP / Guides de la version manuelle
+## Manuals for the manual ZIP
 
 For 6Mods, use the guides in the 6Mods ZIP. Its settings and translations live in `plugins/`. The rest of this page describes the manual ZIP.
-
-Pour 6Mods, utilise les guides de son ZIP. Les réglages et traductions se trouvent dans `plugins/`. La suite de cette page concerne le ZIP manuel.
 
 [English](docs/en.pdf) · [Français](docs/fr.pdf) · [Deutsch](docs/de.pdf) · [Italiano](docs/it.pdf) · [Español (España)](docs/es.pdf)
 
