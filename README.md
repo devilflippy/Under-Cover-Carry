@@ -1,5 +1,13 @@
 # Under Cover Carry
 
+## 1.0.2-rc2 · Controller test / Test manette
+
+**EN** · This local candidate includes the ViceHook game base fix and an independent PlayStation reader. DualSense, DualSense Edge and DualShock 4 can use shared read-only USB or Bluetooth input even if the VISE bridge does not report them. Xbox stays on the host. Under [Manette], set Symboles to auto, ps or xbox. Your existing bindings and INI still work. Quick Mount Wheel is optional. Test after "ready" appears in the host log if it provides logging. The first controller wheel action reports PlayStation HID or ViceHook once for each source.
+
+**FR** · Cette version de test réunit le correctif de démarrage ViceHook et la lecture directe des DualSense, DualSense Edge et DualShock 4 en USB ou Bluetooth. La manette Xbox passe par le chargeur. Le paramètre Symboles de [Manette] accepte auto, ps ou xbox. Les anciens réglages restent valides. Quick Mount Wheel est facultatif. Attends le message « ready » si le chargeur tient un journal. La première ouverture à la manette indique la source, PlayStation HID ou ViceHook.
+
+Les liens ci-dessous concernent la version publiée 1.0.1. / The links below refer to the public 1.0.1 release.
+
 ![Under Cover Carry — nightclub cover art](images/under-cover-carry.png)
 
 Conceal an owned long gun from the weapon wheel and retrieve it from the same slot. By default, only one gun can be hidden and the character needs suitable outerwear.

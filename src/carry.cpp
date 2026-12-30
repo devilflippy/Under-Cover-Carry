@@ -4,6 +4,7 @@
 #include <utility>
 #include <windows.h>
 #include "hote.hpp"
+#include "controller_hid.hpp"
 #include <algorithm>
 #include <cmath>
 #include <type_traits>
@@ -78,9 +79,8 @@ bool normal(page::View& v){
  return v.find() && page::screen_id()==4 && !v.modify() && page::peek<uint8_t>(v.root+page::kTabWeapon);
 }
 touches::Keys keys;
-manette::Pad pad;
-BOOL (*readPad)(manette::Raw*);
-int (*padKind)();
+manette::ControllerInput<> controller;
+const auto& pad = controller.state.pad;
 qmw::Options optionsRoue{};
 
 // Emit startup diagnostics to the selected host only. No per-frame or direct file logging.
@@ -130,7 +130,7 @@ void script(){
  optionsRoue=qmw::Options::depuisIni(ini);
  if(!optionsRoue.dissimulation){startup("disabled in configuration");return;}
  if(optionsRoue.vetement)gardeRobe.charger(ini);
- if(!touches::option(ini,"Manette","Active",true))readPad=nullptr;
+ controller.configure(touches::option(ini,"Manette","Active",true),ini);
  keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
  if(!montage::start(native,startup,gameImage))return;
  if(!page::start(montage::g_base)){startup("incompatible wheel UI code");return;}
@@ -142,7 +142,7 @@ void script(){
      !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
    startup("concealment code unreadable or incompatible");return;
   }
-  startup("ready");
+  startup("1.0.2-rc2: waiting for player and inventory");
   manuel();
  }
 }
@@ -177,7 +177,7 @@ BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  if(!from(poly,"drawPoly"))return FALSE;
  dessin::g_poly=poly;
  if(!from(dessin::g_text,"drawTextFont")||!hote::bindWidth(from,dessin::g_width))return FALSE;
- from(readPad,"getPadState");from(padKind,"getPadKind");
+ controller.bind(from);
  add(self,script);return TRUE;
 }
 extern "C" __declspec(dllexport) BOOL QmwHiddenGuid(int slot,uint32_t item,montage::Guid* out){

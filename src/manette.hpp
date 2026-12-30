@@ -1,5 +1,4 @@
-// UnderCoverCarry : la manette de la page. ViceHook rend l'etat de toutes les manettes que Vodka voit : Xbox (XInput) et PlayStation (SDL 3),
-// avec les memes noms de boutons (A = croix, B = rond). Les boutons prennent ici les codes VK_GAMEPAD_* de Windows.
+// Shared Xbox / PlayStation input. Same button names and thresholds as Quick Mount Wheel.
 #pragma once
 #include <windows.h>
 #include <cmath>

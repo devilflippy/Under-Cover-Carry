@@ -343,17 +343,27 @@ void afficherManuel(page::View& v,bool appui){
 }
 void manuel(){
  for(int i=0;i<240;i++){p=me();if(p.a|p.b)break;g_wait(500);}
- if(!(p.a|p.b))return;
- g_wait(34500);p=me();if(!(p.a|p.b))return;
+ if(!(p.a|p.b)){startup("player not found during initialization");return;}
+ g_wait(34500);p=me();
+ if(!(p.a|p.b)){startup("player unavailable after loading");return;}
  inventaire=montage::inventory(p);
- if(!joueurValide())return;
+ if(!joueurValide()){startup("player or inventory unavailable");return;}
+ startup(controller.enabled ? "ready" : "ready (controller disabled)");
  CadenceRoue cadence;
+ bool padHeld=false, seenHost=false, seenSony=false;
  bool ouv=false,precedent=false,maintenu=false;
  uint64_t controleCoffre=0;
  for(;;){
   g_wait(0);
-  manette::Raw raw{};pad.read(readPad&&readPad(&raw)?&raw:nullptr);
+  controller.poll(padHeld);
+  if(controller.state.lost && keys.on_pad)attente=nullptr; // disconnect is not a request to confirm
   const bool tab=clavier(touches::tenir),lb=manetteAction(touches::tenir);
+  padHeld=lb&&!tab;
+  if(padHeld){
+   const bool hid=controller.state.source>0;
+   bool& seen=hid?seenSony:seenHost;
+   if(!seen){seen=true;startup(hid?"wheel input: PlayStation HID":"wheel input: ViceHook");}
+  }
   const bool armeDissimulee=std::any_of(std::begin(longues),std::end(longues),[](const Longue& l){return l.cachee;});
   const auto maintenant=GetTickCount64();
   if((tab||lb)&&!maintenu&&armeDissimulee&&premierPlan())preparerMalle();
@@ -391,7 +401,7 @@ void manuel(){
    continue;
   }
   keys.on_pad=lb&&!tab;
-  if(keys.on_pad)dessin::g_playstation=padKind&&padKind()==2;
+  if(keys.on_pad)dessin::g_playstation=controller.state.playstation;
   const bool pressed=keys.on_pad?(manetteAction(touches::piece_avant)||manetteAction(touches::piece_apres)):
                                 (clavier(touches::piece_avant)||clavier(touches::piece_apres));
   if(!ouv)loadLanguage();
