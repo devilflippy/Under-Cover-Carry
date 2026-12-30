@@ -7,9 +7,9 @@
 namespace {
 int shapes, labels;
 float left, right, top, bottom;
-std::string text;
+std::string renderedText;
 void reset(){
- shapes=labels=0;text.clear();
+ shapes=labels=0;renderedText.clear();
  left=top=1;right=bottom=0;
 }
 void polygon(const float* xy,int n,uint32_t){
@@ -37,6 +37,56 @@ void checkTranslations() {
 }
 #include "hote.hpp"
 #include <cstring>
+#include "montage.hpp"
+
+static void test_game_base() {
+    // Read-only checks against a local data buffer, without a running game or either loader.
+    static unsigned char* image;
+    static size_t calls;
+    static std::string message;
+    size_t size = 0;
+    for (const auto& c : montage::kCode)
+        if (size < c.at + sizeof c.bytes) size = c.at + sizeof c.bytes;
+    image = static_cast<unsigned char*>(VirtualAlloc(nullptr,size,MEM_RESERVE | MEM_COMMIT,PAGE_READWRITE));
+    assert(image);
+    for (const auto& c : montage::kCode) memcpy(image+c.at,c.bytes,sizeof c.bytes);
+    const auto legacy = +[](uint64_t id,const uint64_t*,int,uint64_t* out){
+        assert(id == montage::kGameBase);
+        ++calls; out[0] = reinterpret_cast<uint64_t>(image); return true;
+    };
+    const auto log = +[](const char* s){ message = s; };
+    const auto bind = [](auto& fn,const char* key){
+        assert(strcmp(key,"getGameBase")==0);
+        fn = +[]()->void* {return image;}; return true;
+    };
+    montage::GameImage host{};
+    assert(!montage::start(legacy,log,host));
+    assert(!calls && !montage::g_base && message.find("missing")!=std::string::npos);
+    host.getBase = +[]()->void* {return nullptr;};
+    assert(!montage::start(legacy,log,host));
+    assert(!calls && !montage::g_base && message.find("null")!=std::string::npos);
+    host.bind(bind,false);
+    assert(montage::start(legacy,log,host) && !calls);
+    host.bind(bind,true);
+    assert(montage::start(legacy,log,host) && !calls);
+    host.getBase = nullptr;
+    assert(montage::start(legacy,log,host) && calls==1);
+    host.getBase = +[]()->void* {return nullptr;};
+    assert(montage::start(legacy,log,host) && calls==2);
+    host.bind(bind,false);
+    for (const auto& c : montage::kCode) {
+        image[c.at] ^= 1;
+        assert(!montage::start(legacy,log,host));
+        assert(!montage::g_base && message.find("unexpected")!=std::string::npos);
+        image[c.at] ^= 1;
+    }
+    assert(calls==2);
+    assert(VirtualFree(image,0,MEM_RELEASE));
+    image=nullptr;
+    montage::g_call=nullptr;
+    montage::g_log=nullptr;
+}
+
 static void test_host() {
     using namespace hote;
     const auto local = GetModuleHandleW(nullptr);
@@ -63,11 +113,12 @@ static void test_host() {
 }
 int main(int argc,char** argv){
     test_host();
+    test_game_base();
 
     checkTranslations();
  using namespace rangement;
  dessin::g_poly=polygon;
- dessin::g_text=[](const char* s,float,float,float,uint32_t,int,int){++labels;text+=s;};
+ dessin::g_text=[](const char* s,float,float,float,uint32_t,int,int){++labels;renderedText+=s;};
  dessin::g_width=[](const char*,float,int){return .009f;};
  touches::Keys keys;
  keys.set(touches::piece_avant,"A",nullptr);
@@ -180,7 +231,7 @@ int main(int argc,char** argv){
   }
   for(auto e:{Etat::portee,Etat::reserve}){
    reset();assert(afficher({i,e,true,false,true,e==Etat::portee},keys));
-   assert(pad?(shapes==6&&!labels):(shapes==2&&text=="AE"));
+   assert(pad?(shapes==6&&!labels):(shapes==2&&renderedText=="AE"));
    const auto& [cx,cy]=positions[i];
    assert(left<dessin::sx(cx-.0912f)&&right>dessin::sx(cx+.0912f));
    assert(std::abs((top+bottom)/2-dessin::sy(cy))<.0001f);
@@ -189,9 +240,9 @@ int main(int argc,char** argv){
  }
  keys.on_pad=false;
  keys.set(touches::piece_avant,"Q",nullptr);
- reset();assert(afficher({4,Etat::reserve,true,false,true,false},keys)&&text=="QE");++tests;
+ reset();assert(afficher({4,Etat::reserve,true,false,true,false},keys)&&renderedText=="QE");++tests;
  keys.set(touches::piece_avant,"Aucune",nullptr);
- reset();assert(afficher({4,Etat::portee,true,false,true,true},keys)&&text=="E"&&left>.5f);++tests;
+ reset();assert(afficher({4,Etat::portee,true,false,true,true},keys)&&renderedText=="E"&&left>.5f);++tests;
  keys.set(touches::piece_apres,"Aucune",nullptr);
  reset();assert(!afficher({4,Etat::portee,true,false,true,true},keys)&&!labels&&!shapes);++tests;
  printf("Raccourcis : %d controles OK\n",tests);

@@ -5,7 +5,7 @@
 // The inventory can hold several copies of one gun (one in hand, others put away). Fitting "the M4" may therefore dress
 // the wrong one, which is what a trial of 25/12/2026 did. Here the copy is read from the hand itself.
 //
-//   montage::start(call, log);                                // once, false when the game is not 1.0.2.1
+//   montage::start(call, log, image);   // once, on the script thread; validate the game before use
 //   montage::Job job; job.start(slot, part);             // part 0: empty the slot
 //   job.step(ped, GetTickCount64());                          // each frame; job.state, then job.why
 //   job.start(slot, part, &guid);                            // another copy than the one in hand, a stored gun
@@ -145,19 +145,47 @@ constexpr Code kCode[] = {
     // what the character holds in each hand and on the back
     {0x050E1520, {0x89, 0xC8, 0x25, 0x00, 0x00, 0x3E, 0x00, 0x3D, 0x00, 0x00, 0x06, 0x00}},
 };
-inline bool start(Call call, Log log) {
+// Use the very same host as scriptRegister. Resolve in DllMain, call only on the script thread.
+struct GameImage {
+    void* (*getBase)() = nullptr;
+    bool bridge = false;
+    template<class Resolve> void bind(const Resolve& from, bool isBridge) {
+        bridge = isBridge;
+        from(getBase, "getGameBase");
+    }
+    uint64_t resolve() const {
+        if (getBase) {
+            if (void* base = getBase()) return reinterpret_cast<uint64_t>(base);
+        }
+        // VISEGBAS is a legacy bridge extension, not a game native in standalone ViceHook.
+        return bridge ? invoke_native(kGameBase) : 0;
+    }
+};
+inline bool start(Call call, Log log, GameImage image) {
     g_call = call; g_log = log;
-    g_base = invoke_native(kGameBase);
+    g_base = image.resolve();
+    if (!g_base) {
+        say("montage: game base unavailable (host=%s, getGameBase=%s)",
+            image.bridge ? "VISE bridge" : "standalone", image.getBase ? "null" : "missing");
+        return false;
+    }
     for (const Code& c : kCode) {
         uint8_t now[12]; SIZE_T n = 0;
-        if (!g_base || !ReadProcessMemory(GetCurrentProcess(), (void*)(g_base + c.at), now, 12, &n) || memcmp(now, c.bytes, 12)) {
-            say("montage : code du jeu different a %08X, rien ne sera monte", c.at);
+        if (!ReadProcessMemory(GetCurrentProcess(), (void*)(g_base + c.at), now, sizeof now, &n) || n != sizeof now) {
+            say("montage: game code unreadable at %08X", c.at);
+            g_base = 0;
+            return false;
+        }
+        if (memcmp(now, c.bytes, sizeof now)) {
+            say("montage: unexpected game code at %08X", c.at);
             g_base = 0;
             return false;
         }
     }
     return true;
 }
+// Legacy bench callers use only the VISE native.
+inline bool start(Call call, Log log) { return start(call, log, {nullptr, true}); }
 template <class F> F at(uint64_t rva) { return (F)(g_base + rva); }
 template <class T> T peek(uint64_t from) {
     T v{}; SIZE_T n = 0;

@@ -83,7 +83,15 @@ BOOL (*readPad)(manette::Raw*);
 int (*padKind)();
 qmw::Options optionsRoue{};
 
-// No frame logging or filesystem writes.
+// Emit startup diagnostics to the selected host only. No per-frame or direct file logging.
+montage::GameImage gameImage;
+void (*hostLog)(const char*) = nullptr;
+void startup(const char* message) {
+    char line[512];
+    snprintf(line, sizeof line, "UnderCoverCarry [%s]: %s", gameImage.bridge ? "VISE bridge" : "standalone", message);
+    if (hostLog) hostLog(line);
+    else { OutputDebugStringA(line); OutputDebugStringA("\n"); }
+}
 inline void say(const char*,...) {}
 char ini[MAX_PATH]{};
 std::wstring wordsBase;
@@ -120,16 +128,22 @@ bool wheelPaces(){
 void script(){
  g_wait(2000);
  optionsRoue=qmw::Options::depuisIni(ini);
- if(!optionsRoue.dissimulation)return;
+ if(!optionsRoue.dissimulation){startup("disabled in configuration");return;}
  if(optionsRoue.vetement)gardeRobe.charger(ini);
  if(!touches::option(ini,"Manette","Active",true))readPad=nullptr;
  keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
- if(montage::start(native,[](const char* s){say("%s",s);}) && page::start(montage::g_base)){
+ if(!montage::start(native,startup,gameImage))return;
+ if(!page::start(montage::g_base)){startup("incompatible wheel UI code");return;}
+ {
  constexpr unsigned char sig[]={0xb8,0x11,5,0,0,0x48,0x8d,0x15,0x84,3,0xc8,5};
  constexpr unsigned char sig2[]={0x56,0x57,0x53,0x48,0x83,0xec,0x20,0x48,0x8d,0x1d,0xc2,0x23,0xf6,8};
- if(!memcmp((void*)(montage::g_base+0x4f3f020),sig,sizeof sig)&&!memcmp((void*)(montage::g_base+0x81ac0),sig2,sizeof sig2)){
+  unsigned char a[sizeof sig], b[sizeof sig2];
+  if(!page::copy(montage::g_base+0x4f3f020,a,sizeof a)||memcmp(a,sig,sizeof sig)||
+     !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
+   startup("concealment code unreadable or incompatible");return;
+  }
+  startup("ready");
   manuel();
- }
  }
 }
 }
@@ -153,6 +167,8 @@ BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  BOOL lost=FALSE;
  if(!WideCharToMultiByte(CP_ACP,0,path,-1,ini,sizeof ini,nullptr,&lost)||lost)return FALSE;
  const hote::Api from(path);
+ gameImage.bind(from,from.provider==hote::Provider::bridge);
+ from(hostLog,"logLine");
  OutputDebugStringA("UnderCoverCarry ViceHook: ");
  OutputDebugStringA(from.name());
  OutputDebugStringA("\n");
