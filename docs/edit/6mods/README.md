@@ -1,21 +1,25 @@
-# Under Cover Carry 1.0.1 · 6Mods
+# Under Cover Carry 1.0.2-rc4 · 6Mods
 
 ## Français
 
-Sauvegarde ta partie et ferme le jeu. Dans 6Mods, vérifie que le dossier VISE correspond à ton lanceur actif. Utilise le pont ViceHook de VISE. Ce ZIP ne fournit aucun chargeur.
+Récupère les armes dissimulées avant de sauvegarder et de quitter le jeu. Jeu fermé, copie ton UnderCoverCarry.ini hors du dossier de jeu avant la mise à jour. Pour les anciennes versions, cherche-le à côté du .asi. Conserve aussi tes traductions personnalisées.
 
-Si le mod est déjà installé, conserve ton fichier .ini et récupère les armes dissimulées avant de quitter la partie. Désinstalle uniquement la copie précédente. Ne garde jamais deux copies de UnderCoverCarry.asi dans mods et plugins.
+1. Vérifie que le profil 6Mods pointe vers le bon dossier VISE. Utilise son pont ViceHook.
+2. Si 6Mods propose une mise à jour de la même fiche, utilise cette option. Pour un ZIP local, importe Under-Cover-Carry-1.0.2-rc4-6Mods.zip depuis Mes mods. Si 6Mods le traite comme un autre mod en conflit, retire seulement l’ancienne entrée après sauvegarde. Garde une seule copie active.
+3. Vérifie que les 15 fichiers ciblent les plugins VISE, avec leurs sous-dossiers. UnderCoverCarry.asi reste dans plugins. Conserve le sous-dossier Languages de UnderCoverCarry. Ne remplace aucun chargeur.
 
-Dans Mes mods, choisis Installer une archive du PC. Sélectionne Under-Cover-Carry-1.0.1-6Mods.zip. Vérifie que les 15 fichiers vont dans Plugins VISE. Annule si le gestionnaire propose de remplacer un chargeur. Rétablis tes réglages dans plugins après installation.
+Au premier lancement, le mod crée `plugins/UnderCoverCarry/UnderCoverCarry.ini` depuis l’ancien fichier s’il existe encore ou depuis `UnderCoverCarry.default.ini`. Un fichier personnel déjà présent dans le nouveau dossier est prioritaire. Modifie le fichier personnel, le modèle est remplacé lors des mises à jour. Si nécessaire, restaure tes fichiers personnels dans `plugins/UnderCoverCarry/` avec le jeu fermé. Le mod ne supprime aucun ancien fichier.
 
-Le guide en français est dans docs/fr.pdf. Les documents restent dans le ZIP.
+Pour les commandes, consulte docs/fr.pdf dans le ZIP.
 
 ## English
 
-Back up your save and close the game. Point 6Mods at the VISE folder of the active runner. Use the ViceHook bridge supplied by VISE. No loader is bundled here.
+Retrieve concealed weapons before saving and exiting. Close the game and back up UnderCoverCarry.ini outside the game folder before updating. In older versions it sits next to the .asi. Keep your custom translations too.
 
-Before switching packages, retrieve concealed guns before quitting and keep your .ini. Remove only the previous copy of this mod. Do not keep UnderCoverCarry.asi in both mods and plugins.
+1. Check that the selected 6Mods profile targets the right VISE folder. Use the included VISE ViceHook bridge.
+2. If 6Mods offers an update for the same listing, use it. For a local ZIP, import Under-Cover-Carry-1.0.2-rc4-6Mods.zip under My Mods. If 6Mods treats it as a different, conflicting mod, back up your files before removing only the old entry. Keep one active copy.
+3. Verify that all 15 files target VISE plugins with subfolders intact. Keep UnderCoverCarry.asi in plugins and the Languages folder under UnderCoverCarry. Do not replace the loader.
 
-In My Mods, import Under-Cover-Carry-1.0.1-6Mods.zip from your PC. Verify that all 15 files target VISE plugins. Cancel if asked to replace a loader. Restore your settings under plugins after installation.
+On first launch the mod creates `plugins/UnderCoverCarry/UnderCoverCarry.ini` from a remaining legacy INI or from `UnderCoverCarry.default.ini`. An existing personal INI in the new location always wins. Edit the personal file. Updates replace the template. If needed, restore your personal files to `plugins/UnderCoverCarry/` while the game is closed. The mod never deletes legacy files.
 
-See docs/en.pdf for controls. Documentation stays inside the ZIP.
+See docs/en.pdf inside the ZIP for controls.

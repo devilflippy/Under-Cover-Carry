@@ -78,7 +78,7 @@ def build(path, output=DOC, installation=None):
     def header(n):
         rect(0, 0, W, 114, INK)
         rect(0, 0, 8, 114, accent)
-        put(42, 33, "GTA VI    /    1.0.1" + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
+        put(42, 33, "GTA VI    /    1.0.2-rc4" + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
         put(W-42, 33, lang, body, 11, PAPER, True)
         put(40, 76, title, "Bold", 31, PAPER)
         put(42, 99, label if n == 1 else settings, body, 12, PAPER)
@@ -119,7 +119,7 @@ def build(path, output=DOC, installation=None):
     c.showPage()
     header(2)
     ini = title.replace(" ", "") + ".ini"
-    put(42, 144, folder + ini, "Bold", 12, dark)
+    put(42, 144, folder + title.replace(" ", "") + "/" + ini, "Bold", 12, dark)
     y = 165
     for line in wrap(default, body, 11, W-84):
         put(42, y, line, body, 11)

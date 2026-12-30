@@ -6,9 +6,9 @@ root = Path(__file__).resolve().parents[1]
 mod = "UnderCoverCarry"
 wheel = mod == "QuickMountWheel"
 langs = "de en es es-mx fr it ja ko pl pt-br ru zh-cn zh-tw".split()
-assets = [mod + ".ini", *(f"{mod}.{lang}.txt" for lang in langs)]
+assets = [f"{mod}/{mod}.default.ini", *(f"{mod}/Languages/{mod}.{lang}.txt" for lang in langs)]
 if wheel:
-    assets += [mod + ".txt", *(f"{mod}/jeu-{n:02}.png" for n in range(2, 14))]
+    assets += [f"{mod}/Data/{mod}.txt", *(f"{mod}/Icons/jeu-{n:02}.png" for n in range(2, 14))]
 base = {a: (root / "mods" / a).read_bytes() for a in assets}
 base[mod + ".asi"] = (root / "out" / "mods" / (mod + ".asi")).read_bytes()
 for host, folder in [("VISE", "plugins"), ("ViceHook", "mods")]:

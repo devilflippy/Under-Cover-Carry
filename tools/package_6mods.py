@@ -1,4 +1,4 @@
-"""Repackage the verified public v1.0.1 ZIP for 6Mods. No game or build tools needed."""
+"""Repackage the verified 1.0.2-rc4 ZIP for 6Mods. No game or build tools needed."""
 from hashlib import sha256
 from pathlib import Path
 import sys
@@ -7,16 +7,16 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import manuals
 
-NAME = "Under-Cover-Carry-1.0.1"
-DIGEST = "fbc0810de3077412b731eb2d1aacc21430456fee4909a7fe37a5c60ce67debc6"
+NAME = "Under-Cover-Carry-1.0.2-rc4"
+DIGEST = "7874376ce244f8c6d21f090986a5f42a3917bea9aed07d22552adc71ae7d6351"
 LANGUAGES = "de en es es-mx fr it ja ko pl pt-br ru zh-cn zh-tw".split()
 ROOT = Path(__file__).resolve().parents[1]
 EDIT = ROOT / "docs" / "edit" / "6mods"
 
 
 def check_layout(payload, docs):
-    allowed = {"UnderCoverCarry.asi", "UnderCoverCarry.ini"}
-    allowed.update(f"UnderCoverCarry.{lang}.txt" for lang in LANGUAGES)
+    allowed = {"UnderCoverCarry.asi", "UnderCoverCarry/UnderCoverCarry.default.ini"}
+    allowed.update(f"UnderCoverCarry/Languages/UnderCoverCarry.{lang}.txt" for lang in LANGUAGES)
     expected = {"plugins/" + name for name in allowed}
     guides = {"docs/README.md", "docs/LICENSE", "docs/licenses/vicehook.txt", "docs/licenses/vise.txt"}
     guides.update(f"docs/{lang}.pdf" for lang in LANGUAGES)
@@ -28,7 +28,7 @@ def check_layout(payload, docs):
 
 def build(source):
     if sha256(source.read_bytes()).hexdigest() != DIGEST:
-        raise ValueError("Expected the unmodified public " + NAME + ".zip")
+        raise ValueError("Expected the unmodified " + NAME + ".zip")
     payload = {}
     docs = {"docs/README.md": (EDIT / "README.md").read_bytes()}
     with ZipFile(source) as original:

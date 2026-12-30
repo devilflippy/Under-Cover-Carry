@@ -4,6 +4,7 @@
 #include <utility>
 #include <windows.h>
 #include "hote.hpp"
+#include "modfiles.hpp"
 #include "controller_hid.hpp"
 #include <algorithm>
 #include <cmath>
@@ -94,7 +95,7 @@ void startup(const char* message) {
 }
 inline void say(const char*,...) {}
 char ini[MAX_PATH]{};
-std::wstring wordsBase;
+modfiles::Files files;
 void loadLanguage(){
     char code[24]{};
     GetPrivateProfileStringA("Langue","Langue","auto",code,sizeof code,ini);
@@ -110,7 +111,7 @@ void loadLanguage(){
     dessin::words.words.clear();
     dessin::g_font=2;
     for(const auto& c:langue::files(lang)){
-        const auto path=wordsBase+L"."+std::wstring(c.begin(),c.end())+L".txt";
+        const auto path=files.language(c);
         if(auto f=_wfopen(path.c_str(),L"r")){
             dessin::words.speak(f);
             fclose(f);
@@ -142,7 +143,7 @@ void script(){
      !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
    startup("concealment code unreadable or incompatible");return;
   }
-  startup("1.0.2-rc3: waiting for player and inventory");
+  startup("1.0.2-rc4: waiting for player and inventory");
   manuel();
  }
 }
@@ -162,10 +163,10 @@ BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  if(length==0||length>=MAX_PATH)return FALSE;
  wchar_t* ext=wcsrchr(path,L'.');
  if(!ext || wcslen(ext)!=4)return FALSE;
- wordsBase.assign(path,ext);
- wcscpy(ext,L".ini");
+ files.init(path);
+ const auto config=files.config();
  BOOL lost=FALSE;
- if(!WideCharToMultiByte(CP_ACP,0,path,-1,ini,sizeof ini,nullptr,&lost)||lost)return FALSE;
+ if(!WideCharToMultiByte(CP_ACP,0,config.c_str(),-1,ini,sizeof ini,nullptr,&lost)||lost)return FALSE;
  const hote::Api from(path);
  gameImage.bind(from,from.provider==hote::Provider::bridge);
  from(hostLog,"logLine");

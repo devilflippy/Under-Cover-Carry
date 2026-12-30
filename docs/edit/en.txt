@@ -3,10 +3,10 @@ English
 Story Mode • User guide
 Settings
 Default values shown. Use 1 to enable and 0 to disable. Restart after editing.
-mods/UnderCoverCarry.en.txt
+mods/UnderCoverCarry/Languages/UnderCoverCarry.en.txt
 For clothing mods, add an inventory item hash in [Clothing.Addons]. Use an allowed type and cut from the INI file. Cropped and sleeveless items are excluded.
 Installation
-Back up your save and close the game. With VISE and ViceHook installed, copy mods from the compiled package (ZIP) next to vodka.exe. The source ZIP alone cannot run.
+Back up your save and close the game. With VISE and ViceHook installed, copy mods from the compiled package (ZIP) next to vodka.exe. The source ZIP alone cannot run. Launch once to create your INI. Back it up before updating.
 Controls
 Hold Tab or LB/L1. Highlight an owned long gun. Press Q or E (A or E on AZERTY) or left or right on the D-pad. Press again to cancel. Release the wheel to confirm. Repeat to retrieve the gun. The crossed-out eye marks a hidden gun. A pickup without a matching ownership ID is excluded. Wear a recognized jacket, coat or hoodie. Retrieve the gun before switching characters, saving or uninstalling.
 Language

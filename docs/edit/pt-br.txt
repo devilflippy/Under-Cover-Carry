@@ -3,10 +3,10 @@ Português (Brasil)
 Modo História • Guia
 Configurações
 Valores padrão. Use 1 para ativar e 0 para desativar. Reinicie após editar.
-mods/UnderCoverCarry.pt-br.txt
+mods/UnderCoverCarry/Languages/UnderCoverCarry.pt-br.txt
 Para mods de roupas, adicione o hash do item do inventário em [Clothing.Addons]. Use tipo e corte permitidos no INI. Peças curtas e sem mangas ficam de fora.
 Instalação
-Faça uma cópia do jogo salvo e feche o jogo. Com VISE e ViceHook instalados, copie mods do pacote compilado (ZIP) para junto de vodka.exe. Só o ZIP do código-fonte não basta.
+Faça uma cópia do jogo salvo e feche o jogo. Com VISE e ViceHook instalados, copie mods do pacote compilado (ZIP) para junto de vodka.exe. Só o ZIP do código-fonte não basta. Abra o jogo uma vez para criar seu INI. Faça uma cópia antes de atualizar.
 Controles
 Segure Tab ou LB/L1 e destaque uma arma longa sua. Pressione Q ou E (A ou E em AZERTY) ou esquerda ou direita no direcional. Pressione de novo para cancelar. Solte o botão da roda para confirmar. Repita para recuperar a arma. O olho riscado indica uma arma escondida. Armas recolhidas sem o identificador de propriedade correto ficam de fora. Use uma jaqueta, casaco ou moletom com capuz reconhecido. Recupere a arma antes de trocar de personagem, salvar ou desinstalar.
 Idioma

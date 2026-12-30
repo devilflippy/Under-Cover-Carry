@@ -3,10 +3,10 @@ Under Cover Carry
 故事模式 / 使用指南
 設定
 下方為預設值。1 為開啟，0 為關閉。修改後請重新啟動遊戲。
-mods/UnderCoverCarry.zh-tw.txt
+mods/UnderCoverCarry/Languages/UnderCoverCarry.zh-tw.txt
 使用服裝模組時，在 [Clothing.Addons] 中加入物品欄中服裝的雜湊值。類型與剪裁必須符合 INI 檔案的規定。短版和無袖上衣不符合要求。
 安裝
-備份存檔並關閉遊戲。安裝 VISE 和 ViceHook 後，將編譯套件 (ZIP) 中的 mods 複製到 vodka.exe 所在的資料夾。只下載原始碼 ZIP 無法執行。
+備份存檔並關閉遊戲。安裝 VISE 和 ViceHook 後，將編譯套件 (ZIP) 中的 mods 複製到 vodka.exe 所在的資料夾。只下載原始碼 ZIP 無法執行。 首次啟動遊戲時會建立 INI 檔案。更新前請備份。
 操作
 按住 Tab 或 LB/L1，選取自己擁有的長槍。按 Q 或 E（AZERTY 鍵盤為 A 或 E），也可按方向鍵左或右。再按一次可取消。放開武器輪盤按鈕確認。重複操作即可取回。 有斜線的眼睛代表隱藏的武器。拾取的武器若無相符的所有權識別碼便無法隱藏。請穿上可辨識的夾克、大衣或連帽上衣。切換角色、存檔或解除安裝前請取回武器。
 語言

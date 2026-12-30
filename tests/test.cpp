@@ -23,7 +23,7 @@ void polygon(const float* xy,int n,uint32_t){
 void checkTranslations() {
     Words table;
     for (const char* locale : {"en","fr","de","it","es","es-mx","pt-br","pl","ru","ja","ko","zh-cn","zh-tw"}) {
-        const auto path = std::string("../mods/UnderCoverCarry.") + locale + ".txt";
+        const auto path = std::string("../mods/UnderCoverCarry/Languages/UnderCoverCarry.") + locale + ".txt";
         auto f = fopen(path.c_str(), "r");
         assert(f);
         const int count = table.speak(f);
