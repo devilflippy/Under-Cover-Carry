@@ -6,13 +6,13 @@ Conceal an owned long gun from the weapon wheel and retrieve it from the same sl
 
 Dissimule une arme longue qui t’appartient directement depuis la roue. Par défaut, tu peux en cacher une à la fois, avec une veste, un manteau ou un sweat à capuche compatible.
 
-**GTA VI · Story Mode · PC · 1.0.2-rc4**
+**GTA VI · Story Mode · PC · 1.0.2**
 
-**[Previous public version / Ancienne version publique 1.0.1](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.1/Under-Cover-Carry-1.0.1-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.1/Under-Cover-Carry-1.0.1-6Mods.sha256)
+**[Download / Télécharger · Under-Cover-Carry-1.0.2-6Mods.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.sha256)
 
-**6Mods + VISE** — Choose the matching Under-Cover-Carry-1.0.2-rc4-6Mods.zip in **My Mods → Install an archive from this PC**. Confirm that all **15 files** target **VISE plugins**. The 13 guides, README and license notices stay in `docs/` inside the ZIP. Use VISE's included ViceHook bridge. Keep one installation only. Retrieve concealed guns and back up your INI before removing a previous copy.
+**6Mods + VISE** — Choose the matching Under-Cover-Carry-1.0.2-6Mods.zip in **My Mods → Install an archive from this PC**. Confirm that all **15 files** target **VISE plugins**. The 13 guides, README and license notices stay in `docs/` inside the ZIP. Use VISE's included ViceHook bridge. Keep one installation only. Retrieve concealed guns and back up your INI before removing a previous copy.
 
-**6Mods + VISE** — Dans **Mes mods → Installer une archive du PC**, sélectionne Under-Cover-Carry-1.0.2-rc4-6Mods.zip. Vérifie que les **15 fichiers** vont dans **Plugins VISE**. Les 13 guides, le README et les licences restent dans `docs/` dans le ZIP. Utilise le pont ViceHook fourni par VISE. Garde une seule installation. Récupère les armes dissimulées et sauvegarde tes réglages avant de retirer une ancienne copie.
+**6Mods + VISE** — Dans **Mes mods → Installer une archive du PC**, sélectionne Under-Cover-Carry-1.0.2-6Mods.zip. Vérifie que les **15 fichiers** vont dans **Plugins VISE**. Les 13 guides, le README et les licences restent dans `docs/` dans le ZIP. Utilise le pont ViceHook fourni par VISE. Garde une seule installation. Récupère les armes dissimulées et sauvegarde tes réglages avant de retirer une ancienne copie.
 
 [6Mods package guide / Guide du paquet 6Mods](docs/edit/6mods/README.md)
 
@@ -20,7 +20,11 @@ Dissimule une arme longue qui t’appartient directement depuis la roue. Par dé
 
 **Pourquoi garder les .txt ?** Le mod lit les traductions des menus dans `UnderCoverCarry/Languages/UnderCoverCarry.<langue>.txt`. Seul le contenu de `plugins/` doit être installé.
 
-### 1.0.2-rc4 · Installation
+### 1.0.2 · DualSense & installation
+
+**EN** · This release adds PS5 DualSense support and fixes dropped L1 input when Windows batches USB reports. It also improves game detection with standalone ViceHook and the VISE bridge. The tested binaries retain the build ID `1.0.2-rc4` in diagnostic logs.
+
+**FR** · Cette version ajoute la prise en charge de la DualSense PS5 et corrige les interruptions de L1 quand Windows regroupe plusieurs rapports USB. La détection du jeu a aussi été améliorée avec ViceHook autonome et le pont VISE. Les modules validés conservent l’identifiant `1.0.2-rc4` dans les journaux.
 
 **FR** · Récupère les armes dissimulées avant de sauvegarder et de quitter le jeu. Sauvegarde ton UnderCoverCarry.ini avant l’installation. Garde le dossier `UnderCoverCarry/` à côté de `UnderCoverCarry.asi`. Le premier lancement crée `UnderCoverCarry/UnderCoverCarry.ini` depuis ton ancien fichier s’il est encore présent ou depuis le modèle `UnderCoverCarry.default.ini`. Les réglages personnels existants sont conservés. Les traductions sont dans `UnderCoverCarry/Languages/`. Cette version garde la lecture directe de la DualSense, le correctif des doubles rapports USB et le support Xbox via ViceHook.
 
@@ -34,7 +38,7 @@ Les commandes de dissimulation et l’œil barré pouvaient disparaître sous VI
 
 ### Manual installation / Installation manuelle
 
-[Previous public version / Ancienne version publique Under-Cover-Carry-1.0.1.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.1/Under-Cover-Carry-1.0.1.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.1/SHA256SUMS.txt)
+[Download / Télécharger · Under-Cover-Carry-1.0.2.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/SHA256SUMS.txt)
 
 Use the mod ZIP in Releases. GitHub source archives do not include playable modules.
 
@@ -75,7 +79,7 @@ Copy the contents of the release **mods** folder into **mods** beside vodka.exe.
 
 ## Editing and rebuilding
 
-- To reproduce the 6Mods ZIP with the same binaries, run `python tools/package_6mods.py path/to/Under-Cover-Carry-1.0.2-rc4.zip` using the verified manual test ZIP, Python 3.10+, ReportLab and the guide fonts. The script checks the original SHA-256 and writes the ZIP and its checksum to `out/`. Edit the translated installation paragraphs in [install.txt](docs/edit/6mods/install.txt).
+- To reproduce the 6Mods ZIP with the same binaries, run `python tools/package_6mods.py path/to/Under-Cover-Carry-1.0.2.zip` using the verified manual release ZIP, Python 3.10+, ReportLab and the guide fonts. The script checks the original SHA-256 and writes the ZIP and its checksum to `out/`. Edit the translated installation paragraphs in [install.txt](docs/edit/6mods/install.txt).
 - [Settings template](mods/UnderCoverCarry/UnderCoverCarry.default.ini) groups options by feature and includes English explanations. The second page of each guide explains the switches in that language. Keep the original key names. Restart after edits.
 - In [Languages](mods/UnderCoverCarry/Languages), edit the right side of each **English key = translation** line in **UnderCoverCarry.xx.txt**. Keep the spaces around the equals sign and save as UTF-8. Missing entries fall back to English. Keep each line under 398 bytes. Set **Langue = auto** or choose a code such as **fr** or **es-mx**.
 - The [editable guides](docs/edit) use one line per field. Rows below the text use **key|default|description**. Run **python tools/manuals.py** with Python 3 and ReportLab to regenerate the PDFs. The script uses Windows fonts. Set GUIDE_FONTS to override the font directory.

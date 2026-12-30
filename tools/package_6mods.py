@@ -1,4 +1,4 @@
-"""Repackage the verified 1.0.2-rc4 ZIP for 6Mods. No game or build tools needed."""
+"""Repackage the verified 1.0.2 ZIP for 6Mods. No game or build tools needed."""
 from hashlib import sha256
 from pathlib import Path
 import sys
@@ -7,8 +7,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import manuals
 
-NAME = "Under-Cover-Carry-1.0.2-rc4"
-DIGEST = "7874376ce244f8c6d21f090986a5f42a3917bea9aed07d22552adc71ae7d6351"
+NAME = "Under-Cover-Carry-1.0.2"
+DIGEST = "9b622086950ce08e32045c940f2dd91db7e9eaa154a9dd4c6ceafc9995ccdc4a"
 LANGUAGES = "de en es es-mx fr it ja ko pl pt-br ru zh-cn zh-tw".split()
 ROOT = Path(__file__).resolve().parents[1]
 EDIT = ROOT / "docs" / "edit" / "6mods"
