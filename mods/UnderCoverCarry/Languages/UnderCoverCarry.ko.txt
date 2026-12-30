@@ -2,7 +2,9 @@
 # English key = translation
 
 One weapon already hidden = 이미 무기 한 자루를 숨겼습니다
-Jacket, coat or hoodie required = 재킷, 코트 또는 후드티가 필요합니다
+Jacket, coat or hoodie required = 재킷, 코트 또는 후드 집업 필요
+Short weapons only = 짧은 무기만 허용
+Weapon not recognized = 무기를 인식할 수 없음
 Outfit not recognized = 의상을 인식할 수 없습니다
 Hide on close = 닫을 때 숨기기
 Retrieve on close = 닫을 때 꺼내기

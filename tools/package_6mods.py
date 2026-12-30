@@ -1,4 +1,4 @@
-"""Repackage the verified 1.0.2 ZIP for 6Mods. No game or build tools needed."""
+"""Repackage the verified 1.1.0 ZIP for 6Mods. No game or build tools needed."""
 from hashlib import sha256
 from pathlib import Path
 import sys
@@ -7,8 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import manuals
 
-NAME = "Under-Cover-Carry-1.0.2"
-DIGEST = "9b622086950ce08e32045c940f2dd91db7e9eaa154a9dd4c6ceafc9995ccdc4a"
+NAME = "Under-Cover-Carry-1.1.0"
 LANGUAGES = "de en es es-mx fr it ja ko pl pt-br ru zh-cn zh-tw".split()
 ROOT = Path(__file__).resolve().parents[1]
 EDIT = ROOT / "docs" / "edit" / "6mods"
@@ -19,6 +18,8 @@ def check_layout(payload, docs):
     allowed.update(f"UnderCoverCarry/Languages/UnderCoverCarry.{lang}.txt" for lang in LANGUAGES)
     expected = {"plugins/" + name for name in allowed}
     guides = {"docs/README.md", "docs/LICENSE", "docs/licenses/vicehook.txt", "docs/licenses/vise.txt"}
+    guides.update("docs/licenses/" + file + ".txt" for file in
+                  ("devilflippy-mit", "kerosene", "neon-weapon-wheel"))
     guides.update(f"docs/{lang}.pdf" for lang in LANGUAGES)
     if set(payload) != expected or set(docs) != guides:
         raise ValueError(f"Unexpected or missing paths: {sorted((expected ^ payload.keys()) | (guides ^ docs.keys()))}")
@@ -27,7 +28,8 @@ def check_layout(payload, docs):
 
 
 def build(source):
-    if sha256(source.read_bytes()).hexdigest() != DIGEST:
+    digest = sha256(source.read_bytes()).hexdigest()
+    if source.name != NAME + ".zip" or source.with_suffix(".sha256").read_text("ascii").split() != [digest, source.name]:
         raise ValueError("Expected the unmodified " + NAME + ".zip")
     payload = {}
     docs = {"docs/README.md": (EDIT / "README.md").read_bytes()}

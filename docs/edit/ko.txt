@@ -8,7 +8,7 @@ mods/UnderCoverCarry/Languages/UnderCoverCarry.ko.txt
 설치
 저장 데이터를 백업하고 게임을 종료하세요. VISE와 ViceHook을 설치한 다음 빌드된 패키지(ZIP)의 mods 폴더를 vodka.exe와 같은 위치에 복사하세요. 소스 ZIP만으로는 실행되지 않습니다. 첫 실행 시 INI 파일이 생성됩니다. 업데이트 전에 백업하세요.
 조작법
-Tab 또는 LB/L1을 누른 채 소유한 장총을 선택하세요. Q 또는 E(AZERTY는 A 또는 E)나 방향 패드 왼쪽 또는 오른쪽을 누르세요. 다시 누르면 취소됩니다. 무기 선택 버튼을 놓으면 적용됩니다. 같은 방법으로 다시 꺼낼 수 있습니다. 빗금 친 눈은 숨긴 무기를 뜻합니다. 소유 식별자가 일치하지 않는 습득 무기는 제외됩니다. 인식되는 재킷, 코트 또는 후드티를 착용하세요. 캐릭터 변경, 저장 또는 모드 제거 전에 무기를 꺼내세요.
+재킷, 코트 또는 후드 집업을 착용하세요. Tab 또는 LB/L1을 누른 채 구매한 장총을 선택하고 B 또는 방향 패드 아래쪽을 누르세요. 다시 누르면 취소되고 무기 휠 버튼을 놓으면 확정됩니다. 같은 방법으로 무기를 꺼냅니다. 눈에 빗금이 있으면 숨김 상태이고 빨간 X는 숨길 수 없다는 뜻입니다. 저장, 불러오기, 캐릭터 변경 또는 모드 삭제 전에 무기를 꺼내세요.
 언어
 UnderCoverCarry.ini에서 Langue = auto를 유지하면 게임 언어를 따릅니다. 직접 지정하려면 Langue = ko로 설정하세요. 아래 UTF-8 파일에서 등호 오른쪽만 수정하고 게임을 다시 시작하세요.
 제거
@@ -22,3 +22,15 @@ RappelCoffre|1|트렁크 무기 목록을 이용할 때 무기를 복원합니�
 RappelAnticipeCoffre|1|트렁크를 열면 미리 복원합니다. 다른 차량에서도 작동할 수 있습니다. 0이면 목록을 닫을 때까지 기다립니다.
 AntiClignotement|1|약 60 Hz로 깜박임을 줄입니다. 다른 스크립트가 느려질 수 있습니다.
 Active|1|이 모드에서 컨트롤러를 사용합니다.
+ArmesCourtes|1|짧은 무기 목록을 사용합니다. 0이면 크기 및 분류 제한이 해제됩니다.
+1은 해당 분류의 모든 모델을 추가하고 0은 기본 목록을 유지합니다. 기존 INI의 [Options.Concealment.Restrictions]에 ArmesCourtes = 1을 추가하고 UnderCoverCarry.default.ini에서 [Weapons.Categories]를 복사하세요.
+테스트 중 훔친 Kozlov Hind를 차량 트렁크에 넣자 사라졌습니다. 구매한 모델은 트렁크에서 테스트하지 않았습니다. 훔친 Hind는 트렁크에 보관하지 마세요.
+Mitraillettes|기관단총
+FusilsAPompe|산탄총
+FusilsAssaut|돌격소총
+Fusils|소총
+FusilsPrecision|저격소총
+Mitrailleuses|기관총
+Lanceurs|발사기
+ArmesSpeciales|특수 무기
+Autres|기타

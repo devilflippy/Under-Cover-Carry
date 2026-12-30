@@ -2,7 +2,9 @@
 # English key = translation
 
 One weapon already hidden = すでに1丁隠しています
-Jacket, coat or hoodie required = ジャケット、コート、パーカーが必要です
+Jacket, coat or hoodie required = ジャケット、コート、ジップパーカーが必要です
+Short weapons only = 短い武器のみ
+Weapon not recognized = 武器を認識できません
 Outfit not recognized = 服装を認識できません
 Hide on close = 閉じると隠す
 Retrieve on close = 閉じると取り出す

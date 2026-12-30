@@ -2,7 +2,9 @@
 # English key = translation
 
 One weapon already hidden = One weapon already hidden
-Jacket, coat or hoodie required = Jacket, coat or hoodie required
+Jacket, coat or hoodie required = Jacket, coat or zip-up hoodie required
+Short weapons only = Short weapons only
+Weapon not recognized = Weapon not recognized
 Outfit not recognized = Outfit not recognized
 Hide on close = Hide on close
 Retrieve on close = Retrieve on close

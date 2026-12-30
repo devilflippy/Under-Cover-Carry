@@ -8,7 +8,7 @@ Dla modów odzieży wpisz hash przedmiotu z ekwipunku w [Clothing.Addons]. Wybie
 Instalacja
 Zrób kopię zapisu i zamknij grę. Po instalacji VISE i ViceHook skopiuj mods ze skompilowanego pakietu (ZIP) obok vodka.exe. Sam plik ZIP ze źródłami nie wystarczy. Uruchom grę, aby utworzyć plik INI. Przed aktualizacją zrób kopię.
 Sterowanie
-Przytrzymaj Tab lub LB/L1 i wskaż własną broń długą. Naciśnij Q lub E (A lub E na AZERTY) albo lewo lub prawo na krzyżaku. Ponowne naciśnięcie anuluje wybór. Puść przycisk koła, aby zatwierdzić. Powtórz, aby odzyskać broń. Przekreślone oko oznacza ukrytą broń. Znaleziona broń bez zgodnego identyfikatora własności jest wykluczona. Załóż rozpoznawaną kurtkę, płaszcz lub bluzę z kapturem. Wyjmij broń przed zmianą postaci, zapisem lub usunięciem moda.
+Załóż kurtkę, płaszcz lub rozpinaną bluzę z kapturem. Przytrzymaj Tab lub LB/L1 i wskaż kupioną broń długą. Naciśnij B lub dół krzyżaka. Naciśnij ponownie, aby anulować. Puść przycisk koła, aby potwierdzić. Powtórz, by odzyskać broń. Przekreślone oko = ukryta. Czerwony X = niedostępna. Odzyskaj broń przed zapisem, wczytaniem gry, zmianą postaci lub odinstalowaniem.
 Język
 W UnderCoverCarry.ini zostaw Langue = auto dla języka gry lub ustaw Langue = pl. W podanym pliku UTF-8 zmieniaj tylko tekst na prawo od znaku równości. Uruchom grę ponownie.
 Usuwanie moda
@@ -22,3 +22,15 @@ RappelCoffre|1|Przywrócenie broni przy użyciu ekwipunku w bagażniku.
 RappelAnticipeCoffre|1|Wcześniejszy zwrot przy otwartym bagażniku, także innego auta. Przy 0 dopiero po zamknięciu ekwipunku.
 AntiClignotement|1|Ograniczenie migotania koła przy około 60 Hz. Inne skrypty mogą zwolnić.
 Active|1|Obsługa kontrolera w modzie.
+ArmesCourtes|1|Używa listy krótkiej broni. Wartość 0 wyłącza filtry rozmiaru i kategorii.
+Wpisz 1, aby dodać wszystkie modele z kategorii. Przy 0 zachowasz podstawowy wybór. W starszym INI dodaj ArmesCourtes = 1 w [Options.Concealment.Restrictions] i skopiuj [Weapons.Categories] z UnderCoverCarry.default.ini.
+Podczas testu skradziony Kozlov Hind zniknął po schowaniu w bagażniku pojazdu. Kupionej wersji nie testowano w bagażniku. Nie chowaj tam skradzionego Hinda.
+Mitraillettes|Pistolety maszynowe
+FusilsAPompe|strzelby
+FusilsAssaut|karabiny szturmowe
+Fusils|karabiny
+FusilsPrecision|karabiny wyborowe
+Mitrailleuses|karabiny maszynowe
+Lanceurs|wyrzutnie
+ArmesSpeciales|broń specjalna
+Autres|pozostałe grupy

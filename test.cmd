@@ -7,7 +7,12 @@ cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /DNOMINMAX /Isrc tests\contro
 build\controller_test.exe || exit /b 1
 cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /DNOMINMAX /Isrc tests\modfiles_test.cpp /Fo:build\modfiles_test.obj /Fe:build\modfiles_test.exe /link user32.lib || exit /b 1
 build\modfiles_test.exe || exit /b 1
+cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /DPUBLIE /Isrc tests\verdict_test.cpp /Fo:build\verdict_test.obj /Fe:build\verdict_test.exe /link user32.lib || exit /b 1
+build\verdict_test.exe || exit /b 1
+cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /DPUBLIE /Isrc tests\inventaire_test.cpp /Fo:build\inventaire_test.obj /Fe:build\inventaire_test.exe /link user32.lib || exit /b 1
+build\inventaire_test.exe || exit /b 1
 cd build
 tests.exe "%~dp0tests\wardrobe.ini" || exit /b 1
-tests.exe "%~dp0mods\UnderCoverCarry\UnderCoverCarry.default.ini" 255 || exit /b 1
+tests.exe "%~dp0mods\UnderCoverCarry\UnderCoverCarry.default.ini" 511 || exit /b 1
+tests.exe "%~dp0tests\reglages-1.0.2.ini" 255 || exit /b 1
 exit /b 0

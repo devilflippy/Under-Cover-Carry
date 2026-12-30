@@ -302,12 +302,18 @@ inline void on_body(Ped p, std::vector<Record>& out, bool tell = false) {
     const uint64_t equipment = safe_query(equipment_of, &ref), owner = equipment ? peek<uint64_t>(equipment + 0x10) : 0;
     const int inv = inventory(p);
     if (tell) say("  porte : equipement %d, porteur %d, inventaire %08X, appel refuse %d, arme choisie %08X", equipment != 0, owner != 0, (uint32_t)inv, g_fault, (uint32_t)invoke_native(kHeld, p));
-    for (int i = 0; owner && i < 24; ++i) {
+    // Six places de 0x28 octets : l'arme qui arrive, celle qui y est, puis l'attache et des donnees sans arme. La sixieme est la seconde
+    // arme longue. Lues jusqu'au 30/12/2026 : 24 cases d'affilee, donc jamais la sixieme place.
+    Guid last{};
+    for (int i = 0; owner && i < 30; i += i % 5 ? 4 : 1) {
+        if (i % 5 == 0) last = {};
         const uint64_t held = peek<uint64_t>(owner + 0x88 + 8 * i);
         if (!held) continue;
         const Guid raw = peek<Guid>(held);
+        if (!(raw.a | raw.b) || raw == last) continue; // la meme arme dans les deux cases d'une place : une seule lecture
         const uint32_t item = peek<uint32_t>(held + 0x28);
-        if (!(raw.a | raw.b) || !item) continue;
+        if (!item) continue;
+        last = raw;
         Record r;
         bool known = false;
         for (const Guid g : {Guid{turned(raw.a), turned(raw.b)}, raw}) if (!known && read(inv, g, r) && r.item() == item) known = true;

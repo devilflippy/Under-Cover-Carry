@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 DevilFlippy
+// SPDX-License-Identifier: GPL-3.0-only
 #include "words.hpp"
 #include "langue.hpp"
 #include "cadence.hpp"
@@ -15,7 +17,7 @@
 #include "raccourcis.hpp"
 #include "permutation.hpp"
 #include "options_roue.hpp"
-#include "tenue_joueur.hpp"
+#include "armes_courtes.hpp"
 namespace {
 void (*g_wait)(DWORD);void (*g_init)(uint64_t);void (*g_push)(uint64_t);uint64_t* (*g_call)();
 bool native(uint64_t id, const uint64_t* args, int n, uint64_t out[2]) {
@@ -46,14 +48,14 @@ using montage::Guid;
 using montage::Record;
 constexpr uint64_t removeToLocker=0x462AB879AFF3BBB1ULL,restoreItem=0xD7510256C5C1AE15ULL;
 void (*poly)(const float*,int,uint32_t);
-void badge(int place=4){
+void badge(int place,bool impossible){
  if(place<0||place>=8)return;
- const float cx=.0695f+rangement::positions[place][0],cy=.5283f+rangement::positions[place][1];
+ const float cx=rangement::coinOeil+rangement::positions[place][0],cy=dessin::sy(rangement::bande+rangement::positions[place][1]);
  auto draw=[cx,cy](float* a,int n,uint32_t c){
   for(int i=0;i<n;++i){a[2*i]=dessin::sx(cx+a[2*i]*.001f);a[2*i+1]=cy+a[2*i+1]*.001f;}
-  poly(a,n,c);
+  poly(a,n,dessin::fondu(c));
  };
- constexpr uint32_t black=0x080808ff,white=0xffffffff;
+ constexpr uint32_t black=0x080808ff,white=0xffffffff,red=0xe0303cff;
  for(int j:{0,1}){
   float xy[52];
   for(int i=0;i<26;++i){
@@ -67,10 +69,13 @@ void badge(int place=4){
   draw(xy,20,c);
  };
  dot(0,0,5.7f,black);
- for(int j:{0,1}){
+ // Un trait blanc : cachee. Une croix rouge : refusee par l'option armes courtes.
+ for(int j:{0,1})for(float s:{1.f,-1.f}){
+  if(s<0&&!impossible)break;
   float r=j?1.38f:3.f,d=.7071f*r,k=8.5f;
   float xy[]={-k-d,k-d,k-d,-k-d,k+d,-k+d,-k+d,k+d};
-  uint32_t c=j?white:black;draw(xy,4,c);dot(k,-k,r,c);dot(-k,k,r,c);
+  if(s<0)for(int i=0;i<4;++i){const float x=xy[2*i];xy[2*i]=-xy[2*i+1];xy[2*i+1]=x;} // quart de tour, meme sens de trace
+  uint32_t c=!j?black:impossible?red:white;draw(xy,4,c);dot(s*k,-k,r,c);dot(-s*k,k,r,c);
  }
 }
 void refreshCard(uint64_t a){
@@ -93,9 +98,16 @@ void startup(const char* message) {
     if (hostLog) hostLog(line);
     else { OutputDebugStringA(line); OutputDebugStringA("\n"); }
 }
+#ifdef UCC_ESSAI
+#include "journal_essai.hpp"
+#else
 inline void say(const char*,...) {}
+inline void suivre(int,const char*,uint32_t=0,Guid={}) {}
+inline void suivreTouche(int,const char*) {}
+#endif
 char ini[MAX_PATH]{};
 modfiles::Files files;
+std::string raisonArme[2]; // prets a l'affichage, refaits seulement si la langue change
 void loadLanguage(){
     char code[24]{};
     GetPrivateProfileStringA("Langue","Langue","auto",code,sizeof code,ini);
@@ -119,6 +131,8 @@ void loadLanguage(){
             break;
         }
     }
+    raisonArme[0]=dessin::capitals(dessin::words.say("Short weapons only"));
+    raisonArme[1]=dessin::capitals(dessin::words.say("Weapon not recognized"));
 }
 bool wheelPaces(){
     static const auto wheel=GetModuleHandleW(L"QuickMountWheel.asi");
@@ -131,6 +145,7 @@ void script(){
  optionsRoue=qmw::Options::depuisIni(ini);
  if(!optionsRoue.dissimulation){startup("disabled in configuration");return;}
  if(optionsRoue.vetement)gardeRobe.charger(ini);
+ if(optionsRoue.armesCourtes)armesAjoutees.charger(ini);
  controller.configure(touches::option(ini,"Manette","Active",true),ini);
  keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
  if(!montage::start(native,startup,gameImage))return;
@@ -143,7 +158,7 @@ void script(){
      !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
    startup("concealment code unreadable or incompatible");return;
   }
-  startup("1.0.2-rc4: waiting for player and inventory");
+  startup("1.1.0: waiting for player and inventory");
   manuel();
  }
 }
@@ -181,6 +196,17 @@ BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  controller.bind(from);
  add(self,script);return TRUE;
 }
+#ifdef UCC_ESSAI
+extern "C" __declspec(dllexport) void EssaiArmesVolees(BOOL active){
+ essaiVolees=active!=0;
+ say("OPTION armes volees %d",active);
+}
+extern "C" __declspec(dllexport) void EssaiArmesCourtes(BOOL active){ // l'essai enchaine les deux reglages en un lancement
+ optionsRoue.armesCourtes=active!=0;
+ for(auto& v:verdicts)v={};
+ say("OPTION armes courtes %d",active);
+}
+#endif
 extern "C" __declspec(dllexport) BOOL QmwHiddenGuid(int slot,uint32_t item,montage::Guid* out){
  if(!out||(slot!=4&&slot!=6))return FALSE;
  const auto& l=longues[slot];

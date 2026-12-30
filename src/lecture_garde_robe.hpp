@@ -2,6 +2,7 @@
 // Identifiants et format de la garde-robe 1.0.2.1 : VISE, scarlett_runtime.cpp,
 // read_player_wardrobe, et wardrobe_logic.hpp. Voir catalogue_tenues.hpp pour la licence.
 rangement::Catalogue gardeRobe;
+rangement::ArmesAjoutees armesAjoutees;
 
 uint32_t corpsActif(){
  const auto modele=invoke_native(0x6DEF2C9A2589560CULL,p);
@@ -77,7 +78,69 @@ rangement::Tenue tenueActuelle(Record* candidat=nullptr, Record* debardeur=nullp
  }
  return Tenue::inconnue;
 }
+// L'enregistrement du corps monte, 0 s'il n'est pas lisible. rang : sa place parmi les pieces.
+uint32_t corpsMonte(const Guid& id,uint32_t pieces,uint32_t& rang){
+ for(rang=0;rang<pieces&&rang<128;++rang){
+  Record r;
+  if(montage::child(inventaire,id,rang,r)&&r.slot()==rangement::corpsVf5&&r.fitted())return r.item();
+ }
+ return 0;
+}
+rangement::Refus jugerArme(uint32_t arme,uint32_t corps){
+ using namespace rangement;
+ using qmw::Classe;
+ if(!optionsRoue.armesCourtes)return Refus::aucun;
+ uint32_t group=0;
+ bool lu=false;
+ auto lireGroupe=[&]{
+  if(!lu){group=(uint32_t)invoke_native(0xAE6600DA1235EB35ULL,arme);lu=true;}
+  return group;
+ };
+ if(optionsRoue.categories.ajouts){
+  auto classe=qmw::classeModele(arme);
+  if(classe==Classe::Autres){
+   // Pour les ajouts sans fiche, le groupe fusil ne distingue pas les deux familles.
+   switch(lireGroupe()){
+    case 0:return Refus::armeInconnue;
+    case mitraillette:classe=Classe::Mitraillettes;break;
+    case pompe:classe=Classe::FusilsAPompe;break;
+    case pistolet:case revolver:classe=Classe::HorsFiltre;break;
+    case fusil:classe=Classe::Fusils;break;
+    case precision:classe=Classe::FusilsPrecision;break;
+    case lanceur:classe=Classe::Lanceurs;break;
+   }
+  }
+  if(optionsRoue.categories.ajoute(classe))return Refus::aucun;
+ }
+ return armeCourte(arme,armesAjoutees,[&]{return corps;},lireGroupe,
+  [&]{return native_true(0x478505F826AA011BULL,arme);});
+}
+// Verdict garde tant que la roue reste ouverte. Une VF5 coute un appel par releve
+// pour voir si son corps a change, les autres armes aucun.
+struct Verdict { Guid id{}; uint32_t arme=0,corps=0,rang=0; rangement::Refus refus{}; };
+Verdict verdicts[8]{};
+rangement::Refus verdictArme(int place,const Record& r){
+ auto& v=verdicts[place];
+ const bool connu=v.arme==r.item()&&v.id==r.guid();
+ if(r.item()==rangement::vf5 && !optionsRoue.categories.ajoute(qmw::Classe::Mitraillettes)){
+  Record c;
+  if(connu&&v.corps&&montage::child(inventaire,v.id,v.rang,c)&&c.slot()==rangement::corpsVf5&&
+     c.fitted()&&c.item()==v.corps)return v.refus;
+  v.corps=corpsMonte(r.guid(),r.kids(),v.rang);
+ }else if(connu)return v.refus;
+ v.id=r.guid();v.arme=r.item();
+ return v.refus=jugerArme(v.arme,v.corps);
+}
 rangement::Refus limite(const Longue& l){
+ // Au moment d'agir, la VF5 est relue : son corps a pu changer depuis le releve.
+ if(optionsRoue.armesCourtes&&!l.cachee){
+  auto refus=l.refus;
+  if(l.arme==rangement::vf5 && !optionsRoue.categories.ajoute(qmw::Classe::Mitraillettes)){
+   Record r;uint32_t rang;
+   refus=jugerArme(l.arme,montage::read(inventaire,l.id,r)?corpsMonte(l.id,r.kids(),rang):0);
+  }
+  if(refus!=rangement::Refus::aucun)return refus;
+ }
  const bool autre=optionsRoue.uneSeule&&std::any_of(std::begin(longues),std::end(longues),
   [](const Longue& x){return x.cachee;});
  return rangement::restriction(l.cachee,optionsRoue.uneSeule,autre,optionsRoue.vetement,[]{return tenueActuelle();});

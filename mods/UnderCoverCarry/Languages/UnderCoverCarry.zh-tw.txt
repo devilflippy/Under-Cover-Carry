@@ -2,7 +2,9 @@
 # English key = translation
 
 One weapon already hidden = 已隱藏一把武器
-Jacket, coat or hoodie required = 需要穿夾克、大衣或連帽上衣
+Jacket, coat or hoodie required = 需要夾克、大衣或拉鍊連帽外套
+Short weapons only = 僅限短型武器
+Weapon not recognized = 無法辨識武器
 Outfit not recognized = 無法辨識服裝
 Hide on close = 關閉時隱藏
 Retrieve on close = 關閉時取回

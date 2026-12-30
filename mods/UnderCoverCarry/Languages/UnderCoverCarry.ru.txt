@@ -2,7 +2,9 @@
 # English key = translation
 
 One weapon already hidden = Одно оружие уже скрыто
-Jacket, coat or hoodie required = Нужна куртка, пальто или худи
+Jacket, coat or hoodie required = Нужна куртка, пальто или худи на молнии
+Short weapons only = Только короткое оружие
+Weapon not recognized = Оружие не распознано
 Outfit not recognized = Одежда не распознана
 Hide on close = Скрыть при закрытии
 Retrieve on close = Вернуть при закрытии

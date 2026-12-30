@@ -13,13 +13,16 @@ inline float g_ratio = 16.f / 9.f;
 constexpr uint32_t kWhite = 0xFFFFFFFF, kTeal = 0x2BF5D0FF, kGray = 0xA8A8ACFF, kDark = 0x24263AE6, kLine = 0xE8ECF070, kInk = 0x15151CFF;
 constexpr float kPi = 3.1415927f, kWide = .176f, kHigh = .113f, kFoot = .030f, kCenter = -.0125f;
 inline int g_font = 2; // Bahnschrift Bold Condensed, la plus proche de celle du jeu
-inline float sx(float x) { return .5f + x / g_ratio; }
-inline float sy(float y) { return .5f + kCenter + y; }
+inline float g_opacite = 1;                                // fondu de tout ce qui est dessine
+inline float g_echelle = 1, g_ancreX = 0, g_ancreY = 0;     // reduction autour d'un point fixe
+inline float sx(float x) { return .5f + (g_ancreX + (x - g_ancreX) * g_echelle) / g_ratio; }
+inline float sy(float y) { return .5f + kCenter + g_ancreY + (y - g_ancreY) * g_echelle; }
+inline uint32_t fondu(uint32_t c) { return (c & ~0xFFu) | (uint32_t)((c & 0xFF) * g_opacite + .5f); }
 
 inline void shape(std::initializer_list<float> xy, float ox, float oy, uint32_t c, float k = 1) {
     float v[64]; int n = 0;
     for (auto it = xy.begin(); it != xy.end() && n < 64; n += 2) { const float x = *it++, y = *it++; v[n] = sx(ox + k * x); v[n + 1] = sy(oy + k * y); }
-    g_poly(v, n / 2, c);
+    g_poly(v, n / 2, fondu(c));
 }
 inline void box(float x, float y, float w, float h, uint32_t c) { shape({x, y, x + w, y, x + w, y + h, x, y + h}, 0, 0, c); }
 inline void frame(float x, float y, float w, float h, float t, uint32_t c) {
@@ -29,10 +32,11 @@ inline void round_box(float x, float y, float w, float h, float r, uint32_t c) {
     float v[48]; int n = 0;
     const float cx[4] = {x + w - r, x + w - r, x + r, x + r}, cy[4] = {y + r, y + h - r, y + h - r, y + r};
     for (int q = 0; q < 4; ++q) for (int i = 0; i < 6; ++i) { const float a = kPi / 2 * (q + i / 5.f); v[n++] = sx(cx[q] + r * sinf(a)); v[n++] = sy(cy[q] - r * cosf(a)); }
-    g_poly(v, n / 2, c);
+    g_poly(v, n / 2, fondu(c));
 }
-inline void disc(float x, float y, float r, uint32_t c) { float v[96]; for (int i = 0; i < 48; ++i) v[2 * i] = sx(x + r * cosf(2 * kPi * i / 48)), v[2 * i + 1] = sy(y + r * sinf(2 * kPi * i / 48)); g_poly(v, 48, c); }
+inline void disc(float x, float y, float r, uint32_t c) { float v[96]; for (int i = 0; i < 48; ++i) v[2 * i] = sx(x + r * cosf(2 * kPi * i / 48)), v[2 * i + 1] = sy(y + r * sinf(2 * kPi * i / 48)); g_poly(v, 48, fondu(c)); }
 inline void text(const char* s, float x, float y, float size, uint32_t c, int align = 1, bool edge = true) {
+    c = fondu(c); size *= g_echelle;
     if (edge) for (int i = 0; i < 8; ++i) g_text(s, sx(x + .0016f * sinf(i * kPi / 4)), sy(y + .0016f * cosf(i * kPi / 4)), size, (kInk & ~0xFFu) | (c & 0xFF), align, g_font);
     g_text(s, sx(x), sy(y), size, c, align, g_font);
 }
@@ -118,4 +122,15 @@ inline float key(int vk, float right, float y, bool from_left = false) {
     return w;
 }
 
+// Une touche dans la case : les trois quarts de la taille normale, moins si son nom est long.
+inline void small_key(int vk, float right, float y) {
+    float k = .75f;
+    if (!manette::is(vk) && vk != VK_LBUTTON && vk != VK_RBUTTON && vk != VK_MBUTTON && vk < touches::kWheelUp) {
+        const std::string s = capitals(words.say(touches::shown(vk)));
+        if (s.size() > 1) k = std::min(k, .030f / (width(s.c_str(), s.size() > 3 ? .013f : .020f) + .010f));
+    }
+    g_echelle = k; g_ancreX = right; g_ancreY = y;
+    key(vk, right, y);
+    g_echelle = 1;
+}
 } // namespace dessin

@@ -1,4 +1,4 @@
-"""Build the two-page guides from docs/edit. Requires Python 3 and ReportLab."""
+"""Build the three-page guides from docs/edit. Requires Python 3 and ReportLab."""
 import os
 import re
 from pathlib import Path
@@ -42,7 +42,9 @@ def build(path, output=DOC, installation=None):
     code = path.stem
     lines = path.read_text("utf-8-sig").splitlines()
     title, lang, label, settings, default, translation, extra, *rest = lines
-    parts, rows = rest[:8], rest[8:]
+    parts, rows = rest[:8], rest[8:18]
+    intro, warning, *categories = rest[18:]
+    assert len(categories) == 9
     folder = "mods/"
     if installation:
         folder = "plugins/"
@@ -78,7 +80,7 @@ def build(path, output=DOC, installation=None):
     def header(n):
         rect(0, 0, W, 114, INK)
         rect(0, 0, 8, 114, accent)
-        put(42, 33, "GTA VI    /    1.0.2" + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
+        put(42, 33, "GTA VI    /    1.1.0" + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
         put(W-42, 33, lang, body, 11, PAPER, True)
         put(40, 76, title, "Bold", 31, PAPER)
         put(42, 99, label if n == 1 else settings, body, 12, PAPER)
@@ -88,7 +90,7 @@ def build(path, output=DOC, installation=None):
         url = "github.com/devilflippy/" + slug
         put(134, 815, url, "Regular", 9, DIM)
         c.linkURL("https://"+url, (134, H-822, 366, H-802), relative=0)
-        put(W-42, 815, "0%d  /  02" % n, "Bold", 10, dark, True)
+        put(W-42, 815, "0%d  /  03" % n, "Bold", 10, dark, True)
 
     header(1)
     for size in (12, 11.5, 11, 10.5, 10):
@@ -152,6 +154,27 @@ def build(path, output=DOC, installation=None):
             y += 16
             put(42, y, line, body, 11)
     assert y <= 781, (code, y)
+    c.showPage()
+    header(3)
+    put(42, 151, "[Weapons.Categories]", "Bold", 17, dark)
+    y = 179
+    for line in wrap(intro, body, 11, W-84):
+        put(42, y, line, body, 11)
+        y += 16
+    y += 14
+    for idx, row in enumerate(categories):
+        key, name = row.split("|")
+        rect(42, y, W-84, 31, "#F0F4F7" if idx % 2 == 0 else PAPER)
+        put(53, y+20, key+" = 0", "Bold", 10)
+        put(238, y+20, name, body, 11)
+        y += 31
+    y += 37
+    put(42, y, "Kozlov Hind", "Bold", 15, dark)
+    y += 23
+    for line in wrap(warning, body, 11.5, W-84):
+        put(42, y, line, body, 11.5)
+        y += 17
+    assert y <= 784, (code, y)
     c.showPage()
     c.save()
 

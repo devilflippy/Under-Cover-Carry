@@ -2,33 +2,26 @@
 
 ![Under Cover Carry — nightclub cover art](images/under-cover-carry.png)
 
-Conceal an owned long gun from the weapon wheel and retrieve it from the same slot. By default, only one gun can be hidden and the character needs suitable outerwear, such as a jacket, a coat or a compatible hoodie.
+Conceal an owned long gun from the weapon wheel and retrieve it from the same slot. New installations allow one compact gun at a time with a suitable jacket, coat or zip-up hoodie.
+
+> [!WARNING]
+> During testing, a **stolen Kozlov Hind** disappeared after it was placed in a vehicle trunk. Avoid storing a stolen Hind in the trunk. The purchased version was not tested in the trunk.
 
 [Known issues and planned features](#known-issues-and-planned-features)
 
-**GTA VI · Story Mode · PC · 1.0.2**
+**GTA VI · Story Mode · PC · 1.1.0**
 
-**[Download · Under-Cover-Carry-1.0.2-6Mods.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.sha256)
+**[Download · Under-Cover-Carry-1.1.0-6Mods.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.1.0/Under-Cover-Carry-1.1.0-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.1.0/Under-Cover-Carry-1.1.0-6Mods.sha256)
 
-**6Mods + VISE** — Choose the matching Under-Cover-Carry-1.0.2-6Mods.zip in **My Mods → Install an archive from this PC**. Confirm that all **15 files** target **VISE plugins**. The 13 guides, README and license notices stay in `docs/` inside the ZIP. Use VISE's included ViceHook bridge. Keep one installation only. Retrieve concealed guns and back up your INI before removing a previous copy.
+**6Mods + VISE** — Choose the matching Under-Cover-Carry-1.1.0-6Mods.zip in **My Mods → Install an archive from this PC**. Confirm that all **15 files** target **VISE plugins**. The 13 guides, README and license notices stay in `docs/` inside the ZIP. Use VISE's included ViceHook bridge. Keep one installation only. Retrieve concealed guns and back up your INI before removing a previous copy.
 
 [6Mods package guide](docs/edit/6mods/README.md)
 
 **Why keep the .txt files?** The mod loads menu translations from `UnderCoverCarry/Languages/UnderCoverCarry.<language>.txt`. Only `plugins/` goes into the game.
 
-### 1.0.2 · DualSense & installation
-
-This release adds PS5 DualSense support and fixes dropped L1 input when Windows batches USB reports. It also improves game detection with standalone ViceHook and the VISE bridge. The tested binaries retain the build ID `1.0.2-rc4` in diagnostic logs.
-
-Retrieve concealed weapons before saving and exiting. Back up UnderCoverCarry.ini before installing. Keep `UnderCoverCarry/` next to `UnderCoverCarry.asi`. On first launch the mod creates `UnderCoverCarry/UnderCoverCarry.ini` from a remaining legacy file or the `UnderCoverCarry.default.ini` template. Existing personal settings take priority. Translations are in `UnderCoverCarry/Languages/`. This version retains direct DualSense support, the USB batch fix and Xbox via ViceHook.
-
-### 1.0.1 · VISE HUD fix
-
-VISE could hide the concealment prompts and crossed-eye indicator. The plugin now identifies itself to VISE so it can draw the overlay. The defaults remain one concealed long gun and suitable outerwear. A change of outfit does not prevent retrieval.
-
 ### Manual installation
 
-[Download · Under-Cover-Carry-1.0.2.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/SHA256SUMS.txt)
+[Download · Under-Cover-Carry-1.1.0.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.1.0/Under-Cover-Carry-1.1.0.zip) · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.1.0/Under-Cover-Carry-1.1.0.sha256)
 
 Use the mod ZIP in Releases. GitHub source archives do not include playable modules.
 
@@ -38,13 +31,12 @@ Please check these lists before opening an [issue](https://github.com/devilflipp
 
 ### Known issues
 
-- None at the moment.
+- During testing, a **stolen Kozlov Hind** disappeared after it was placed in a vehicle trunk. Avoid storing a stolen Hind in the trunk. The purchased version was not tested in the trunk.
 
 ### Planned features
 
 No release date yet.
 
-- **Short weapons only** *(in testing)*: an option that limits concealment to compact weapons, such as submachine guns and sawed-off shotguns.
 - **Realistic fit** *(planned)*: a weapon can be concealed only if it would really fit under what you are wearing. Its size, its attachments and the cut of the garment will all count, so a weapon may fit under a long coat but stick out of a short jacket. You will be able to turn this off.
 
 ### Bugs and ideas
@@ -71,20 +63,46 @@ For 6Mods, use the guides in the 6Mods ZIP. Its settings and translations live i
 
 ## Getting started
 
-Back up your save. Use an isolated offline Story Mode profile. Close the game before installing, updating or removing files. Disable any earlier combined test modules in the test profile before using these separate builds. Keep a copy of settings and presets.
+Use an offline Story Mode profile on Windows x64. Back up your save. Retrieve concealed guns before saving and exiting, then close the game and back up your personal INI before updating. Keep only one copy installed.
 
-The target is GTA VI 1.0.2.1 with VISE 0.7.1 and its ViceHook on Windows x64. These are development reference versions. Other builds can change the inventory or UI layout. The game, launcher, VISE and ViceHook are not bundled.
+The target is GTA VI 1.0.2.1 with ViceHook or the ViceHook bridge included with VISE. The game, launcher and loaders are not bundled. Under Cover Carry works independently or alongside Quick Mount Wheel.
 
-Copy the contents of the release **mods** folder into **mods** beside vodka.exe. Keep UnderCoverCarry.asi and the entire UnderCoverCarry directory together. No wheel customization mod is required.
+For manual installation, copy the contents of the release `mods/` folder into `mods/` beside `vodka.exe`. Keep `UnderCoverCarry.asi` next to the entire `UnderCoverCarry/` directory. On first launch the mod uses an existing personal `UnderCoverCarry/UnderCoverCarry.ini`, imports a legacy INI if present, or creates one from `UnderCoverCarry.default.ini`. Edit the personal file with the game closed.
 
-1. After loading, allow about 35 seconds for initialization. Hold **Tab** or **LB/L1** and highlight an owned long gun.
-2. Press **Q or E** on QWERTY, **A or E** on AZERTY, or either horizontal direction on the D-pad. Press again before closing to cancel.
-3. Release the wheel button. The crossed-out eye marks a hidden gun. Repeat to retrieve it.
+### Controls in 1.1.0
+
+1. Hold **Tab** or **LB/L1** and highlight a long gun you bought.
+2. Press **B** or **D-pad down**. Press again before closing to cancel.
+3. Release the wheel to confirm. A crossed-out eye marks a concealed gun. Repeat to retrieve it. A red cross indicates a restriction. Highlight the gun to see why.
+
+To rebind, set `Dissimuler = B` in `[Touches]` or `Dissimuler = DpadDown` in `[Manette]` to your preferred button. The previous left/right shortcuts are no longer used.
+
+### Compact weapons and categories
+
+**Upgrading from 1.0.2?** An existing INI without `ArmesCourtes` keeps the old selection. To use the new default, add `ArmesCourtes = 1` under `[Options.Concealment.Restrictions]` and copy the `[Weapons.Categories]` section from [UnderCoverCarry.default.ini](mods/UnderCoverCarry/UnderCoverCarry.default.ini). Restart after editing.
+
+The short list includes the PD-90, Vatra, DW-9, VF5 (except the longer Guardia Brothers variant), VF5C, Hobo, Shortstraw, Gorse 425, Verro and Kozlov Hind. The check uses weapon models, not the size of the attachments. Pistols and revolvers use the game's own holsters.
+
+With `ArmesCourtes = 1`, each switch at `1` adds a category to this list. At `0` the base list still applies. For example, `FusilsAssaut = 1` adds the Duke 556. Returning it to `0` keeps the Hind eligible.
+
+| Switch in `[Weapons.Categories]` | Category |
+| --- | --- |
+| `Mitraillettes` | SMGs |
+| `FusilsAPompe` | shotguns |
+| `FusilsAssaut` | assault rifles |
+| `Fusils` | rifles |
+| `FusilsPrecision` | sniper rifles |
+| `Mitrailleuses` | machine guns |
+| `Lanceurs` | launchers |
+| `ArmesSpeciales` | special weapons |
+| `Autres` | other groups |
+
+Set `ArmesCourtes = 0` to bypass the list and the nine switches. Ownership, clothing and the one-gun limit still apply according to their own rules. For a modded sawn-off shotgun, add its eight-digit weapon hash under `[Weapons.Addons]`, for example `0x1234ABCD = sawnoff` with the actual hash.
 
 ### Inventory and clothing limits
 
 - The mod compares the acquired inventory entry and the selected instance’s GUID. A pickup with no matching acquired entry is ineligible. A hidden gun is stowed. Its wheel card is maintained separately from the native carried list.
-- The clothing check uses equipped inventory records at concealment time. Changing clothes cannot block retrieval. The default rule rejects unknown, cropped and sleeveless items.
+- The clothing check uses equipped inventory records at concealment time. Changing clothes cannot block retrieval. The default rule accepts recognized front-opening outerwear, including zip-up hoodies. It rejects pullovers, unknown, cropped and sleeveless items.
 - For added clothes, put the item's eight-digit inventory hash in [Clothing.Addons] in the INI, followed by an allowed garment type and cut. For example, **0x1234ABCD = jacket, regular** illustrates the syntax with a fictional ID. Ask the clothing author for the actual hash. Visual-only replacements without new IDs inherit the original classification.
 - Early trunk recall can trigger at another vehicle with an open trunk. Set RappelAnticipeCoffre to 0 to wait until the actual inventory closes. Explicit deposits take priority. Verify the inventory before saving.
 - Hidden state is session-local. Retrieve weapons before saving, changing character, reloading or removing the mod. Restart after a profile change if the original player or inventory handle is no longer valid.
@@ -92,16 +110,16 @@ Copy the contents of the release **mods** folder into **mods** beside vodka.exe.
 
 ## Editing and rebuilding
 
-- To reproduce the 6Mods ZIP with the same binaries, run `python tools/package_6mods.py path/to/Under-Cover-Carry-1.0.2.zip` using the verified manual release ZIP, Python 3.10+, ReportLab and the guide fonts. The script checks the original SHA-256 and writes the ZIP and its checksum to `out/`. Edit the translated installation paragraphs in [install.txt](docs/edit/6mods/install.txt).
+- To reproduce the 6Mods ZIP with the same binaries, run `python tools/package_6mods.py path/to/Under-Cover-Carry-1.1.0.zip` using the verified manual release ZIP with its matching .sha256 file, Python 3.10+, ReportLab and the guide fonts. The script checks the original SHA-256 and writes the ZIP and its checksum to `out/`. Edit the translated installation paragraphs in [install.txt](docs/edit/6mods/install.txt).
 - [Settings template](mods/UnderCoverCarry/UnderCoverCarry.default.ini) groups options by feature and includes English explanations. The second page of each guide explains the switches in that language. Keep the original key names. Restart after edits.
 - In [Languages](mods/UnderCoverCarry/Languages), edit the right side of each **English key = translation** line in **UnderCoverCarry.xx.txt**. Keep the spaces around the equals sign and save as UTF-8. Missing entries fall back to English. Keep each line under 398 bytes. Set **Langue = auto** or choose a code such as **fr** or **es-mx**.
 - The [editable guides](docs/edit) use one line per field. Rows below the text use **key|default|description**. Run **python tools/manuals.py** with Python 3 and ReportLab to regenerate the PDFs. The script uses Windows fonts. Set GUIDE_FONTS to override the font directory.
-- Use an **x64 Native Tools Command Prompt for VS 2022** with C++20 and the Windows SDK. Run **test.cmd** for offline tests, then **build.cmd**. The build writes to **out**. Neither command starts the game.
+- Use an **x64 Native Tools Command Prompt for VS 2022** with C++20 and the Windows SDK. Run **test.cmd** for offline tests, then **build.cmd**. The build writes to **out**. Regenerate the manuals and run `python tools/package_release.py` for both ZIPs and checksums. Neither command starts the game.
 - To uninstall, close the game and remove only the files supplied by this mod. Leave shared folders and dependencies in place.
 
 ## Credits and license
 
-[MIT](LICENSE) · DevilFlippy. Unofficial project for Story Mode. No affiliation with Rockstar Games or Take-Two.
+[GPL-3.0-only](LICENSE) from 1.1.0 · DevilFlippy. Versions through 1.0.2 remain available under [MIT](licenses/devilflippy-mit.txt). Unofficial project for Story Mode. No affiliation with Rockstar Games or Take-Two.
 
 - [VISE](https://github.com/letilav0/VISE) and [ViceHook](https://github.com/0x000NULL/vicehook) for the plugin and script interfaces. See [notices](licenses).
 - [Neon Weapon Wheel](https://github.com/lima-ux/neon-weapon-wheel) by lima-ux for wheel layout research.

@@ -20,8 +20,9 @@ for host, folder in [("VISE", "plugins"), ("ViceHook", "mods")]:
     with ZipFile(target, "w", ZIP_DEFLATED) as z:
         for key, data in payload.items():
             z.writestr(key, data)
-        for file in ("LICENSE", "licenses/vicehook.txt", "licenses/vise.txt"):
-            z.write(root / file, "docs/" + file)
+        z.write(root / "LICENSE", "docs/LICENSE")
+        for notice in sorted((root / "licenses").glob("*.txt")):
+            z.write(notice, "docs/licenses/" + notice.name)
         z.writestr("docs/README.md", f"""# {mod} TEST — {host}
 FR — Installe une seule variante. Vérifie la destination {folder}/ dans 6Mods.
 Le chargeur doit déjà être présent. Conserve une copie de tes réglages.

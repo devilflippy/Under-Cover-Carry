@@ -8,7 +8,7 @@ For clothing mods, add an inventory item hash in [Clothing.Addons]. Use an allow
 Installation
 Back up your save and close the game. With VISE and ViceHook installed, copy mods from the compiled package (ZIP) next to vodka.exe. The source ZIP alone cannot run. Launch once to create your INI. Back it up before updating.
 Controls
-Hold Tab or LB/L1. Highlight an owned long gun. Press Q or E (A or E on AZERTY) or left or right on the D-pad. Press again to cancel. Release the wheel to confirm. Repeat to retrieve the gun. The crossed-out eye marks a hidden gun. A pickup without a matching ownership ID is excluded. Wear a recognized jacket, coat or hoodie. Retrieve the gun before switching characters, saving or uninstalling.
+Wear a jacket, coat or zip-up hoodie. Hold Tab or LB/L1 and highlight a long gun you bought. Press B or D-pad down. Press again to cancel. Release the wheel to confirm. Repeat to retrieve the gun. A crossed-out eye means hidden. A red X means ineligible. Retrieve your gun before saving, loading, switching characters or uninstalling.
 Language
 Leave Langue = auto in UnderCoverCarry.ini to follow the game or set Langue = en. In the UTF-8 file below, edit only the text to the right of the equals sign. Restart the game.
 Removing the mod
@@ -22,3 +22,15 @@ RappelCoffre|1|Recall guns when using the trunk inventory.
 RappelAnticipeCoffre|1|Recall at an open trunk before the menu loads. Can trigger at another vehicle. Off waits for inventory close.
 AntiClignotement|1|Reduce wheel flicker at about 60 Hz. Other scripts may slow down.
 Active|1|Enable controller input for this mod.
+ArmesCourtes|1|Start with the short list. Set to 0 to ignore size and category filters.
+Set a category to 1 to add all its models. At 0, the original short list still applies. If upgrading an older INI, add ArmesCourtes = 1 under [Options.Concealment.Restrictions] and copy [Weapons.Categories] from UnderCoverCarry.default.ini.
+A stolen Kozlov Hind disappeared after being placed in a vehicle trunk during testing. The purchased version was not tested in the trunk. Avoid storing a stolen Hind there.
+Mitraillettes|SMGs
+FusilsAPompe|shotguns
+FusilsAssaut|assault rifles
+Fusils|rifles
+FusilsPrecision|sniper rifles
+Mitrailleuses|machine guns
+Lanceurs|launchers
+ArmesSpeciales|special weapons
+Autres|other groups

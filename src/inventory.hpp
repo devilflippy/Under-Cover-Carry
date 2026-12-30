@@ -3,6 +3,7 @@ struct Longue {
  uint32_t arme{};
  Guid id{};
  bool cachee=false;
+ rangement::Refus refus{}; // option armes courtes, jamais oppose a une reprise
  page::Card carte{},vide{};
  uint64_t adresse=0,racine=0;
 };
@@ -29,7 +30,12 @@ Guid entreeArme(uint32_t arme,uint32_t emplacement){
 }
 Guid entreeAcquise(uint32_t arme){return entreeArme(arme,0x7A78C04D);}
 bool auCoffre(const Longue& l){return entreeArme(l.arme,0xB0D77466)==l.id;}
+#ifdef UCC_ESSAI
+bool essaiVolees=false; // version d'essai seulement : accepte aussi un exemplaire non achete
+bool estAcquise(const Longue& l){return memeExemplaire(l)&&(essaiVolees||entreeAcquise(l.arme)==l.id);}
+#else
 bool estAcquise(const Longue& l){return memeExemplaire(l)&&entreeAcquise(l.arme)==l.id;}
+#endif
 bool portee(const Longue& l){return native_true(has,p,l.arme,0,false);}
 bool memeExemplairePorte(const Longue& l){
  std::vector<Record> body;
@@ -260,16 +266,19 @@ void relever(const page::View& v){
   const auto pic=page::peek<uint64_t>(addr+page::kPicture);
   const Guid old=l.id;
   l={};l.place=i;
-  if(!pic||!page::peek<uint8_t>(addr+page::kVisible)||page::peek<uint8_t>(addr+page::kEmpty))continue;
+  if(!pic||!page::peek<uint8_t>(addr+page::kVisible)||page::peek<uint8_t>(addr+page::kEmpty)){suivre(i,"case vide");continue;}
   const Record* match=nullptr;
   for(const Record& r:body){
    if(!page::shows(r.item(),pic))continue;
    if(match&&!(match->guid()==r.guid())){match=nullptr;break;}
    match=&r;
   }
-  if(!match||!native_true(0xDCA728E5A6798C28ULL,match->item()))continue;
+  if(!match){suivre(i,"image sans exemplaire unique lu sur le corps");continue;}
+  if(!native_true(0xDCA728E5A6798C28ULL,match->item())){suivre(i,"pas une arme longue",match->item());continue;}
   l.arme=match->item();l.id=match->guid();
-  if(!estAcquise(l)){l={};continue;}
+  if(!estAcquise(l)){suivre(i,"exemplaire non achete",l.arme,l.id);l={};continue;}
+  suivre(i,"trouvee, achetee",l.arme,l.id);
+  if(optionsRoue.armesCourtes)l.refus=verdictArme(i,*match);
   if(!(old==l.id))say("ACQUISE arme %08X case %d guid=%016llX%016llX",l.arme,i,l.id.a,l.id.b);
  }
 }
@@ -281,15 +290,29 @@ bool manetteAction(int action){
  for(int vk:keys.pad[action])if(pad.down(vk))return true;
  return false;
 }
+// ViceHook retire toute sa couche au premier tour sans dessin, puis met plusieurs images a la remettre.
+void garderCouche(){
+ if(std::none_of(std::begin(longues),std::end(longues),[](const Longue& l){return l.arme!=0;}))return;
+ constexpr float point[]={0,0,.001f,0,0,.001f};
+ poly(point,3,0x00000001);
+}
+void mesurerFenetre(){ // une fois par ouverture : les places de la roue suivent la hauteur, pas la largeur
+ RECT r{};
+ if(GetClientRect(GetForegroundWindow(),&r)&&r.bottom>0&&r.right>0)dessin::g_ratio=(float)r.right/r.bottom;
+}
 bool premierPlan(){
  DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);return pid==GetCurrentProcessId();
 }
+rangement::Apparition apparition;
 void afficherManuel(page::View& v,bool appui){
  static uint64_t finRefus=0;
  static int caseRefus=-1;
  static rangement::Refus refus{};
  const int focus=page::peek<int>(v.root+page::kFocus);
  if(focus!=caseRefus)finRefus=0;
+ const auto now=GetTickCount64();
+ const float roue=apparition.roue(now),choisie=std::min(roue,apparition.touche(focus,now));
+ const struct Fondu{~Fondu(){dessin::g_opacite=1;}} remettre;
  for(auto& l:longues){
   if(!l.arme)continue;
   const auto a=v.card[l.place];
@@ -314,8 +337,10 @@ void afficherManuel(page::View& v,bool appui){
     attente=attente?nullptr:&l;
     say("CHOIX %08X attente=%d",l.arme,attente!=nullptr);
    }else{
+    say("REFUS %08X raison %d",l.arme,(int)refus);
     caseRefus=focus;
     finRefus=GetTickCount64()+2200;
+    if(refus>=rangement::Refus::arme)l.refus=refus; // corps change depuis le dernier releve
    }
   }
   const bool masque=l.cachee!=(attente==&l);
@@ -326,14 +351,25 @@ void afficherManuel(page::View& v,bool appui){
    page::put(a,carte,refreshCard);
    if(!page::shows(l.arme,page::peek<uint64_t>(a+page::kPicture)))continue;
   }
-  if(masque&&optionsRoue.oeil)badge(l.place);
+  const bool impossible=!l.cachee&&attente!=&l&&l.refus!=rangement::Refus::aucun;
+  dessin::g_opacite=roue;
+  if((masque||impossible)&&optionsRoue.oeil&&roue>0)badge(l.place,impossible);
   if(focus!=l.place)continue;
+  dessin::g_opacite=choisie;
+  if(choisie<=0)continue;
+  if(impossible){
+   suivreTouche(l.place,"non : refusee par l'option armes courtes");
+   dessin::fit(raisonArme[l.refus==rangement::Refus::armeInconnue],0,.117f,.018f,.37f,dessin::kWhite);
+   continue;
+  }
   if(!l.cachee&&finRefus&&GetTickCount64()<finRefus){
    const char* message=refus==rangement::Refus::deja?"One weapon already hidden":
                         refus==rangement::Refus::tenue?"Jacket, coat or hoodie required":"Outfit not recognized";
    dessin::fit(dessin::capitals(dessin::words.say(message)),0,.117f,.018f,.37f,dessin::kWhite);
    continue;
   }
+  if(attente&&attente!=&l)suivreTouche(l.place,"non : une autre arme attend la fermeture");
+  else suivreTouche(l.place,optionsRoue.raccourcis?"oui":"non : option coupee");
   if(optionsRoue.raccourcis&&(!attente||attente==&l))rangement::afficher({l.place,masque?rangement::Etat::reserve:rangement::Etat::portee,true,false,true,true},keys);
   if(l.cachee||attente==&l){
    const char* texte=attente==&l?(masque?"Hide on close":"Retrieve on close"):"Concealed";
@@ -351,7 +387,8 @@ void manuel(){
  startup(controller.enabled ? "ready" : "ready (controller disabled)");
  CadenceRoue cadence;
  bool padHeld=false, seenHost=false, seenSony=false;
- bool ouv=false,precedent=false,maintenu=false;
+ bool ouv=false,maintenu=false;
+ rangement::Appui appui;
  uint64_t controleCoffre=0;
  for(;;){
   g_wait(0);
@@ -402,19 +439,25 @@ void manuel(){
   }
   keys.on_pad=lb&&!tab;
   if(keys.on_pad)dessin::g_playstation=controller.state.playstation;
-  const bool pressed=keys.on_pad?(manetteAction(touches::piece_avant)||manetteAction(touches::piece_apres)):
-                                (clavier(touches::piece_avant)||clavier(touches::piece_apres));
-  if(!ouv)loadLanguage();
+  const bool pressed=keys.on_pad?manetteAction(touches::dissimuler):clavier(touches::dissimuler);
+  if(pressed&&!appui.tenu)say("APPUI %s",keys.on_pad?"manette":"clavier");
+  if(!ouv){
+   appui.normale=false;
+   loadLanguage();
+   apparition.fermer();
+   mesurerFenetre();
+   for(auto& v:verdicts)v={};
+  }else garderCouche();
   page::View v;
   if(normal(v)){
    if(optionsRoue.stabiliser && !wheelPaces()){
     cadence.image();
-    if(!normal(v))continue;
+    if(!normal(v)){appui.suivre(false,pressed);continue;}
    }
    const auto now=GetTickCount64();
    if(now>=prochain_releve){relever(v);prochain_releve=now+350;}
-   afficherManuel(v,ouv&&pressed&&!precedent);
-  }else{if(ouv)nettoyer();attente=nullptr;prochain_releve=0;}
-  precedent=pressed;ouv=true;
+   afficherManuel(v,appui.suivre(true,pressed));
+  }else{appui.suivre(false,pressed);if(ouv)nettoyer();attente=nullptr;prochain_releve=0;}
+  ouv=true;
  }
 }

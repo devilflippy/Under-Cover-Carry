@@ -8,7 +8,7 @@ mods/UnderCoverCarry/Languages/UnderCoverCarry.zh-tw.txt
 安裝
 備份存檔並關閉遊戲。安裝 VISE 和 ViceHook 後，將編譯套件 (ZIP) 中的 mods 複製到 vodka.exe 所在的資料夾。只下載原始碼 ZIP 無法執行。 首次啟動遊戲時會建立 INI 檔案。更新前請備份。
 操作
-按住 Tab 或 LB/L1，選取自己擁有的長槍。按 Q 或 E（AZERTY 鍵盤為 A 或 E），也可按方向鍵左或右。再按一次可取消。放開武器輪盤按鈕確認。重複操作即可取回。 有斜線的眼睛代表隱藏的武器。拾取的武器若無相符的所有權識別碼便無法隱藏。請穿上可辨識的夾克、大衣或連帽上衣。切換角色、存檔或解除安裝前請取回武器。
+穿上夾克、大衣或拉鍊連帽外套。按住 Tab 或 LB/L1，選取已購買的長槍，按 B 或方向鍵下。再按一次可取消，放開武器轉盤按鍵即可確認。重複操作可取回武器。帶斜線的眼睛表示已隱藏，紅叉表示無法隱藏。儲存、讀檔、切換角色或解除安裝前請先取回武器。
 語言
 在 UnderCoverCarry.ini 中保留 Langue = auto 即可跟隨遊戲語言，也可指定 Langue = zh-tw。請在下方 UTF-8 檔案中只編輯等號右側的文字，再重新啟動遊戲。
 解除安裝
@@ -22,3 +22,15 @@ RappelCoffre|1|使用後車廂武器清單時取回武器。
 RappelAnticipeCoffre|1|在開啟的後車廂旁提前取回，其他車輛也可能觸發。設為 0 時等到關閉清單。
 AntiClignotement|1|以約 60 Hz 減少輪盤閃爍，可能使其他指令碼變慢。
 Active|1|允許此模組使用控制器。
+ArmesCourtes|1|使用短型武器清單。設為 0 可關閉尺寸及類別限制。
+設為 1 可加入該類別的所有型號，0 保留基本清單。若使用舊版 INI，請在 [Options.Concealment.Restrictions] 下加入 ArmesCourtes = 1，並從 UnderCoverCarry.default.ini 複製 [Weapons.Categories] 區段。
+測試中，一把偷來的 Kozlov Hind 放進車輛後車廂後消失了。尚未以購買的型號測試後車廂。請勿把偷來的 Hind 放進後車廂。
+Mitraillettes|衝鋒槍
+FusilsAPompe|霰彈槍
+FusilsAssaut|突擊步槍
+Fusils|步槍
+FusilsPrecision|狙擊步槍
+Mitrailleuses|機槍
+Lanceurs|發射器
+ArmesSpeciales|特殊武器
+Autres|其他類別

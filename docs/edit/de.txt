@@ -8,7 +8,7 @@ Bei Kleidungsmods den Hash des Inventargegenstands unter [Clothing.Addons] eintr
 Installation
 Spielstand sichern und Spiel schließen. Nach der Installation von VISE und ViceHook mods aus dem kompilierten Paket (ZIP) neben vodka.exe kopieren. Das Quellcode-ZIP allein reicht nicht aus. Starte das Spiel einmal, um die INI-Datei zu erstellen. Sichere sie vor jedem Update.
 Steuerung
-Tab oder LB/L1 halten und eine eigene Langwaffe markieren. Q oder E (AZERTY A oder E) oder links oder rechts auf dem Steuerkreuz drücken. Erneutes Drücken bricht ab. Zum Bestätigen das Rad loslassen. Zum Zurückholen wiederholen. Das durchgestrichene Auge zeigt eine verborgene Waffe an. Gefundene Waffen ohne passende Eigentums-ID sind ausgeschlossen. Eine erkannte Jacke, ein Mantel oder ein Hoodie ist nötig. Vor Figurenwechsel, Speichern oder Deinstallation die Waffe zurückholen.
+Trage eine Jacke, einen Mantel oder einen Kapuzenpulli mit Reißverschluss. Halte Tab oder LB/L1 und wähle eine gekaufte Langwaffe. Drücke B oder das Steuerkreuz nach unten. Erneutes Drücken bricht ab. Lass die Taste für das Waffenrad los, um zu bestätigen. Wiederhole den Vorgang zum Zurückholen. Durchgestrichenes Auge = versteckt. Rotes X = gesperrt. Hole die Waffe vor dem Speichern, Laden, Charakterwechsel oder Deinstallieren zurück.
 Sprache
 In UnderCoverCarry.ini übernimmt Langue = auto die Spielsprache. Alternativ Langue = de setzen. In der folgenden UTF-8-Datei nur den Text rechts vom Gleichheitszeichen ändern. Spiel neu starten.
 Deinstallation
@@ -22,3 +22,15 @@ RappelCoffre|1|Waffen beim Nutzen des Kofferrauminventars zurückholen.
 RappelAnticipeCoffre|1|Schon am offenen Kofferraum zurückholen, eventuell auch bei anderen Fahrzeugen. Bei 0 erst nach Schließen des Inventars.
 AntiClignotement|1|Flackern im Rad bei etwa 60 Hz mindern. Andere Skripte können langsamer werden.
 Active|1|Controller für diese Mod aktivieren.
+ArmesCourtes|1|Kurze Waffen als Grundlage. 0 deaktiviert Größen- und Kategoriefilter.
+Mit 1 kommen alle Modelle einer Kategorie hinzu. Bei 0 bleibt die Grundauswahl erhalten. In älteren INI-Dateien ArmesCourtes = 1 unter [Options.Concealment.Restrictions] ergänzen und [Weapons.Categories] aus UnderCoverCarry.default.ini kopieren.
+Im Test verschwand eine gestohlene Kozlov Hind nach dem Verstauen im Kofferraum. Die gekaufte Variante wurde dort nicht getestet. Lege keine gestohlene Hind in den Kofferraum.
+Mitraillettes|Maschinenpistolen
+FusilsAPompe|Schrotflinten
+FusilsAssaut|Sturmgewehre
+Fusils|Gewehre
+FusilsPrecision|Scharfschützengewehre
+Mitrailleuses|Maschinengewehre
+Lanceurs|Werfer
+ArmesSpeciales|Spezialwaffen
+Autres|sonstige Gruppen

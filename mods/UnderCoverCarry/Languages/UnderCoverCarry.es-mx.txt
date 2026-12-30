@@ -2,7 +2,9 @@
 # English key = translation
 
 One weapon already hidden = Ya ocultaste un arma
-Jacket, coat or hoodie required = Necesitas chamarra, abrigo o sudadera con capucha
+Jacket, coat or hoodie required = Necesitas chamarra, abrigo o sudadera con capucha y cierre
+Short weapons only = Solo armas cortas
+Weapon not recognized = Arma no reconocida
 Outfit not recognized = Ropa no reconocida
 Hide on close = Ocultar al cerrar
 Retrieve on close = Recuperar al cerrar

@@ -9,15 +9,15 @@
 #include "manette.hpp"
 
 namespace touches {
-enum Action { tenir, ouvrir, precedent, suivant, piece_avant, piece_apres, valider, silencieux, lampe, fermer, derniere, preset1, preset2, preset3, objets, kActions };
+enum Action { tenir, ouvrir, precedent, suivant, dissimuler, valider, silencieux, lampe, fermer, derniere, preset1, preset2, preset3, objets, kActions };
 constexpr int kWheelUp = 0x101, kWheelDown = 0x102;
 struct Default { const char* key; const char* value; };
 constexpr Default kDefaults[kActions] = {
-    {"Tenir", "Tab"}, {"Ouvrir", "Mouse1"}, {"Precedent", "Aucune"}, {"Suivant", "Aucune"}, {"PiecePrecedente", "auto"},
-    {"PieceSuivante", "auto"}, {"Valider", "Espace"}, {"Silencieux", "R"}, {"Lampe", "Haut"}, {"Fermer", "Ctrl, Echap"},
+    {"Tenir", "Tab"}, {"Ouvrir", "Mouse1"}, {"Precedent", "Aucune"}, {"Suivant", "Aucune"}, {"Dissimuler", "B"},
+    {"Valider", "Espace"}, {"Silencieux", "R"}, {"Lampe", "Haut"}, {"Fermer", "Ctrl, Echap"},
     {"DernierePiece", "F"}, {"Prereglage1", "1"}, {"Prereglage2", "2"}, {"Prereglage3", "3"}, {"Objets", "Mouse2"}};
 // La manette, [Manette]. Tenir, Ouvrir, Silencieux, Lampe et Fermer sont ceux du jeu : les changer ici ne les change pas dans le jeu.
-constexpr const char* kPad[kActions] = {"LB", "RT", "Aucune", "Aucune", "DpadLeft", "DpadRight", "A", "X", "DpadUp", "B", "DpadDown", "Y", "Aucune", "Aucune", "RB"};
+constexpr const char* kPad[kActions] = {"LB", "RT", "Aucune", "Aucune", "DpadDown", "A", "X", "DpadUp", "B", "DpadDown", "Y", "Aucune", "Aucune", "RB"};
 struct Name { const char* name; int vk; const char* shown; };
 constexpr Name kNames[] = { // plusieurs noms pour une touche : le premier sert a l'affichage
     {"Mouse1", VK_LBUTTON, "Left click"}, {"Mouse2", VK_RBUTTON, "Right click"}, {"Mouse3", VK_MBUTTON, "Middle click"}, {"Mouse4", VK_XBUTTON1, "Mouse 4"},
@@ -34,6 +34,7 @@ inline constexpr OptionPath kPaths[] = {
     {"Options.Concealment", "Options", "Dissimulation"},
     {"Options.Concealment.Restrictions", "Options", "UneSeuleArme"},
     {"Options.Concealment.Restrictions", "Options", "VetementRequis"},
+    {"Options.Concealment.Restrictions", "Options", "ArmesCourtes"},
     {"Options.Concealment.Indicators", "Options", "RaccourcisDissimulation"},
     {"Options.Concealment.Indicators", "Options", "OeilBarre"},
     {"Options.Concealment.Trunk", "Options", "RappelCoffre"},
@@ -93,8 +94,8 @@ struct Keys {
         for (char* p = strtok(copy, ", \t"); p; p = strtok(nullptr, ", \t")) {
             int vk = code(p);
             if (!_stricmp(p, "Aucune") || !_stricmp(p, "None")) { of[action].clear(); return; }
-            const bool before = action == precedent || action == piece_avant;
-            if (!_stricmp(p, "auto") && (before || action == suivant || action == piece_apres)) {
+            const bool before = action == precedent;
+            if (!_stricmp(p, "auto") && (before || action == suivant)) {
                 vk = (int)MapVirtualKeyExW(before ? 0x10 : 0x12, MAPVK_VSC_TO_VK_EX, layout); // la place, pas la lettre
                 if (!vk) vk = before ? 'A' : 'E';
             }

@@ -2,7 +2,9 @@
 #include <cassert>
 #include "permutation.hpp"
 #include "options_roue.hpp"
-#include "tenue_joueur.hpp"
+#include "armes_courtes.hpp"
+#include <chrono>
+#include <map>
 
 namespace {
 int shapes, labels;
@@ -28,7 +30,9 @@ void checkTranslations() {
         assert(f);
         const int count = table.speak(f);
         fclose(f);
-        assert(count == 21);
+        assert(count == 23);
+        for (const char* key : {"Short weapons only", "Weapon not recognized"})
+            assert(table.words.count(key) && !table.say(key).empty());
         for (const char* key : {"One weapon already hidden", "Jacket, coat or hoodie required",
                                 "Outfit not recognized", "Hide on close", "Retrieve on close", "Concealed"})
             assert(table.words.count(key) && !table.say(key).empty());
@@ -111,6 +115,7 @@ static void test_host() {
     assert(width("test",1,0)==.74f);
     assert(bindWidth([](auto&,const char* k){return !strcmp(k,"getTextWidthFont");},width));
 }
+#include "armes_vetements.hpp"
 int main(int argc,char** argv){
     test_host();
     test_game_base();
@@ -121,10 +126,12 @@ int main(int argc,char** argv){
  dessin::g_text=[](const char* s,float,float,float,uint32_t,int,int){++labels;renderedText+=s;};
  dessin::g_width=[](const char*,float,int){return .009f;};
  touches::Keys keys;
- keys.set(touches::piece_avant,"A",nullptr);
- keys.set(touches::piece_apres,"E",nullptr);
- keys.set_pad(touches::piece_avant,"DpadLeft");
- keys.set_pad(touches::piece_apres,"DpadRight");
+ // Les anciennes lignes PiecePrecedente / PieceSuivante sont ignorees sans erreur.
+ keys.load("..\\tests\\reglages-1.0.2.ini",nullptr);
+ assert(keys.refused.empty()&&keys.of[touches::dissimuler]==std::vector<int>{'B'}&&
+        keys.pad[touches::dissimuler]==std::vector<int>{manette::Down});
+ for(int a=0;a<touches::kActions;++a)for(int vk:{(int)'A',(int)'Q',(int)'E'})
+  assert(std::count(keys.of[a].begin(),keys.of[a].end(),vk)==0);
  int tests=0;
  if(argc==2){
   Catalogue addon;
@@ -132,12 +139,15 @@ int main(int argc,char** argv){
   // Fichier de test uniquement, identifiants fictifs.
   if(addon.tronque||!addon.accepte(0x1234ABCD)||!addon.accepte(0x1234ABCE)||
      addon.accepte(0x1234ABCF)||addon.accepte(0x1234ABC0)||addon.accepte(0x1234ABC1)||
-     addon.accepte(0x1234ABC2)||addon.accepte(0x0008A1AE))return 1;
+     !addon.accepte(0x1234ABC2)||addon.accepte(0x0008A1AE))return 1;
   ++tests;
+  ArmesAjoutees armes;
+  armes.charger(argv[1]);
+  assert(armes.scies.size()==1&&armes.scie(0x2234ABCD));++tests;
  }
- // Huit options indépendantes à la lecture, puis application des dépendances.
+ // Neuf options indépendantes à la lecture, puis application des dépendances.
  const char* names[]={"Dissimulation","RaccourcisDissimulation","OeilBarre",
-                      "RappelCoffre","RappelAnticipeCoffre","AntiClignotement","UneSeuleArme","VetementRequis"};
+                      "RappelCoffre","RappelAnticipeCoffre","AntiClignotement","UneSeuleArme","VetementRequis","ArmesCourtes"};
  auto check=[](qmw::Options o,int bits){
   const bool active=(bits&1)!=0;
   assert(o.dissimulation==active);
@@ -148,10 +158,11 @@ int main(int argc,char** argv){
   assert(o.stabiliser==bool(bits&32));
   assert(o.uneSeule==(active&&(bits&64)));
   assert(o.vetement==(active&&(bits&128)));
+  assert(o.armesCourtes==(active&&(bits&256)));
  };
- for(int bits=0;bits<256;++bits){
+ for(int bits=0;bits<512;++bits){
   check(qmw::Options::charger([&](const char* key){
-   for(int i=0;i<8;++i)if(!strcmp(key,names[i]))return bool(bits&(1<<i));
+   for(int i=0;i<9;++i)if(!strcmp(key,names[i]))return bool(bits&(1<<i));
    assert(false);return false;
   }),bits);++tests;
  }
@@ -191,14 +202,14 @@ int main(int argc,char** argv){
  assert(wardrobe.accepte(0x0008A1AE)&&std::is_sorted(std::begin(vetements),std::end(vetements)));++tests;
  wardrobe.ajouter("0x1234ABCD = Jacket, Regular");
  wardrobe.ajouter("1234ABCE=hoodie,cropped");
- wardrobe.ajouter("1234ABCF=hoodie,sleeveless");
+ wardrobe.ajouter("1234ABCF=Hoodie, Sleeveless");
  wardrobe.ajouter("1234ABC0=coat,long");
  wardrobe.ajouter("1234ABC1=tee,regular");
  wardrobe.ajouter("1234ABC2=jacket");
  wardrobe.ajouter("0008A1AE=jacket,cropped");
  wardrobe.trier();
  assert(!wardrobe.accepte(0x0008A1AE)&&wardrobe.accepte(0x1234ABCD)&&wardrobe.accepte(0x1234ABC0));++tests;
- assert(!wardrobe.accepte(0x1234ABCE)&&!wardrobe.accepte(0x1234ABCF)&&!wardrobe.accepte(0x1234ABC1)&&!wardrobe.accepte(0x1234ABC2));++tests;
+ assert(!wardrobe.accepte(0x1234ABCE)&&wardrobe.accepte(0x1234ABCF)&&!wardrobe.accepte(0x1234ABC1)&&!wardrobe.accepte(0x1234ABC2));++tests;
  Lecture lecture;
  lecture.noter(wardrobe,corpsLucia,true);lecture.noter(wardrobe,0x1234ABCD,false);
  assert(lecture.resultat(corpsLucia)==Tenue::inadequate);++tests;
@@ -231,19 +242,27 @@ int main(int argc,char** argv){
   }
   for(auto e:{Etat::portee,Etat::reserve}){
    reset();assert(afficher({i,e,true,false,true,e==Etat::portee},keys));
-   assert(pad?(shapes==6&&!labels):(shapes==2&&renderedText=="AE"));
+   assert(pad?(shapes>1&&renderedText.empty()):(shapes==1&&renderedText=="B"));
    const auto& [cx,cy]=positions[i];
-   assert(left<dessin::sx(cx-.0912f)&&right>dessin::sx(cx+.0912f));
-   assert(std::abs((top+bottom)/2-dessin::sy(cy))<.0001f);
+   const float w=1/dessin::g_ratio;
+   // dans la case, sur la bande des munitions, a droite des chiffres
+   assert(left>dessin::sx(cx)+.050f*w&&right<dessin::sx(cx+.0876f));
+   assert(top>dessin::sy(cy+.0265f)&&bottom<dessin::sy(cy+.0565f));
+   assert(std::abs((top+bottom)/2-dessin::sy(cy+bande))<.0001f);
    ++tests;
   }
  }
  keys.on_pad=false;
- keys.set(touches::piece_avant,"Q",nullptr);
- reset();assert(afficher({4,Etat::reserve,true,false,true,false},keys)&&renderedText=="QE");++tests;
- keys.set(touches::piece_avant,"Aucune",nullptr);
- reset();assert(afficher({4,Etat::portee,true,false,true,true},keys)&&renderedText=="E"&&left>.5f);++tests;
- keys.set(touches::piece_apres,"Aucune",nullptr);
+ keys.set(touches::dissimuler,"X",nullptr);
+ reset();assert(afficher({4,Etat::reserve,true,false,true,false},keys)&&renderedText=="X");++tests;
+ dessin::g_width=[](const char* t,float size,int){return strlen(t)*size*.42f/dessin::g_ratio;};
+ for(const char* nom:{"Backspace","Space","F12","Mouse4","Mouse2"}){ // un nom long ne couvre pas les chiffres
+  keys.set(touches::dissimuler,nom,nullptr);
+  reset();assert(afficher({4,Etat::portee,true,false,true,true},keys)&&left>dessin::sx(.050f)&&right<dessin::sx(.0876f));++tests;
+ }
+ keys.set(touches::dissimuler,"Aucune",nullptr);
  reset();assert(!afficher({4,Etat::portee,true,false,true,true},keys)&&!labels&&!shapes);++tests;
+ tests+=armesCourtesTest();
+ tests+=vetementsTest();
  printf("Raccourcis : %d controles OK\n",tests);
 }

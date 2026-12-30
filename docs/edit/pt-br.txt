@@ -8,7 +8,7 @@ Para mods de roupas, adicione o hash do item do inventário em [Clothing.Addons]
 Instalação
 Faça uma cópia do jogo salvo e feche o jogo. Com VISE e ViceHook instalados, copie mods do pacote compilado (ZIP) para junto de vodka.exe. Só o ZIP do código-fonte não basta. Abra o jogo uma vez para criar seu INI. Faça uma cópia antes de atualizar.
 Controles
-Segure Tab ou LB/L1 e destaque uma arma longa sua. Pressione Q ou E (A ou E em AZERTY) ou esquerda ou direita no direcional. Pressione de novo para cancelar. Solte o botão da roda para confirmar. Repita para recuperar a arma. O olho riscado indica uma arma escondida. Armas recolhidas sem o identificador de propriedade correto ficam de fora. Use uma jaqueta, casaco ou moletom com capuz reconhecido. Recupere a arma antes de trocar de personagem, salvar ou desinstalar.
+Use jaqueta, casaco ou moletom com capuz e zíper. Segure Tab ou LB/L1 e selecione uma arma longa comprada. Aperte B ou para baixo no direcional. Aperte novamente para cancelar. Solte a roda para confirmar. Repita para recuperar a arma. Olho riscado = oculta. X vermelho = bloqueada. Recupere a arma antes de salvar, carregar, trocar de personagem ou desinstalar.
 Idioma
 Em UnderCoverCarry.ini, deixe Langue = auto para seguir o jogo ou defina Langue = pt-br. No arquivo UTF-8 abaixo, altere apenas o texto à direita do sinal de igual. Reinicie o jogo.
 Desinstalação
@@ -22,3 +22,15 @@ RappelCoffre|1|Recuperar armas ao usar o inventário do porta-malas.
 RappelAnticipeCoffre|1|Antecipar a recuperação com o porta-malas aberto, até em outro veículo. Com 0, aguarda o fechamento do inventário.
 AntiClignotement|1|Reduzir a cintilação da roda a cerca de 60 Hz. Outros scripts podem ficar lentos.
 Active|1|Ativar o controle para este mod.
+ArmesCourtes|1|Usa a lista de armas curtas. Com 0 ignora os filtros de tamanho e categoria.
+Use 1 para adicionar todos os modelos da categoria. Com 0 a seleção básica continua disponível. No INI antigo, adicione ArmesCourtes = 1 em [Options.Concealment.Restrictions] e copie [Weapons.Categories] de UnderCoverCarry.default.ini.
+Em um teste, um Kozlov Hind roubado sumiu ao ser guardado no porta-malas. Não testamos a versão comprada no porta-malas. Evite guardar um Hind roubado nele.
+Mitraillettes|Submetralhadoras
+FusilsAPompe|escopetas
+FusilsAssaut|fuzis de assalto
+Fusils|rifles
+FusilsPrecision|rifles de precisão
+Mitrailleuses|metralhadoras
+Lanceurs|lançadores
+ArmesSpeciales|armas especiais
+Autres|outros grupos
