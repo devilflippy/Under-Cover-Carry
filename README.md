@@ -1,6 +1,10 @@
 # Under Cover Carry
 
-## 1.0.2-rc2 · Controller test / Test manette
+## 1.0.2-rc3 · Controller test / Test manette
+
+RC3 reads the newest state when Windows delivers two USB reports at once. Holding L1 should now keep the wheel active. Check for stable prompts, D-pad input and a single action on release.
+
+La rc3 lit l’état le plus récent lorsque Windows regroupe deux rapports USB. Maintiens L1 pour vérifier que les commandes restent visibles et utilise une seule fois la croix directionnelle avant de relâcher L1.
 
 **EN** · This local candidate includes the ViceHook game base fix and an independent PlayStation reader. DualSense, DualSense Edge and DualShock 4 can use shared read-only USB or Bluetooth input even if the VISE bridge does not report them. Xbox stays on the host. Under [Manette], set Symboles to auto, ps or xbox. Your existing bindings and INI still work. Quick Mount Wheel is optional. Test after "ready" appears in the host log if it provides logging. The first controller wheel action reports PlayStation HID or ViceHook once for each source.
 

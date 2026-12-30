@@ -82,6 +82,37 @@ void reports() {
     assert(code("L1")==LB && code("DpadRight")==Right && code("Rond")==B);
 }
 
+// Real USB reads can group two 64-byte reports. Alternate lengths as on a
+// connected DualSense and verify that L1 stays held until the last release.
+void usbBatches() {
+    std::array<uint8_t,128> pair{};
+    for (unsigned off : {0u,64u}) {
+        pair[off]=1;
+        for(int i=1;i<=4;++i) pair[off+i]=128;
+        pair[off+8]=8;
+        pair[off+9]=1;
+    }
+    Raw r{};
+    Pad pad{};
+    for (int i=0;i<120;++i) {
+        const auto initial=pair;
+        assert(decode(Sony::dualSense,pair.data(),(i%3)==1 ? 128 : 64,r));
+        assert(initial==pair);
+        pad.read(&r);
+        assert(pad.down(LB) && pad.moved==(i==0) && r.buttons==0x100);
+    }
+    pair[8]=6; pair[64+8]=2;
+    pair[64+3]=255; pair[64+6]=200;
+    assert(decode(Sony::dualSense,pair.data(),128,r));
+    assert(r.buttons==0x108 && r.rx==32639 && r.rt==200);
+    pair[64+9]=0; pair[64+8]=8; pair[6]=255; // R2 in the first report is not L1
+    assert(decode(Sony::dualSense,pair.data(),128,r) && !r.buttons);
+    pair[64+5]=6; pair[64+6]=1;
+    assert(decode(Sony::dualShock4,pair.data(),128,r) && r.buttons==0x104);
+    pair[64]=0;
+    assert(!decode(Sony::dualSense,pair.data(),128,r) && !r.buttons);
+}
+
 struct MockSony {
     Raw* sample=nullptr;
     int calls=0;
@@ -156,6 +187,14 @@ void transport() {
         assert(s[1] && s[1]->buttons==0x108);
         reader.poll(s,111);
         assert(s[1] && s[1]->buttons==0x108);
+        uint8_t both[128]{};
+        memcpy(both,packet.data(),64);
+        memcpy(both+64,packet.data(),64);
+        both[64+8]=6;
+        DWORD count=0;
+        assert(WriteFile(h,both,128,&count,nullptr) && count==128);
+        reader.poll(s,115);
+        assert(s[1] && s[1]->buttons==0x104);
         packet[8]=8;packet[9]=0;
         send();
         reader.poll(s,120);
@@ -178,7 +217,8 @@ void transport() {
 int main() {
     _set_error_mode(_OUT_TO_STDERR);
     reports();
+    usbBatches();
     selection();
     transport();
-    std::puts("Controller OK: 5 HID formats, routing, held inputs, async read, loss and reconnect");
+    std::puts("Controller OK: 5 HID formats, batched USB, routing, held inputs, async read, loss and reconnect");
 }

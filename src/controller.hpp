@@ -18,6 +18,13 @@ inline Sony model(DWORD vendor, DWORD product) {
 inline bool decode(Sony type, const uint8_t* b, DWORD n, Raw& out) {
     out = {};
     if (!b || n < 10 || type == Sony::none) return false;
+    // A single ReadFile may contain two consecutive USB reports. Use the
+    // newest state, never the compact Bluetooth offsets for a USB batch.
+    if (n == 128 && b[0] == 1) {
+        if (b[64] != 1) return false;
+        b += 64;
+        n = 64;
+    }
     const bool sense = type == Sony::dualSense;
     const uint8_t *axes, *keys, *triggers;
     if (sense && ((b[0] == 1 && n == 64) || (b[0] == 0x31 && n >= 78))) {

@@ -142,7 +142,7 @@ void script(){
      !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
    startup("concealment code unreadable or incompatible");return;
   }
-  startup("1.0.2-rc2: waiting for player and inventory");
+  startup("1.0.2-rc3: waiting for player and inventory");
   manuel();
  }
 }
