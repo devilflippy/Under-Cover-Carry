@@ -6,6 +6,8 @@ Conceal an owned long gun from the weapon wheel and retrieve it from the same sl
 
 Dissimule une arme longue qui t’appartient directement depuis la roue. Par défaut, tu peux en cacher une à la fois, avec une veste, un manteau ou un sweat à capuche compatible.
 
+[Known issues and planned features](#known-issues-and-planned-features) · [Défauts connus et nouveautés prévues](#défauts-connus-et-nouveautés-prévues)
+
 **GTA VI · Story Mode · PC · 1.0.2**
 
 **[Download / Télécharger · Under-Cover-Carry-1.0.2-6Mods.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.zip)** · [SHA-256](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.sha256)
@@ -43,6 +45,60 @@ Les commandes de dissimulation et l’œil barré pouvaient disparaître sous VI
 Use the mod ZIP in Releases. GitHub source archives do not include playable modules.
 
 Télécharge le ZIP du mod dans Releases. Les archives de code source ne contiennent aucun module compilé.
+
+## Known issues and planned features
+
+Please check these lists before opening an [issue](https://github.com/devilflippy/Under-Cover-Carry/issues): everything here is already known or planned.
+
+### Known issues
+
+- None at the moment.
+
+### Planned features
+
+No release date yet.
+
+- **Short weapons only** *(in testing)*: an option that limits concealment to compact weapons, such as submachine guns and sawed-off shotguns.
+- **Realistic fit** *(planned)*: a weapon can be concealed only if it would really fit under what you are wearing. Its size, its attachments and the cut of the garment will all count, so a weapon may fit under a long coat but stick out of a short jacket. You will be able to turn this off.
+
+### Bugs and ideas
+
+**Found a bug or have an idea?** Open an [issue](https://github.com/devilflippy/Under-Cover-Carry/issues/new) on GitHub and include:
+- your mod version and PC port (for example Vodka or Vodka Continued) with its version
+- what you did, what happened and what you expected, with a video or screenshot if you can
+- keyboard and mouse, or controller model and USB or Bluetooth
+- your other gameplay or control mods
+- for display or mouse problems, your resolution and Windows display scale
+- `vise.log`, and `QuickMountWheel.log` if you use Quick Mount Wheel, from the same session. Remove any personal paths first.
+
+For an idea, just describe what you would like and why.
+
+## Défauts connus et nouveautés prévues
+
+Vérifie ces listes avant d’ouvrir un [ticket (issue)](https://github.com/devilflippy/Under-Cover-Carry/issues) : tout ce qui est ici est déjà connu ou prévu.
+
+### Défauts connus
+
+- Aucun pour le moment.
+
+### Nouveautés prévues
+
+Pas encore de date de sortie.
+
+- **Armes courtes seulement** *(en test)* : une option qui limite la dissimulation aux armes compactes, comme les pistolets-mitrailleurs et les fusils à canon scié.
+- **Taille réaliste** *(prévu)* : une arme ne pourra être cachée que si elle tient vraiment sous ce que tu portes. Sa taille, ses accessoires et la coupe du vêtement compteront : une arme peut tenir sous un long manteau et dépasser d’une veste courte. Tu pourras désactiver cette règle.
+
+### Bugs et idées
+
+**Un bug ou une idée ?** Ouvre un [ticket (issue)](https://github.com/devilflippy/Under-Cover-Carry/issues/new) sur GitHub et indique :
+- la version du mod, ton portage PC (par exemple Vodka ou Vodka Continued) et sa version
+- ce que tu as fait, ce qui s’est passé et ce que tu attendais, avec une vidéo ou une capture si possible
+- clavier et souris, ou modèle de manette et USB ou Bluetooth
+- tes autres mods de jeu ou de commandes
+- pour un problème d’affichage ou de souris, ta résolution et la mise à l’échelle de Windows
+- `vise.log`, et `QuickMountWheel.log` si tu utilises Quick Mount Wheel, de la même partie. Retire d’abord les chemins personnels.
+
+Pour une idée, décris simplement ce que tu aimerais et pourquoi.
 
 ## Manuals for the manual ZIP / Guides de la version manuelle
 
