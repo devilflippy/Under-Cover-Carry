@@ -1,5 +1,6 @@
 #pragma once
 #include "catalogue_tenues.hpp"
+#include "taille.hpp"
 #include <algorithm>
 #include <charconv>
 #include <iterator>
@@ -9,7 +10,8 @@
 
 namespace rangement {
 enum class Tenue { inconnue, inadequate, valide };
-enum class Refus { aucun, deja, tenue, inconnue, arme, armeInconnue };
+enum class Refus { aucun, deja, tenue, inconnue, arme, armeInconnue,
+                   taille, lunette, piece, classe, reglage, court }; // les six derniers : limite de taille
 
 // La sortie et l'annulation d'un choix ne sont jamais soumises aux restrictions.
 template<class Eval>
@@ -56,25 +58,53 @@ inline bool coupeCompatible(std::string_view description){
   if(type==nom)return true;
  return false;
 }
+// La taille d'un vetement ajoute par un mod : celle, habituelle, de sa categorie.
+inline taille::Coupe coupeDeclaree(std::string_view description){
+ if(!coupeCompatible(description))return taille::aucune;
+ const auto sep=description.find(',');
+ const bool longue=trim(description.substr(sep+1))=="long",sweat=trim(description.substr(0,sep))=="hoodie";
+ return sweat?longue?taille::fermeLong:taille::fermeMoyen:longue?taille::ouvertLong:taille::ouvertMoyen;
+}
+static_assert(std::size(vetements)==std::size(taille::coupes));
 struct Catalogue {
  // Une declaration explicite de remplacement peut aussi exclure un original.
- std::vector<std::pair<uint32_t,bool>> ajouts;
+ std::vector<std::pair<uint32_t,taille::Coupe>> ajouts;
  bool tronque=false;
  void ajouter(std::string_view ligne){
   std::string valeur;
-  if(const auto hash=declaration(ligne,valeur))ajouts.emplace_back(hash,coupeCompatible(valeur));
+  if(const auto hash=declaration(ligne,valeur))ajouts.emplace_back(hash,coupeDeclaree(valeur));
  }
- void trier(){std::sort(ajouts.begin(),ajouts.end());} // doublon contradictoire : false avant true
+ void trier(){std::sort(ajouts.begin(),ajouts.end());} // doublon contradictoire : refuse avant accepte
  void charger(const char* ini){
   ajouts.clear();
   tronque=!lireSection(ini,"Clothing.Addons",[&](const char* s){ajouter(s);});
   trier();
  }
- bool accepte(uint32_t hash)const{
-  if(tronque)return false;
-  const auto it=std::lower_bound(ajouts.begin(),ajouts.end(),std::pair{hash,false});
+ // aucune : vetement refuse.
+ taille::Coupe coupe(uint32_t hash,bool lucia=false)const{
+  if(tronque)return taille::aucune;
+  const auto it=std::lower_bound(ajouts.begin(),ajouts.end(),std::pair{hash,taille::aucune});
   if(it!=ajouts.end()&&it->first==hash)return it->second;
-  return std::binary_search(std::begin(vetements),std::end(vetements),hash);
+  const auto v=std::lower_bound(std::begin(vetements),std::end(vetements),hash);
+  return v!=std::end(vetements)&&*v==hash?taille::coupe(int(v-std::begin(vetements)),lucia):taille::aucune;
+ }
+ bool accepte(uint32_t hash)const{return coupe(hash)!=taille::aucune;}
+};
+// [Weapons.Exceptions] : armes toujours acceptees ou toujours refusees par la limite de taille. Le refus l'emporte.
+struct Exceptions {
+ std::vector<std::pair<uint32_t,bool>> armes; // false : jamais
+ void ajouter(std::string_view ligne){
+  std::string valeur;
+  if(const auto hash=declaration(ligne,valeur);hash&&(valeur=="always"||valeur=="never"))armes.emplace_back(hash,valeur=="always");
+ }
+ void charger(const char* ini){
+  armes.clear();
+  lireSection(ini,"Weapons.Exceptions",[&](const char* s){ajouter(s);});
+  std::sort(armes.begin(),armes.end());
+ }
+ int de(uint32_t arme)const{ // -1 jamais, 0 rien de dit, 1 toujours
+  const auto it=std::lower_bound(armes.begin(),armes.end(),std::pair{arme,false});
+  return it==armes.end()||it->first!=arme?0:it->second?1:-1;
  }
 };
 constexpr uint32_t corpsJason=0x28B9713Fu,corpsLucia=0xF31883A7u;

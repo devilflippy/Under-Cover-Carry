@@ -3,6 +3,7 @@
 // read_player_wardrobe, et wardrobe_logic.hpp. Voir catalogue_tenues.hpp pour la licence.
 rangement::Catalogue gardeRobe;
 rangement::ArmesAjoutees armesAjoutees;
+uint32_t vetementPorte=0,corpsPorte=0; // ceux de la derniere lecture reussie
 
 uint32_t corpsActif(){
  const auto modele=invoke_native(0x6DEF2C9A2589560CULL,p);
@@ -43,6 +44,7 @@ rangement::Tenue tenueActuelle(Record* candidat=nullptr, Record* debardeur=nullp
   }
   const auto resultat=etat.resultat(attendu);
   if(resultat!=Tenue::inconnue){
+   vetementPorte=etat.haut;corpsPorte=etat.corps;
    if(candidat)*candidat=choix;
    if(debardeur)*debardeur=haut;
    if(resultat==Tenue::inadequate){
@@ -117,11 +119,22 @@ rangement::Refus jugerArme(uint32_t arme,uint32_t corps){
 }
 // Verdict garde tant que la roue reste ouverte. Une VF5 coute un appel par releve
 // pour voir si son corps a change, les autres armes aucun.
-struct Verdict { Guid id{}; uint32_t arme=0,corps=0,rang=0; rangement::Refus refus{}; };
+#include "limite_taille.hpp"
+struct Verdict { Guid id{}; uint32_t arme=0,corps=0,rang=0; rangement::Refus refus{}; taille::Oeil oeil{}; std::string raison; };
 Verdict verdicts[8]{};
 rangement::Refus verdictArme(int place,const Record& r){
  auto& v=verdicts[place];
  const bool connu=v.arme==r.item()&&v.id==r.guid();
+ if(optionsRoue.limiteTaille){ // les pieces ne changent pas tant que la roue normale reste affichee
+  if(connu)return v.refus;
+  const auto j=jugerTaille(r.item(),lirePieces(r.item(),r.guid()));
+  v={r.guid(),r.item(),0,0,j.refus,j.oeil,dessin::capitals(raisonTaille(j))};
+  if(j.montage.arme){
+   const auto t=j.montage.mesurer(optionsRoue.mesure.crosseRentree);
+   say("TAILLE %08X %d x %d mm refus %d oeil %d : %s",v.arme,t.longueur,t.hauteur,(int)v.refus,(int)v.oeil,v.raison.c_str());
+  }
+  return v.refus;
+ }
  if(r.item()==rangement::vf5 && !optionsRoue.categories.ajoute(qmw::Classe::Mitraillettes)){
   Record c;
   if(connu&&v.corps&&montage::child(inventaire,v.id,v.rang,c)&&c.slot()==rangement::corpsVf5&&
@@ -141,7 +154,12 @@ rangement::Refus limite(const Longue& l){
   }
   if(refus!=rangement::Refus::aucun)return refus;
  }
+ if(optionsRoue.limiteTaille&&!l.cachee){
+  // Au moment d'agir, la tenue et les pieces sont relues.
+  lireTenue();
+  if(const auto j=jugerTaille(l.arme,lirePieces(l.arme,l.id));j.refus!=rangement::Refus::aucun){verdicts[l.place]={};return j.refus;}
+ }
  const bool autre=optionsRoue.uneSeule&&std::any_of(std::begin(longues),std::end(longues),
   [](const Longue& x){return x.cachee;});
- return rangement::restriction(l.cachee,optionsRoue.uneSeule,autre,optionsRoue.vetement,[]{return tenueActuelle();});
+ return rangement::restriction(l.cachee,optionsRoue.uneSeule,autre,optionsRoue.vetement,[&]{return optionsRoue.limiteTaille&&!l.cachee?tenueLue.etat:tenueActuelle();});
 }

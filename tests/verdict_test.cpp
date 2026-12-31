@@ -1,5 +1,7 @@
 // Le vrai code de lecture_garde_robe.hpp, face a un inventaire simule. Compte chaque appel au jeu.
 #include <windows.h>
+#include <chrono>
+#include <initializer_list>
 #include <algorithm>
 #include <cassert>
 #include <cstdio>
@@ -7,6 +9,7 @@
 #include "armes_courtes.hpp"
 #include "options_roue.hpp"
 #include "montage.hpp"
+#include "dessin.hpp"
 namespace {
 using montage::Guid;
 using montage::Ped;
@@ -18,7 +21,7 @@ Longue longues[8]{};
 int inventaire=1,appels=0;
 alignas(16) Ped p{1,2};
 qmw::Options optionsRoue{};
-bool joueurValide(){return false;} // la tenue reste illisible ici : seule l'arme est jugee
+bool joueurValide(){return false;} // la tenue reste illisible ici : seule l'arme est jugee, la taille recoit sa tenue a la main
 bool native(uint64_t id,const uint64_t* args,int n,uint64_t out[2]){return montage::g_call(id,args,n,out);}
 void say(const char*,...){}
 #include "lecture_garde_robe.hpp"
@@ -136,6 +139,66 @@ int main(){
  assert(jugerArme(rangement::vf5,rangement::guardiaBrothers)==Refus::arme);
  optionsRoue.armesCourtes=false;
  assert(jugerArme(0xE685E32F,0)==Refus::aucun);
+ // ---- limite de taille : verdict, raison et oeil de chaque piece.
+ {
+  optionsRoue=qmw::Options::depuisIni("mods\\UnderCoverCarry\\UnderCoverCarry.default.ini");
+  const auto& o=optionsRoue;
+  assert(o.limiteTaille&&!o.armesCourtes&&o.mesure.equite&&o.mesure.vestesCourtes&&o.mesure.crosseRentree&&!o.mesure.souple&&
+         o.mesure.longueurOuvert==30&&o.mesure.longueurFerme==40&&o.mesure.largeur==30&&o.mesure.soupleMm==20);
+  assert(!custom.limiteTaille); // la liste courte remplace la mesure
+  const auto porter=[](taille::Coupe c){tenueLue={true,rangement::Tenue::valide,c,false};};
+  constexpr uint32_t duke=0x298D4E30,vf5c=0xEDDA1BF8;
+  constexpr uint32_t canon=0xD63DF56E,bouche=0x9D37D1A6,crosse=0xA6768E58,lunette=0xA801CF6D,chargeur=0xDFC84584;
+  const auto monter=[](uint32_t arme,std::initializer_list<taille::Lu> l){Pieces r;for(auto x:l)r.noter(*taille::modele(arme),x.emplacement,x.piece);return r;};
+  const auto dire=[&](uint32_t arme,const Pieces& x,taille::Oeil oeil,const char* attendu){
+   const auto j=jugerTaille(arme,x);const auto s=raisonTaille(j);
+   if(j.oeil!=oeil||s!=attendu){printf("%d %s\n",j.oeil,s.c_str());assert(false);}
+  };
+  porter(taille::ouvertLong);
+  auto court=monter(duke,{{canon,0x0D9EE64F},{bouche,0x9BA8A4F5},{chargeur,0x2B2BF784},{0x908FD4AE,0x8D265C55}});
+  assert(court.n==3);                                                    // la lampe est ignoree
+  dire(duke,court,taille::vert,"");
+  auto x=court;x.poser(canon,0x276D19EB);dire(duke,x,taille::rouge,"Too long: Barrel 16.5\" Standard");
+  x=court;x.poser(bouche,0xDCC9B6E9);dire(duke,x,taille::rouge,"Too long: Deever Tech Suppressor");
+  x.poser(canon,0x276D19EB);dire(duke,x,taille::rouge,"Too long: Barrel 16.5\" Standard + Deever Tech Suppressor");
+  x=court;x.poser(canon,0x3BF0C2F2);dire(duke,x,taille::rouge,"Too long: Barrel 10.5\" Short");
+  x=court;x.poser(lunette,0xC46E2FAE);dire(duke,x,taille::rouge,"Scope not allowed: Flexor 2\xC3\x97 Fixed Zoom");
+  x.poser(canon,0x276D19EB);dire(duke,x,taille::rouge,"Scope not allowed: Flexor 2\xC3\x97 Fixed Zoom. Too long: Barrel 16.5\" Standard");
+  x=court;x.poser(canon,0x12345678);dire(duke,x,taille::rouge,"One part has no known size");
+  porter(taille::ouvertCourt);dire(duke,court,taille::croix,"Too long for this outfit, whatever the parts");
+  // Une ou l'autre : VF5C, bouche longue sans nom et crosse d'origine, sous une veste longue.
+  porter(taille::ouvertLong);
+  x=monter(vf5c,{{0xB77890EE,0x935A2D71},{0x8BC7F872,0xB1907884}});
+  dire(vf5c,x,taille::rouge,"Too long: Muzzle device or Stock Standard, change just one");
+  optionsRoue.mesure.vestesCourtes=false;porter(taille::ouvertCourt);dire(vf5c,{},taille::croix,"This jacket is too short");optionsRoue.mesure.vestesCourtes=true;
+  dire(0xE685E32F,{},taille::croix,"This weapon type cannot be hidden");
+  dire(0x5DDF8E20,{},taille::croix,"This weapon type cannot be hidden"); // H-AT de l'histoire
+  tenueLue={true,rangement::Tenue::inadequate};dire(vf5c,{},taille::croix,"Jacket, coat or hoodie required");
+  tenueLue={true,rangement::Tenue::inconnue};dire(vf5c,{},taille::croix,"Outfit not recognized");
+  optionsRoue.vetement=false;dire(duke,monter(duke,{}),taille::vert,"");optionsRoue.vetement=true;
+  // Exceptions : le refus l'emporte, et « toujours » garde la tenue et l'interdiction des lunettes.
+  porter(taille::ouvertCourt);
+  exceptions.ajouter("0x298D4E30 = always");dire(duke,court,taille::vert,"");
+  x=court;x.poser(lunette,0xC46E2FAE);dire(duke,x,taille::rouge,"Scope not allowed: Flexor 2\xC3\x97 Fixed Zoom");
+  exceptions.ajouter("0x298D4E30 = never");std::sort(exceptions.armes.begin(),exceptions.armes.end());
+  dire(duke,court,taille::croix,"Refused in your settings");exceptions.armes.clear();
+  // L'oeil d'une piece : rouge si elle empeche, rien si une autre bloque deja, vert si l'arme passe avec elle.
+  porter(taille::ouvertLong);
+  const auto piece=[&](Pieces y,uint32_t e,uint32_t q){
+   if(e!=0x908FD4AE)y.poser(e,q);
+   const auto j=jugerTaille(duke,y);
+   return j.refus==Refus::aucun?taille::vert:taille::oeilPiece(j.montage,j.verdict,e,true);
+  };
+  assert(piece(court,crosse,0x5242F7D1)==taille::vert&&piece(court,bouche,0xDCC9B6E9)==taille::rouge&&piece(court,0x908FD4AE,1)==taille::vert);
+  x=court;x.poser(canon,0x276D19EB);
+  assert(piece(x,0x908FD4AE,1)==taille::sans&&piece(x,chargeur,0x58E0FEDB)==taille::sans&&piece(x,bouche,0xDCC9B6E9)==taille::rouge);
+  assert(piece(x,canon,0x0D9EE64F)==taille::vert);
+  const auto t0=std::chrono::steady_clock::now();
+  int n=0;for(int i=0;i<200000;++i)n+=jugerTaille(duke,x).oeil;
+  printf("Taille : raisons et yeux OK. Un jugement : %.2f microseconde (%d)\n",
+         std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-t0).count()/200000,n>0);
+  optionsRoue=custom;
+ }
  puts("Categories: 512 masks x 9 classes, INI, short list, story, mods and retrieval OK");
  printf("Verdicts : OK. Appels au jeu : table 0, VF5 %d a l'ouverture puis %d par releve, arme de mod 1 ou 2\n",ouverture,releve);
 }

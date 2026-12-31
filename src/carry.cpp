@@ -48,28 +48,31 @@ using montage::Guid;
 using montage::Record;
 constexpr uint64_t removeToLocker=0x462AB879AFF3BBB1ULL,restoreItem=0xD7510256C5C1AE15ULL;
 void (*poly)(const float*,int,uint32_t);
-void badge(int place,bool impossible){
+enum class Marque { cachee, croix, vert, rouge };
+void badge(int place,Marque marque){
  if(place<0||place>=8)return;
  const float cx=rangement::coinOeil+rangement::positions[place][0],cy=dessin::sy(rangement::bande+rangement::positions[place][1]);
  auto draw=[cx,cy](float* a,int n,uint32_t c){
   for(int i=0;i<n;++i){a[2*i]=dessin::sx(cx+a[2*i]*.001f);a[2*i+1]=cy+a[2*i+1]*.001f;}
   poly(a,n,dessin::fondu(c));
  };
- constexpr uint32_t black=0x080808ff,white=0xffffffff,red=0xe0303cff;
+ constexpr uint32_t black=0x080808ff,white=0xffffffff,red=0xe0303cff,green=0x35c46aff;
  for(int j:{0,1}){
   float xy[52];
   for(int i=0;i<26;++i){
    float x=(i<=12?i:25-i)/6.f-1;
    xy[i*2]=x*(14-2*j);xy[i*2+1]=(i<=12?-1:1)*(9-1.6f*j)*(1-x*x);
   }
-  draw(xy,26,j?white:black);
+  draw(xy,26,!j?black:marque==Marque::vert?green:marque==Marque::rouge?red:white);
  }
  auto dot=[&](float x,float y,float r,uint32_t c){
   float xy[40];for(int i=0;i<20;++i){float a=i*.31415927f;xy[i*2]=x+r*cosf(a);xy[i*2+1]=y+r*sinf(a);}
   draw(xy,20,c);
  };
  dot(0,0,5.7f,black);
- // Un trait blanc : cachee. Une croix rouge : refusee par l'option armes courtes.
+ // Vert : peut etre cachee. Rouge : une piece l'en empeche. Un trait blanc : cachee. Une croix rouge : refusee.
+ if(marque==Marque::vert||marque==Marque::rouge){dot(-1.7f,-1.7f,1.6f,white);return;}
+ const bool impossible=marque==Marque::croix;
  for(int j:{0,1})for(float s:{1.f,-1.f}){
   if(s<0&&!impossible)break;
   float r=j?1.38f:3.f,d=.7071f*r,k=8.5f;
@@ -145,7 +148,8 @@ void script(){
  optionsRoue=qmw::Options::depuisIni(ini);
  if(!optionsRoue.dissimulation){startup("disabled in configuration");return;}
  if(optionsRoue.vetement)gardeRobe.charger(ini);
- if(optionsRoue.armesCourtes)armesAjoutees.charger(ini);
+ if(optionsRoue.armesCourtes||optionsRoue.limiteTaille)armesAjoutees.charger(ini);
+ if(optionsRoue.limiteTaille)exceptions.charger(ini);
  controller.configure(touches::option(ini,"Manette","Active",true),ini);
  keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
  if(!montage::start(native,startup,gameImage))return;
@@ -158,7 +162,7 @@ void script(){
      !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
    startup("concealment code unreadable or incompatible");return;
   }
-  startup("1.1.0: waiting for player and inventory");
+  startup("1.2.0-dev: waiting for player and inventory");
   manuel();
  }
 }
@@ -213,4 +217,43 @@ extern "C" __declspec(dllexport) BOOL QmwHiddenGuid(int slot,uint32_t item,monta
  if(!l.cachee||l.arme!=item||l.place!=slot)return FALSE;
  *out=l.id;
  return TRUE;
+}
+
+// ---- pour Quick Mount Wheel : ce module calcule, la roue dessine. Une arme et ses paires { emplacement, piece }.
+// Meme fil de script que la roue. Rend 0 quand la limite de taille est coupee : la roue n'affiche alors rien.
+namespace {
+Pieces paires(uint32_t arme,const uint32_t* deux,int n){
+ Pieces r;
+ if(const auto* m=taille::modele(arme))for(int i=0;i<n;++i)r.noter(*m,deux[2*i],deux[2*i+1]);
+ return r;
+}
+}
+// A l'ouverture de la page : la langue et la tenue. 0 : limite coupee ; 1 : verdicts seulement ; 3 : et les yeux.
+extern "C" __declspec(dllexport) int UccConcealOpen(){
+ if(!optionsRoue.limiteTaille||!(p.a|p.b)||!joueurValide())return 0;
+ loadLanguage();
+ tenueLue.lue=false;
+ if(optionsRoue.vetement)lireTenue();
+ return optionsRoue.oeil?3:1;
+}
+// 1 vert, 2 rouge, 3 croix. raison : UTF-8, vide si l'arme peut etre cachee.
+extern "C" __declspec(dllexport) int UccConcealWeapon(uint32_t arme,const uint32_t* deux,int n,char* raison,int taille){
+ if(!optionsRoue.limiteTaille||!deux||n<0||n>256)return 0;
+ const auto j=jugerTaille(arme,paires(arme,deux,n));
+ if(raison&&taille>0)snprintf(raison,taille,"%s",raisonTaille(j).c_str());
+ return j.oeil;
+}
+// La meme arme avec cette piece a la place de celle de son emplacement. 0 : cette piece n'y change rien.
+extern "C" __declspec(dllexport) int UccConcealPart(uint32_t arme,const uint32_t* deux,int n,uint32_t emplacement,uint32_t piece){
+ using rangement::Refus;
+ if(!optionsRoue.limiteTaille||!deux||n<0||n>256)return 0;
+ auto lu=paires(arme,deux,n);
+ if(const auto* m=taille::modele(arme))lu.noter(*m,emplacement,piece);
+ const auto j=jugerTaille(arme,lu);
+ switch(j.refus){
+  case Refus::aucun:return taille::vert;
+  case Refus::lunette:case Refus::taille:return taille::oeilPiece(j.montage,j.verdict,emplacement,optionsRoue.mesure.crosseRentree);
+  case Refus::piece:return j.montage.inconnue==piece?taille::rouge:taille::sans;
+  default:return taille::sans;
+ }
 }

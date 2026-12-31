@@ -1,0 +1,528 @@
+arme;code_arme;emplacement;genre;code;nom;avant;arriere;arriere_rentree;haut;bas;usine;note
+Shrewsbury-Hobo;F6A49C8C;B0516924;corps;;;55.4;;;12.6;1;
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;78E74079;Brighthour Holo;0;0;0;6.2;0;0;
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;F65CA880;Brighthour Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;532474F4;Convert Holo;0;0;0;5.9;0;0;
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;E39A82FC;Convert Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;067CCCDF;Flexor Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;4E333AA1;Flexor Red Dot;0;0;0;0;0;0;ignore
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;F4CB297C;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;20905EE8;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;40119E5E;;0;0;0;7.1;0;0;
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;68EF94E5;;0;0;0;7.0;0;0;
+Shrewsbury-Hobo;F6A49C8C;FE733DBC;lunette;D23D2DBB;;0;0;0;6.6;0;0;
+Mason-Keen-Shortstraw;DD26FA33;AB6E01BD;corps;;;49.2;;;12.6;1;
+Mason-Keen-Shortstraw;DD26FA33;962C3979;canon;D0095C5C;12" Sawed;0;0;0;0;0;1;
+Mason-Keen-Shortstraw;DD26FA33;962C3979;canon;2CE115FA;;13.4;0;0;0;0;0;
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;9020F307;Brighthour Holo;0;0;0;6.2;0;0;
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;A9DACC64;Brighthour Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;626E17A2;Convert Holo;0;0;0;5.9;0;0;
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;B41CE0E8;Convert Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;B71337D8;Flexor Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;97B06D17;Flexor Red Dot;0;0;0;0;0;0;ignore
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;C5EDD58D;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;B932301A;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Mason-Keen-Shortstraw;DD26FA33;1AC39994;lunette;AB0593C1;;0;0;0;7.2;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;04603BFB;corps;;;67.8;;;12.8;1;
+Fortune-Son-Gorse-425;73C0E6BD;7BED779F;mire;C0C11257;Standard;0;0;0;0;0;1;
+Fortune-Son-Gorse-425;73C0E6BD;7BED779F;mire;7E6C9BA8;Night Glow;0;0;0;0.8;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;F52CD30E;bouche;13E3192F;Modified Choke;2.4;0;0;0;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;F52CD30E;bouche;EAAFF938;Suppressor;20.7;0;0;0;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;2086F623;Brighthour Holo;0;0;0;6.4;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;866B8B8C;Brighthour Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;45E3C0DC;Convert Holo;0;0;0;6.1;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;7859EF69;Convert Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;2EFD6825;Flexor Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;87BF6552;Flexor Red Dot;0;0;0;0;0;0;ignore
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;221ECE68;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;C4945EFB;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;061F75EC;;0;0;0;6.9;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;55E28199;;0;0;0;7.4;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;126441A5;lunette;7A9C3FAE;;0;0;0;7.2;0;0;
+Fortune-Son-Gorse-425;73C0E6BD;30472525;crosse;9102221D;Polymer;0;0;0;0;0;1;
+Fortune-Son-Gorse-425;73C0E6BD;30472525;crosse;D3A5B7C4;Removed;0;-11.1;-11.1;0;-3.6;0;
+Fortune-Son-Gorse-425;73C0E6BD;30472525;crosse;FD9C4B8E;Wood;0;0;0;0;0;0;
+Girardi-Verro;218CBD7D;36F489AD;corps;;;69.2;;;13.2;1;
+Girardi-Verro;218CBD7D;08666F6B;mire;133F2640;Standard;0;0;0;0;0;1;
+Girardi-Verro;218CBD7D;08666F6B;mire;150E12CB;Night Glow;0;0;0;0;0;0;
+Girardi-Verro;218CBD7D;7A03BC8C;bouche;433E203A;Modified Choke;2.4;0;0;0;0;0;
+Girardi-Verro;218CBD7D;7A03BC8C;bouche;153ADEB3;Suppressor;20.9;0;0;0;0;0;
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;7168AF4E;Brighthour Holo;0;0;0;6.4;0;0;
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;1164DE7A;Brighthour Micro;0;0;0;0;0;0;ignore
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;5B2282C2;Convert Holo;0;0;0;6.1;0;0;
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;1F2C7A09;Convert Micro;0;0;0;0;0;0;ignore
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;5D09423C;Flexor Micro;0;0;0;0;0;0;ignore
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;4660E404;Flexor Red Dot;0;0;0;0;0;0;ignore
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;48C419AE;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;F414BF6D;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;3479CD71;;0;0;0;6.8;0;0;
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;84482E1A;;0;0;0;0;0;0;
+Girardi-Verro;218CBD7D;1CBB0A19;lunette;FE6AD419;;0;0;0;7.3;0;0;
+Girardi-Verro;218CBD7D;760574E6;crosse;22A082D6;Polymer;0;0;0;0;0;1;
+Girardi-Verro;218CBD7D;760574E6;crosse;A56CB0F0;Wood;0;0;0;0;0;0;
+Kozlov-KVGA-12;62315124;55C29E75;corps;;;92.2;;;22.1;1;
+Kozlov-KVGA-12;62315124;7C007222;canon;F19AFA3A;17" Standard;0;0;0;0;0;1;
+Kozlov-KVGA-12;62315124;7C007222;canon;7F5C15BE;12.5" Short;-12.1;0;0;0;0;0;
+Kozlov-KVGA-12;62315124;97AEF7D1;mire;A082F909;Standard;0;0;0;0;0;1;
+Kozlov-KVGA-12;62315124;97AEF7D1;mire;32F39DEC;Aftermarket;0;0;0;1.0;0;0;
+Kozlov-KVGA-12;62315124;3A0220BC;chargeur;1FA0DF46;8-Round;0;0;0;0;0;1;
+Kozlov-KVGA-12;62315124;3A0220BC;chargeur;0E4E3CA1;12-Round;0;0;0;0;10.2;0;
+Kozlov-KVGA-12;62315124;23B49915;bouche;D2E3FFEC;Standard Choke;0;0;0;0;0;1;
+Kozlov-KVGA-12;62315124;23B49915;bouche;634D20C0;Muzzle Brake;7.4;0;0;0;0;0;
+Kozlov-KVGA-12;62315124;23B49915;bouche;D0517E67;Suppressor;18.0;0;0;0;0;0;
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;4A4B65AE;Brighthour Holo;0;0;0;6.9;0;0;
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;520B7BAF;Brighthour Micro;0;0;0;0;0;0;ignore
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;CB806816;Convert Holo;0;0;0;6.7;0;0;
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;E749A62D;Convert Micro;0;0;0;0;0;0;ignore
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;E9D40D23;Flexor Micro;0;0;0;0;0;0;ignore
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;608F5DE7;Flexor Red Dot;0;0;0;0;0;0;ignore
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;568DE695;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;D0653D95;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;0FC70E3E;;0;0;0;7.3;0;0;
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;9E225910;;0;0;0;7.9;0;0;
+Kozlov-KVGA-12;62315124;97E4AA6B;lunette;E8C76D3B;;0;0;0;7.7;0;0;
+Kozlov-KVGA-12;62315124;97848529;crosse;83105DA7;Standard;0;0;-25.4;0;0;1;
+Kozlov-KVGA-12;62315124;97848529;crosse;7434BFF0;Classic;0;-2.4;-2.4;0;0;0;
+Kozlov-KVGA-12;62315124;97848529;crosse;66380051;Heavy;0;-1.9;-25.1;0;0;0;
+Kozlov-KVGA-12;62315124;97848529;crosse;2D73099B;Light;0;-2.4;-25.4;0;0;0;
+Kozlov-KVGA-12;62315124;97848529;crosse;F336A913;Modern;0;-6.2;-25.4;0;0;0;
+Kozlov-KVGA-12;62315124;97848529;crosse;508C2FB5;;0;-25.4;-25.4;0;0;0;
+Fortune-Son-Moreland-850;F238661C;8840974A;corps;;;95.8;;;16.8;1;
+Fortune-Son-Moreland-850;F238661C;C52DA6A6;canon;C470AE9D;18" Standard;0;0;0;0;0;1;
+Fortune-Son-Moreland-850;F238661C;C52DA6A6;canon;E84AF651;22.5" Long;10.3;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;7BED779F;mire;C0C11257;Standard;0;0;0;0;0;1;
+Fortune-Son-Moreland-850;F238661C;7BED779F;mire;7E6C9BA8;Night Glow;0;0;0;0.9;0;0;
+Fortune-Son-Moreland-850;F238661C;13B596CF;chargeur;07CA98B8;5-Round;0;0;0;0;0;1;
+Fortune-Son-Moreland-850;F238661C;13B596CF;chargeur;64C8511F;10-Round;10.2;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;13B596CF;chargeur;3187151C;8-Round;0;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;F52CD30E;bouche;13E3192F;Modified Choke;2.4;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;F52CD30E;bouche;EAAFF938;Suppressor;20.8;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;2086F623;Brighthour Holo;0;0;0;6.4;0;0;
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;866B8B8C;Brighthour Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;45E3C0DC;Convert Holo;0;0;0;6.1;0;0;
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;7859EF69;Convert Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;2EFD6825;Flexor Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;87BF6552;Flexor Red Dot;0;0;0;0;0;0;ignore
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;221ECE68;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;C4945EFB;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;061F75EC;;0;0;0;6.9;0;0;
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;55E28199;;0;0;0;7.4;0;0;
+Fortune-Son-Moreland-850;F238661C;126441A5;lunette;7A9C3FAE;;0;0;0;7.2;0;0;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;FB6607A7;Standard Wood;0;0;0;0;0;1;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;0FC49ED1;Light;0;-27.7;-27.7;0;-7.6;0;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;533C104D;Modular;0;-27.7;-27.7;0;-7.6;0;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;B2C3A5F2;Padded Polymer;0;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;9C827970;Padded Wood;0;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;A5B75C47;Standard Polymer;0;0;0;0;0;0;
+Fortune-Son-Moreland-850;F238661C;DAE7139A;crosse;EDF7ED88;;0;-27.7;-27.7;0;-7.6;0;
+Goodwin-Comshot-12;8A47693C;6D6A06CF;corps;;;98.4;;;19.2;1;
+Goodwin-Comshot-12;8A47693C;86540947;bouche;8FF7A1F3;Modified Choke;2.3;0;0;0;0;0;
+Goodwin-Comshot-12;8A47693C;86540947;bouche;402D509C;Suppressor;20.9;0;0;0;0;0;
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;E234CFBD;Brighthour Holo;0;0;0;5.1;0;0;
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;C68531B3;Brighthour Micro;0;0;0;0;0;0;ignore
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;EB51E1F7;Convert Holo;0;0;0;4.9;0;0;
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;BBBB1C1F;Convert Micro;0;0;0;0;0;0;ignore
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;509A7F05;Flexor Micro;0;0;0;0;0;0;ignore
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;EE582BCD;Flexor Red Dot;0;0;0;0;0;0;ignore
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;6284A2E1;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;C0C350A4;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;B279B411;;0;0;0;6.0;0;0;
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;CCAA0C52;;0;0;0;5.9;0;0;
+Goodwin-Comshot-12;8A47693C;1FD7EFE6;lunette;FB3E73F1;;0;0;0;5.5;0;0;
+Goodwin-Comshot-12;8A47693C;7BDAA6D8;crosse;74567EBF;Standard;0;0;-21.5;0;0;1;
+Goodwin-Comshot-12;8A47693C;7BDAA6D8;crosse;A3C787A9;Removed;0;-21.5;-21.5;0;0;0;
+Girardi-Super400;A4C51AAE;2026EBBB;corps;;;102;;;20.9;1;
+Girardi-Super400;A4C51AAE;CC7F06B8;bouche;6804493C;Modified Choke;2.4;0;0;0;0;0;
+Girardi-Super400;A4C51AAE;CC7F06B8;bouche;44FB9C6F;Suppressor;20.9;0;0;0;0;0;
+Girardi-Super400;A4C51AAE;CC7F06B8;bouche;89A1BECB;;11.5;0;0;0;0;0;
+Girardi-Super400;A4C51AAE;D76422F8;lunette;79AB338C;Brighthour Holo;0;0;0;4.6;0;0;
+Girardi-Super400;A4C51AAE;D76422F8;lunette;575FFEE9;Brighthour Micro;0;0;0;0;0;0;ignore
+Girardi-Super400;A4C51AAE;D76422F8;lunette;68159061;Convert Holo;0;0;0;4.3;0;0;
+Girardi-Super400;A4C51AAE;D76422F8;lunette;691A225D;Convert Micro;0;0;0;0;0;0;ignore
+Girardi-Super400;A4C51AAE;D76422F8;lunette;B3B79AE6;Flexor Micro;0;0;0;0;0;0;ignore
+Girardi-Super400;A4C51AAE;D76422F8;lunette;C64FF80B;Flexor Red Dot;0;0;0;0;0;0;ignore
+Girardi-Super400;A4C51AAE;D76422F8;lunette;E2FF7975;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Girardi-Super400;A4C51AAE;D76422F8;lunette;A2F43154;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Girardi-Super400;A4C51AAE;D76422F8;lunette;27BFC105;;0;0;0;5.5;0;0;
+Girardi-Super400;A4C51AAE;D76422F8;lunette;32A6C9BA;;0;0;0;5.1;0;0;
+Girardi-Super400;A4C51AAE;D76422F8;lunette;98991C9E;;0;0;0;5.6;0;0;
+Girardi-Super400;A4C51AAE;F1A766E4;crosse;BE1CE184;Standard;0;0;0;0;0;1;
+Girardi-Super400;A4C51AAE;F1A766E4;crosse;F3264B96;Light;0;0;0;0;0;0;
+Mason-Keen-Longshot;6EE185AC;9F690BD6;corps;;;105;;;19;1;
+Mason-Keen-Longshot;6EE185AC;A8CEF847;mire;3B9E8AEE;Standard;0;0;0;0;0;1;
+Mason-Keen-Longshot;6EE185AC;A8CEF847;mire;77250ECF;Night Glow;0;0;0;0;0;0;
+Mason-Keen-Longshot;6EE185AC;944F088F;bouche;74664FD4;Modified Choke;2.4;0;0;0;0;0;
+Mason-Keen-Longshot;6EE185AC;944F088F;bouche;C7EAA549;Suppressor;21.5;0;0;0;0;0;
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;9020F307;Brighthour Holo;0;0;0;6.0;0;0;
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;A9DACC64;Brighthour Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;626E17A2;Convert Holo;0;0;0;5.7;0;0;
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;B41CE0E8;Convert Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;B71337D8;Flexor Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;97B06D17;Flexor Red Dot;0;0;0;0;0;0;ignore
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;C5EDD58D;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;B932301A;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Mason-Keen-Longshot;6EE185AC;1AC39994;lunette;AB0593C1;;0;0;0;7.0;0;0;
+Mason-Keen-Longshot;6EE185AC;904B2244;crosse;939011A3;Standard Wood;0;0;0;0;0;1;
+Mason-Keen-Longshot;6EE185AC;904B2244;crosse;37F1FD05;Padded Polymer;0;0;0;0;0;0;
+Mason-Keen-Longshot;6EE185AC;904B2244;crosse;8DAD100A;Padded Wood;0;0;0;0;0;0;
+Mason-Keen-Longshot;6EE185AC;904B2244;crosse;48663C0C;Standard Polymer;0;0;0;0;0;0;
+Shrewsbury-Drifter;3A7F4DE1;F21BD861;corps;;;105.6;;;18.8;1;
+Shrewsbury-Drifter;3A7F4DE1;F9B1712A;mire;45D2DDA5;Standard;0;0;0;0;0;1;
+Shrewsbury-Drifter;3A7F4DE1;F9B1712A;mire;6CA6EF41;Night Glow;0;0;0;0;0;0;
+Shrewsbury-Drifter;3A7F4DE1;8A4B2EAB;bouche;A360CDC3;Modified Choke;2.4;0;0;0;0;0;
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;78E74079;Brighthour Holo;0;0;0;6.0;0;0;
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;F65CA880;Brighthour Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;532474F4;Convert Holo;0;0;0;5.7;0;0;
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;E39A82FC;Convert Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;067CCCDF;Flexor Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;4E333AA1;Flexor Red Dot;0;0;0;0;0;0;ignore
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;F4CB297C;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;20905EE8;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;40119E5E;;0;0;0;6.9;0;0;
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;68EF94E5;;0;0;0;6.8;0;0;
+Shrewsbury-Drifter;3A7F4DE1;FE733DBC;lunette;D23D2DBB;;0;0;0;6.4;0;0;
+Shrewsbury-Drifter;3A7F4DE1;BC3A3488;crosse;69E99EBB;Wood;0;0;0;0;0;1;
+Shrewsbury-Drifter;3A7F4DE1;BC3A3488;crosse;46DED10A;Polymer;0;0;0;0;0;0;
+Girardi-AZ1200;2E40179C;8272885D;corps;;;110.3;;;19.2;1;
+Girardi-AZ1200;2E40179C;7D6DC864;canon;9A6A41BF;22" Standard;0;0;0;0;0;1;
+Girardi-AZ1200;2E40179C;7D6DC864;canon;9345B376;;-9.0;0;0;0;0;0;
+Girardi-AZ1200;2E40179C;08666F6B;mire;133F2640;Standard;0;0;0;0;0;1;
+Girardi-AZ1200;2E40179C;08666F6B;mire;150E12CB;Night Glow;0;0;0;0;0;0;
+Girardi-AZ1200;2E40179C;7A03BC8C;bouche;433E203A;Modified Choke;2.4;0;0;0;0;0;
+Girardi-AZ1200;2E40179C;7A03BC8C;bouche;153ADEB3;Suppressor;20.9;0;0;0;0;0;
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;7168AF4E;Brighthour Holo;0;0;0;6.4;0;0;
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;1164DE7A;Brighthour Micro;0;0;0;0;0;0;ignore
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;5B2282C2;Convert Holo;0;0;0;6.1;0;0;
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;1F2C7A09;Convert Micro;0;0;0;0;0;0;ignore
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;5D09423C;Flexor Micro;0;0;0;0;0;0;ignore
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;4660E404;Flexor Red Dot;0;0;0;0;0;0;ignore
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;48C419AE;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;F414BF6D;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;3479CD71;;0;0;0;6.8;0;0;
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;84482E1A;;0;0;0;0;0;0;
+Girardi-AZ1200;2E40179C;1CBB0A19;lunette;FE6AD419;;0;0;0;7.3;0;0;
+Girardi-AZ1200;2E40179C;700DE90D;crosse;FAAB9E05;Polymer;0;0;0;0;0;1;
+Girardi-AZ1200;2E40179C;700DE90D;crosse;D58B8DB8;Wood;0;0;0;0;0;0;
+AdB-PD-90;78F78BAD;240E43D6;corps;;;51.4;;;22.9;1;
+AdB-PD-90;78F78BAD;0685733C;canon;4FCD4837;10.5" Standard;0;0;0;0;0;1;
+AdB-PD-90;78F78BAD;0685733C;canon;E953AFEB;16" Long;14.0;0;0;0;0;0;corrige
+AdB-PD-90;78F78BAD;126D51DC;manche;01CE1635;Standard;0;0;0;0;0;1;
+AdB-PD-90;78F78BAD;126D51DC;manche;19C66212;Integrated Optic;0;0;0;3.0;0;0;
+AdB-PD-90;78F78BAD;126D51DC;manche;C3AFC9E7;Removal;0;0;0;-2.2;0;0;
+AdB-PD-90;78F78BAD;A57AA164;mire;FB877597;Standard;0;0;0;0;0;1;
+AdB-PD-90;78F78BAD;A57AA164;mire;099C11C0;Aftermarket;0;0;0;0;0;0;
+AdB-PD-90;78F78BAD;6CB52305;chargeur;FD54E5A5;30-Round;0;0;0;0;0;1;
+AdB-PD-90;78F78BAD;6CB52305;chargeur;907ACD59;40-Round;0;0;0;0;5.2;0;
+AdB-PD-90;78F78BAD;11DF8310;bouche;76C78D85;Flash Hider;0;0;0;0;0;1;
+AdB-PD-90;78F78BAD;11DF8310;bouche;085E77E2;Aftermath Suppressor;17.6;0;0;0;0;0;corrige
+AdB-PD-90;78F78BAD;11DF8310;bouche;F9AC5A7E;Deever Tech Suppressor;4.5;0;0;0;0;0;
+AdB-PD-90;78F78BAD;11DF8310;bouche;79AE92FF;Muzzle Brake;0.5;0;0;0;0;0;
+AdB-PD-90;78F78BAD;11DF8310;bouche;96151351;;21.3;0;0;0;0;0;corrige
+AdB-PD-90;78F78BAD;4B8C477A;lunette;23E84644;Brighthour Holo;0.5;0;0;6.0;0;0;
+AdB-PD-90;78F78BAD;4B8C477A;lunette;F3024398;Brighthour Micro;0;0;0;0;0;0;ignore
+AdB-PD-90;78F78BAD;4B8C477A;lunette;BD02787A;Convert Holo;0.4;0;0;5.9;0;0;
+AdB-PD-90;78F78BAD;4B8C477A;lunette;2744AC1C;Convert Micro;0;0;0;0;0;0;ignore
+AdB-PD-90;78F78BAD;4B8C477A;lunette;6C65FC44;Flexor Micro;0;0;0;0;0;0;ignore
+AdB-PD-90;78F78BAD;4B8C477A;lunette;6FAE7D22;Flexor Red Dot;0;0;0;0;0;0;ignore
+AdB-PD-90;78F78BAD;4B8C477A;lunette;5AD9592B;Stiff Tip Micro;0;0;0;0;0;0;ignore
+AdB-PD-90;78F78BAD;4B8C477A;lunette;7245024F;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+AdB-PD-90;78F78BAD;4B8C477A;lunette;3B8CDCF6;;0.4;0;0;6.8;0;0;
+AdB-PD-90;78F78BAD;4B8C477A;lunette;A481E6C8;;0;0;0;7.2;0;0;
+AdB-PD-90;78F78BAD;4B8C477A;lunette;D27763CA;;0;0;0;6.3;0;0;
+BZI-Vatra;5EA6E528;7FD4B26A;corps;;;44.7;;;22.8;1;
+BZI-Vatra;5EA6E528;369F6322;canon;FA88DB8A;10" Standard;0;0;0;0;0;1;
+BZI-Vatra;5EA6E528;369F6322;canon;DD72BC5B;8.5" Short;-5.2;0;0;0;0;0;
+BZI-Vatra;5EA6E528;30CF1788;chargeur;242BE9F9;20-Round;0;0;0;0;0;1;
+BZI-Vatra;5EA6E528;30CF1788;chargeur;33572918;36-Round;0;0;0;0;4.3;0;
+BZI-Vatra;5EA6E528;30CF1788;chargeur;29FE1666;50-Round;0;0;0;0;10.3;0;corrige
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;C703F56B;Brighthour Holo;0;0;0;5.0;0;0;
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;F6E2CCBC;Brighthour Micro;0;0;0;0;0;0;ignore
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;63052D27;Convert Holo;0;0;0;4.8;0;0;
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;E4A12839;Convert Micro;0;0;0;0;0;0;ignore
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;0D7B4FFD;Flexor Micro;0;0;0;0;0;0;ignore
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;9CFB47DA;Flexor Red Dot;0;0;0;0;0;0;ignore
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;BB392B7A;Stiff Tip Micro;0;0;0;0;0;0;ignore
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;D9BAC15C;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+BZI-Vatra;5EA6E528;9ADAE7B0;lunette;CF6DACBE;;0;0;0;6.1;0;0;
+BZI-Vatra;5EA6E528;69B0600C;crosse;8B1FC4EC;Standard;0;0;0;0;0;1;
+BZI-Vatra;5EA6E528;69B0600C;crosse;8EF369CF;Heavy;0;20.2;20.2;0;0;0;corrige
+BZI-Vatra;5EA6E528;69B0600C;crosse;63D01389;Light;0;20.3;1.0;0;0;0;corrige
+BZI-Vatra;5EA6E528;69B0600C;crosse;C7588786;Removed;0;0.7;0.7;0;0;0;
+Schlamm-DW-9;42A2194A;DA649DB4;corps;;;40.7;;;28.7;1;
+Schlamm-DW-9;42A2194A;55F8E085;canon;644E96CB;7" Standard;0;0;0;0;0;1;
+Schlamm-DW-9;42A2194A;55F8E085;canon;9745D31D;5.5" Short;-3.0;0;0;0;0;0;
+Schlamm-DW-9;42A2194A;55F8E085;canon;7149C682;9" Integral Suppressor;5.6;0;0;0;0;0;
+Schlamm-DW-9;42A2194A;55F8E085;canon;169D84B4;9" Long;5.4;0;0;0;0;0;
+Schlamm-DW-9;42A2194A;361267D8;chargeur;714B5153;30-Round;0;0;0;0;0;1;
+Schlamm-DW-9;42A2194A;361267D8;chargeur;A0D56963;20-Round;0;0;0;0;-5.2;0;
+Schlamm-DW-9;42A2194A;361267D8;chargeur;F85866C0;40-Round;0;0;0;0;5.2;0;
+Schlamm-DW-9;42A2194A;9858187F;lunette;8F2F8FAE;Brighthour Holo;0;0;0;2.6;0;0;
+Schlamm-DW-9;42A2194A;9858187F;lunette;BEF9001E;Brighthour Micro;0;0;0;0;0;0;ignore
+Schlamm-DW-9;42A2194A;9858187F;lunette;0A128596;Convert Holo;0;0;0;2.4;0;0;
+Schlamm-DW-9;42A2194A;9858187F;lunette;F0C0E3AD;Convert Micro;0;0;0;0;0;0;ignore
+Schlamm-DW-9;42A2194A;9858187F;lunette;76863305;Flexor Micro;0;0;0;0;0;0;ignore
+Schlamm-DW-9;42A2194A;9858187F;lunette;0C13DBD0;Flexor Red Dot;0;0;0;0;0;0;ignore
+Schlamm-DW-9;42A2194A;9858187F;lunette;C392CCED;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Schlamm-DW-9;42A2194A;9858187F;lunette;EE8220AD;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Schlamm-DW-9;42A2194A;9858187F;lunette;BE509DBD;;0;0;0;2.6;0;0;
+Schlamm-DW-9;42A2194A;9858187F;lunette;E02B8400;;0;0;0;2.6;0;0;
+Schlamm-DW-9;42A2194A;9858187F;lunette;E5B92291;;0;0;0;2.6;0;0;
+Schlamm-DW-9;42A2194A;0A2FBFBF;crosse;3CFF68A3;Standard;0;0;0;0;0;1;
+Schlamm-DW-9;42A2194A;0A2FBFBF;crosse;61691D5A;Heavy;0;15.1;-0.7;0;0;0;corrige
+Schlamm-DW-9;42A2194A;0A2FBFBF;crosse;7DE6435A;Light;0;19.9;-0.7;0;0;0;corrige
+Schlamm-DW-9;42A2194A;0A2FBFBF;crosse;C2ECAAD7;Removed;0;-0.7;-0.7;0;0;0;
+Vom-Feuer-VF5;9B877501;A67D2C84;corps;;;53.7;;;29.3;1;
+Vom-Feuer-VF5;9B877501;9ED73A92;chargeur;FA3C2134;30-Round;0;0;0;0;0;1;
+Vom-Feuer-VF5;9B877501;9ED73A92;chargeur;AAAA9AF9;15-Round;0;0;0;0;-7.3;0;
+Vom-Feuer-VF5;9B877501;9ED73A92;chargeur;F111BDC7;40-Round;0;0;0;0;4.4;0;
+Vom-Feuer-VF5;9B877501;B77890EE;bouche;E08CC7D5;Aftermath Suppressor;13.8;0;0;0;0;0;
+Vom-Feuer-VF5;9B877501;B77890EE;bouche;EE1562E6;Deever Tech Suppressor;4.5;0;0;0;0;0;
+Vom-Feuer-VF5;9B877501;B77890EE;bouche;2DA5864A;;0;0;0;0;0;0;
+Vom-Feuer-VF5;9B877501;B77890EE;bouche;745E93B7;;0;0;0;0;0;0;
+Vom-Feuer-VF5;9B877501;B77890EE;bouche;91E5CEC5;;0;0;0;0;0;0;
+Vom-Feuer-VF5;9B877501;B77890EE;bouche;935A2D71;;17.5;0;0;0;0;0;corrige
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;6372841F;Brighthour Holo;0;0;0;4.3;0;0;
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;E50A1916;Brighthour Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;7579A82D;Convert Holo;0;0;0;4.0;0;0;
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;F434376A;Convert Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;E67F1983;Flexor Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;5ED6296C;Flexor Red Dot;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;43ADD3E3;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;7DCDE75B;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;4B37022E;;0;0;0;5.4;0;0;
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;B3024837;;0;0;0;4.5;0;0;
+Vom-Feuer-VF5;9B877501;FF43F038;lunette;C94CF542;;0;0;0;2.1;0;0;
+Vom-Feuer-VF5;9B877501;019D465D;crosse;B1907884;Standard;0;0;0;0;0;1;
+Vom-Feuer-VF5;9B877501;019D465D;crosse;A093831E;Heavy;0;17.5;17.5;0;0;0;corrige
+Vom-Feuer-VF5;9B877501;019D465D;crosse;BB150CD0;Light;0;16.5;-9.1;0;0;0;corrige
+Vom-Feuer-VF5;9B877501;019D465D;crosse;ACA8E4DF;;0;-9.1;-9.1;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;B548F796;corps;;;32.1;;;29.3;1;
+Vom-Feuer-VF5C;EDDA1BF8;9ED73A92;chargeur;FA3C2134;30-Round;0;0;0;0;0;1;
+Vom-Feuer-VF5C;EDDA1BF8;9ED73A92;chargeur;AAAA9AF9;15-Round;0;0;0;0;-7.3;0;
+Vom-Feuer-VF5C;EDDA1BF8;9ED73A92;chargeur;F111BDC7;40-Round;0;0;0;0;4.4;0;
+Vom-Feuer-VF5C;EDDA1BF8;B77890EE;bouche;E08CC7D5;Aftermath Suppressor;17.6;0;0;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;B77890EE;bouche;EE1562E6;Deever Tech Suppressor;8.4;0;0;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;B77890EE;bouche;2DA5864A;;3.6;0;0;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;B77890EE;bouche;745E93B7;;3.6;0;0;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;B77890EE;bouche;91E5CEC5;;1.2;0;0;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;B77890EE;bouche;935A2D71;;21.3;0;0;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;6372841F;Brighthour Holo;0;0;0;4.3;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;E50A1916;Brighthour Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;7579A82D;Convert Holo;0;0;0;4.0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;F434376A;Convert Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;E67F1983;Flexor Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;5ED6296C;Flexor Red Dot;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;43ADD3E3;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;7DCDE75B;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;4B37022E;;0;0;0;5.4;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;B3024837;;0;0;0;4.5;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;C94CF542;;0;0;0;2.1;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;DEEA4961;Removed;0;0;0;0;0;1;
+Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;A093831E;Heavy;0;26.5;26.5;0;0;0;corrige
+Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;BB150CD0;Light;0;25.5;0;0;0;0;corrige
+Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;B1907884;Standard;0;9.1;9.1;0;0;0;
+Kozlov-Hind;01B42DD9;20CBEDC5;corps;;;43.2;;;26.4;1;
+Kozlov-Hind;01B42DD9;A06E8236;chargeur;D34CB9CA;30-Round Metal;0;0;0;0;0;1;
+Kozlov-Hind;01B42DD9;A06E8236;chargeur;7F9C1EE8;10-Round Metal;0;0;0;0;-6.5;0;
+Kozlov-Hind;01B42DD9;A06E8236;chargeur;D10E1B60;20-Round Metal;0;0;0;0;-4.4;0;
+Kozlov-Hind;01B42DD9;A06E8236;chargeur;8C30AB93;30-Round Polymer;0;0;0;0;0;1;
+Kozlov-Hind;01B42DD9;A06E8236;chargeur;9B29FE0B;40-Round Metal;0;0;0;0;3.5;0;
+Kozlov-Hind;01B42DD9;A06E8236;chargeur;5376EE76;40-Round Polymer;0;0;0;0;3.6;0;
+Kozlov-Hind;01B42DD9;A0FF9C8C;bouche;FDA206A2;Flash Hider;0;0;0;0;0;1;
+Kozlov-Hind;01B42DD9;A0FF9C8C;bouche;224DCFF9;Aftermath Muzzle Brake;1.3;0;0;0;0;0;
+Kozlov-Hind;01B42DD9;A0FF9C8C;bouche;BF1579AD;Aftermath Suppressor;10.3;0;0;0;0;0;
+Kozlov-Hind;01B42DD9;A0FF9C8C;bouche;C460141B;Deever Tech Muzzle Brake;0.4;0;0;0;0;0;
+Kozlov-Hind;01B42DD9;A0FF9C8C;bouche;AF9EDAC0;Deever Tech Suppressor;16.4;0;0;0;0;0;
+Kozlov-Hind;01B42DD9;A0FF9C8C;bouche;2BDCE317;LAB Compensator;1.7;0;0;0;0;0;
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;18C1B17B;Brighthour Holo;0;0;0;5.6;0;0;
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;6D9B07DD;Brighthour Micro;0;0;0;0;0;0;ignore
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;06F68DE5;Convert Holo;0;0;0;5.4;0;0;
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;9B60E368;Convert Micro;0;0;0;0;0;0;ignore
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;9D4BE927;Flexor 2× Fixed Zoom;0;0;0;0;0;0;lunette
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;D08776A7;Flexor 3× Fixed Zoom;0;0;0;0;0;0;lunette
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;E76971D9;Flexor Micro;0;0;0;0;0;0;ignore
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;CEE0EA19;Flexor Red Dot;0;0;0;0;0;0;ignore
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;D91FD546;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;DD660723;Stiff Tip Ranger;0;0;0;6.6;0;0;
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;EBB3A3BE;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;93DB0BEE;;0;0.6;0.6;5.7;0;0;
+Kozlov-Hind;01B42DD9;5D7CE839;lunette;F53E201B;;0;4.4;4.4;6.1;0;0;
+Duke-556;298D4E30;57D30765;corps;;;86;;;25.6;1;
+Duke-556;298D4E30;D63DF56E;canon;276D19EB;16.5" Standard;0;0;0;0;0;1;
+Duke-556;298D4E30;D63DF56E;canon;3BF0C2F2;10.5" Short;-14.1;0;0;0;0;0;
+Duke-556;298D4E30;D63DF56E;canon;EDA1A655;14.5" Carbine;-3.9;0;0;0;0;0;
+Duke-556;298D4E30;D63DF56E;canon;DBB90284;18" Long;4.5;0;0;0;0;0;
+Duke-556;298D4E30;D63DF56E;canon;0D9EE64F;7" Pistol;-28.5;0;0;0;0;0;corrige
+Duke-556;298D4E30;0B2C9AD2;mire;87B76FAD;Standard;0;0;0;0;0;1;
+Duke-556;298D4E30;0B2C9AD2;mire;E33D26B3;Aftermarket;0;0;0;0;0;0;
+Duke-556;298D4E30;0B2C9AD2;mire;D102823E;Folding;0;0;0;-0.4;0;0;
+Duke-556;298D4E30;DFC84584;chargeur;2B2BF784;30-Round Metal;0;0;0;0;0;1;
+Duke-556;298D4E30;DFC84584;chargeur;58E0FEDB;20-Round Metal;0;0;0;0;-3.7;0;
+Duke-556;298D4E30;DFC84584;chargeur;468E5A36;20-Round Polymer;0;0;0;0;-3.1;0;
+Duke-556;298D4E30;DFC84584;chargeur;4FE8C0F5;30-Round Polymer;0;0;0;0;1.7;0;
+Duke-556;298D4E30;DFC84584;chargeur;E353389D;40-Round Metal;0;0;0;0;6.9;0;
+Duke-556;298D4E30;DFC84584;chargeur;D5149C20;40-Round Polymer;0;0;0;0;6.7;0;
+Duke-556;298D4E30;9D37D1A6;bouche;9BA8A4F5;Flash Hider;0;0;0;0;0;1;
+Duke-556;298D4E30;9D37D1A6;bouche;C0256DEE;Aftermath Muzzle Brake;1.4;0;0;0;0;0;
+Duke-556;298D4E30;9D37D1A6;bouche;F70AEB6B;Aftermath Suppressor;10.5;0;0;0;0;0;
+Duke-556;298D4E30;9D37D1A6;bouche;D87C9E58;Deever Tech Muzzle Brake;0.5;0;0;0;0;0;
+Duke-556;298D4E30;9D37D1A6;bouche;DCC9B6E9;Deever Tech Suppressor;16.9;0;0;0;0;0;
+Duke-556;298D4E30;9D37D1A6;bouche;89FA0198;LAB Compensator;1.6;0;0;0;0;0;
+Duke-556;298D4E30;A801CF6D;lunette;E3D4F124;Brighthour Holo;0;0;0;2.0;0;0;
+Duke-556;298D4E30;A801CF6D;lunette;DA9C96B2;Brighthour Micro;0;0;0;0;0;0;ignore
+Duke-556;298D4E30;A801CF6D;lunette;799A1CB0;Convert Holo;0;0;0;1.9;0;0;
+Duke-556;298D4E30;A801CF6D;lunette;43FA6974;Convert Micro;0;0;0;0;0;0;ignore
+Duke-556;298D4E30;A801CF6D;lunette;C46E2FAE;Flexor 2× Fixed Zoom;0;0;0;0;0;0;lunette
+Duke-556;298D4E30;A801CF6D;lunette;CEFBB8B9;Flexor 3× Fixed Zoom;0;0;0;0;0;0;lunette
+Duke-556;298D4E30;A801CF6D;lunette;FB226B37;Flexor Micro;0;0;0;0;0;0;ignore
+Duke-556;298D4E30;A801CF6D;lunette;D05623F7;Flexor Red Dot;0;0;0;0;0;0;ignore
+Duke-556;298D4E30;A801CF6D;lunette;7D4DEF8C;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Duke-556;298D4E30;A801CF6D;lunette;8D379DBB;Stiff Tip Ranger;0;0;0;3.0;0;0;
+Duke-556;298D4E30;A801CF6D;lunette;BAC978DE;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Duke-556;298D4E30;A801CF6D;lunette;6C4A7835;;0;0;0;2.2;0;0;
+Duke-556;298D4E30;A6768E58;crosse;456F700D;Standard;0;0;-4.1;0;0;1;
+Duke-556;298D4E30;A6768E58;crosse;0ACBC3F4;Heavy;0;1.6;1.6;0;0;0;
+Duke-556;298D4E30;A6768E58;crosse;0D4E3DF8;Light;0;0;-4.3;0;0;0;
+Duke-556;298D4E30;A6768E58;crosse;5242F7D1;Removed;0;-5.4;-5.4;0;0;0;
+Duke-556;298D4E30;9D37D1A6;bouche;00000000;;-3.5;0;0;0;0;0;corrige
+AdB-FRA;D20C3144;CE7B3DBB;corps;;;101.4;;;21;1;
+AdB-FRA;D20C3144;866A777A;canon;3ADA1B5B;16.5" Standard;0;0;0;0;0;1;
+AdB-FRA;D20C3144;866A777A;canon;CE2CC1FE;10.5" Short;-14.2;0;0;0;0;0;corrige
+AdB-FRA;D20C3144;866A777A;canon;824F2A44;14.5" Carbine;-5.1;0;0;0;0;0;
+AdB-FRA;D20C3144;9592A4EF;mire;02B6274C;Standard;0;0;0;0;0;1;
+AdB-FRA;D20C3144;9592A4EF;mire;F8ACF68E;Aftermarket;0;0;0;0;0;0;
+AdB-FRA;D20C3144;9592A4EF;mire;867AC650;Folding;0;0;0;1.9;0;0;
+AdB-FRA;D20C3144;101FE2BE;chargeur;BEFBA407;20-Round;0;0;0;0;0;1;
+AdB-FRA;D20C3144;101FE2BE;chargeur;856D321E;10-Round;0;0;0;0;-1.9;0;
+AdB-FRA;D20C3144;101FE2BE;chargeur;AB6499DC;30-Round;0;0;0;0;8.5;0;
+AdB-FRA;D20C3144;8F2BFA46;bouche;FB5EE0D6;Flash Hider;0;0;0;0;0;1;
+AdB-FRA;D20C3144;8F2BFA46;bouche;D33F9F56;Aftermath Muzzle Brake;-0.7;0;0;0;0;0;
+AdB-FRA;D20C3144;8F2BFA46;bouche;45CB688C;Aftermath Suppressor;8.5;0;0;0;0;0;
+AdB-FRA;D20C3144;8F2BFA46;bouche;FCDCF290;Deever Tech Muzzle Brake;-1.6;0;0;0;0;0;
+AdB-FRA;D20C3144;8F2BFA46;bouche;37B0CC57;Deever Tech Suppressor;14.9;0;0;0;0;0;
+AdB-FRA;D20C3144;8F2BFA46;bouche;E16A3BAB;LAB Compensator;-0.5;0;0;0;0;0;
+AdB-FRA;D20C3144;8F2BFA46;bouche;CA238D22;;-2.1;0;0;0;0;0;
+AdB-FRA;D20C3144;B610AD61;lunette;8CDDEDE0;Brighthour Holo;0;0;0;4.4;0;0;
+AdB-FRA;D20C3144;B610AD61;lunette;54E99652;Brighthour Micro;0;0;0;0;0;0;ignore
+AdB-FRA;D20C3144;B610AD61;lunette;7B3D4A9F;Convert Holo;0;0;0;4.3;0;0;
+AdB-FRA;D20C3144;B610AD61;lunette;633032DF;Convert Micro;0;0;0;0;0;0;ignore
+AdB-FRA;D20C3144;B610AD61;lunette;725DF018;Flexor 2× Fixed Zoom;0;0;0;0;0;0;lunette
+AdB-FRA;D20C3144;B610AD61;lunette;1763698F;Flexor 3× Fixed Zoom;0;0;0;0;0;0;lunette
+AdB-FRA;D20C3144;B610AD61;lunette;A2BEB528;Flexor Micro;0;0;0;0;0;0;ignore
+AdB-FRA;D20C3144;B610AD61;lunette;E7ADD0FE;Flexor Red Dot;0;0;0;0;0;0;ignore
+AdB-FRA;D20C3144;B610AD61;lunette;B0AC5103;Stiff Tip Micro;0;0;0;0;0;0;ignore
+AdB-FRA;D20C3144;B610AD61;lunette;04280A02;Stiff Tip Ranger;0;0;0;5.4;0;0;
+AdB-FRA;D20C3144;B610AD61;lunette;1686AEBF;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+AdB-FRA;D20C3144;B610AD61;lunette;B1AB7329;;0;0;0;4.5;0;0;
+AdB-FRA;D20C3144;B610AD61;lunette;D666D93D;;0;0;0;5.0;0;0;
+AdB-FRA;D20C3144;D7E3F96B;crosse;472885B2;Standard Polymer;0;0;0;0;0;1;
+AdB-FRA;D20C3144;D7E3F96B;crosse;7EECC10B;Heavy;0;-5.1;-23.4;0;0;0;
+AdB-FRA;D20C3144;D7E3F96B;crosse;7B031D14;Light;0;0;-26.0;0;0;0;
+AdB-FRA;D20C3144;D7E3F96B;crosse;91645FC2;Standard Wood;0;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;28C55020;corps;;;80;;;29.6;1;
+Vom-Feuer-VF-G1;B371B958;BD53ED9A;canon;9B083A9C;11" Standard;0;0;0;0;0;1;
+Vom-Feuer-VF-G1;B371B958;BD53ED9A;canon;2CCAA71E;16.5" Long;13.4;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;BD53ED9A;canon;CBD9D028;7" Short;-8.1;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;07EF6CF5;mire;98AE8990;Standard;0;0;0;0;0;1;
+Vom-Feuer-VF-G1;B371B958;07EF6CF5;mire;AA6E2D0F;Folding;0;0;0;-1.0;0;0;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;57FB9924;30-Round Metal;0;0;0;0;-1.7;0;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;F08BD2B2;20-Round Metal;0;0;0;0;-5.4;0;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;0E1F0E30;20-Round Polymer;0;0;0;0;-4.9;0;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;6A573DDB;30-Round Polymer;0;0;0;0;0;1;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;1A860E8D;40-Round Metal;0;0;0;0;5.2;0;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;24782271;40-Round Polymer;0;0;0;0;5.1;0;
+Vom-Feuer-VF-G1;B371B958;FF1A8F7C;chargeur;5DB89CB1;;0;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;EA18E520;Flash Hider;0;0;0;0;0;1;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;6EB1A0DB;Aftermath Muzzle Brake;1.1;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;E6F7AF55;Aftermath Suppressor;10.3;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;64FE8D75;Deever Tech Muzzle Brake;0;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;D1B184C9;Deever Tech Suppressor;16.8;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;B78CB290;LAB Compensator;1.4;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;DC56C99C;Vom Feuer Muzzle Brake;0.5;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;EB26E538;bouche;8981D67B;;0;0;0;0;0;0;
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;910AC650;Brighthour Holo;0;0;0;1.5;0;0;
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;162DBE45;Brighthour Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;A774730F;Convert Holo;0;0;0;1.2;0;0;
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;205952A4;Convert Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;C7D07A01;Flexor 2× Fixed Zoom;0;0;0;0;0;0;lunette
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;E421A649;Flexor 3× Fixed Zoom;0;0;0;0;0;0;lunette
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;EF669AE7;Flexor Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;0B99700F;Flexor Red Dot;0;0;0;0;0;0;ignore
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;54A56563;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;D4BD8258;Stiff Tip Ranger;0;0;0;2.5;0;0;
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;F019B910;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;2A89861A;;0;0;0;1.6;0;0;
+Vom-Feuer-VF-G1;B371B958;F208C2F0;lunette;AB71A591;;0;0;0;2.1;0;0;
+Vom-Feuer-VF-G1;B371B958;F7E63D5E;crosse;4A0639B1;Standard;0;0;-19.1;0;0;1;
+Vom-Feuer-VF-G1;B371B958;F7E63D5E;crosse;604F6643;Light;0;4.7;-19.3;0;0;0;
+Kozlov-KZ-59;5DD5E66D;055BAF0C;corps;;;89.4;;;26.4;1;
+Kozlov-KZ-59;5DD5E66D;FA402287;canon;AAED2F06;16" Standard;0;0;0;0;0;1;
+Kozlov-KZ-59;5DD5E66D;FA402287;canon;0671660D;10" Short;-15.0;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;FA402287;canon;993F8BAB;12" Carbine;-10.0;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;2015FC8A;mire;A3C8248D;Standard;0;0;0;0;0;1;
+Kozlov-KZ-59;5DD5E66D;2015FC8A;mire;6FC18602;Aftermarket;0;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;2015FC8A;mire;E3CC556F;Tactical;0;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;A06E8236;chargeur;8C30AB93;30-Round Polymer;0;0;0;0;0;1;
+Kozlov-KZ-59;5DD5E66D;A06E8236;chargeur;7F9C1EE8;10-Round Metal;0;0;0;0;-6.5;0;
+Kozlov-KZ-59;5DD5E66D;A06E8236;chargeur;D10E1B60;20-Round Metal;0;0;0;0;-4.5;0;
+Kozlov-KZ-59;5DD5E66D;A06E8236;chargeur;D34CB9CA;30-Round Metal;0;0;0;0;0;1;
+Kozlov-KZ-59;5DD5E66D;A06E8236;chargeur;9B29FE0B;40-Round Metal;0;0;0;0;3.5;0;
+Kozlov-KZ-59;5DD5E66D;A06E8236;chargeur;5376EE76;40-Round Polymer;0;0;0;0;3.6;0;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;68F95D4F;Flash Hider;0;0;0;0;0;1;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;224DCFF9;Aftermath Muzzle Brake;2.4;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;BF1579AD;Aftermath Suppressor;11.4;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;C460141B;Deever Tech Muzzle Brake;1.5;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;AF9EDAC0;Deever Tech Suppressor;17.9;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;173639CA;Kozlov Muzzle Brake;3.3;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;39ADFA62;bouche;2BDCE317;LAB Compensator;2.7;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;18C1B17B;Brighthour Holo;0;0;0;5.6;0;0;
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;6D9B07DD;Brighthour Micro;0;0;0;0;0;0;ignore
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;06F68DE5;Convert Holo;0;0;0;5.3;0;0;
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;9B60E368;Convert Micro;0;0;0;0;0;0;ignore
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;9D4BE927;Flexor 2× Fixed Zoom;0;0;0;0;0;0;lunette
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;D08776A7;Flexor 3× Fixed Zoom;0;0;0;0;0;0;lunette
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;E76971D9;Flexor Micro;0;0;0;0;0;0;ignore
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;CEE0EA19;Flexor Red Dot;0;0;0;0;0;0;ignore
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;D91FD546;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;DD660723;Stiff Tip Ranger;0;0;0;6.5;0;0;
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;EBB3A3BE;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;93DB0BEE;;0;0;0;5.7;0;0;
+Kozlov-KZ-59;5DD5E66D;5D7CE839;lunette;F53E201B;;0;0;0;6.1;0;0;
+Kozlov-KZ-59;5DD5E66D;86E3A25B;crosse;A6845D23;Standard Wood;0;0;0;0;0;1;
+Kozlov-KZ-59;5DD5E66D;86E3A25B;crosse;D14D7BEA;Heavy;0;0.6;-22.8;0;0;0;
+Kozlov-KZ-59;5DD5E66D;86E3A25B;crosse;327F35E0;Light;0;0;-23.0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;86E3A25B;crosse;DA2FC475;Modern;0;-3.7;-22.0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;86E3A25B;crosse;D92E72FA;Standard Polymer;0;0;0;0;0;0;
+Kozlov-KZ-59;5DD5E66D;86E3A25B;crosse;3A32A110;;0;-23.0;-23.0;0;0;0;
+Hillinger-Heathen;1CDD313E;A4DBD8CA;corps;;;74.9;;;31;1;
+Hillinger-Heathen;1CDD313E;FB42D686;canon;B7AF74ED;16" Standard;0;0;0;0;0;1;
+Hillinger-Heathen;1CDD313E;FB42D686;canon;816E086B;18" Long;5.2;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;59B77B43;manche;39DDC11D;Standard;0;0;0;0;0;1;
+Hillinger-Heathen;1CDD313E;59B77B43;manche;BDB41DD7;Integrated Optic;0;0;0;1.3;0;0;
+Hillinger-Heathen;1CDD313E;DBD3CA8F;chargeur;858771E4;30-Round Polymer;0;0;0;0;0;1;
+Hillinger-Heathen;1CDD313E;DBD3CA8F;chargeur;92526567;20-Round Metal;0;0;0;0;-6.9;0;
+Hillinger-Heathen;1CDD313E;DBD3CA8F;chargeur;841B48F9;20-Round Polymer;0;0;0;0;-4.8;0;
+Hillinger-Heathen;1CDD313E;DBD3CA8F;chargeur;3AF0DCB8;30-Round Metal;0;0;0;0;-1.7;0;
+Hillinger-Heathen;1CDD313E;DBD3CA8F;chargeur;06B773C3;40-Round Metal;0;0;0;0;5.3;0;
+Hillinger-Heathen;1CDD313E;DBD3CA8F;chargeur;98901776;40-Round Polymer;0;0;0;0;5.1;0;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;70092165;Hillinger Flash Hider;0;0;0;0;0;1;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;010404E1;Aftermath Muzzle Brake;-0.8;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;23EA9F82;Aftermath Suppressor;8.5;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;30256323;Deever Tech Muzzle Brake;-1.7;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;31C13B2F;Deever Tech Suppressor;15.0;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;E5884DEA;Duke Flash Hider;-2.1;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;480546E9;bouche;12D2287D;LAB Compensator;-0.4;0;0;0;0;0;
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;A822D0DB;Brighthour Holo;0;0;0;3.1;0;0;
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;63CFF8D5;Brighthour Micro;0;0;0;0;0;0;ignore
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;E7574F43;Convert Holo;0;0;0;2.9;0;0;
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;5190D457;Convert Micro;0;0;0;0;0;0;ignore
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;88D2D81B;Flexor 2× Fixed Zoom;0;0;0;0;0;0;lunette
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;61141D6E;Flexor 3× Fixed Zoom;0;0;0;0;0;0;lunette
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;56B95BDD;Flexor Micro;0;0;0;0;0;0;ignore
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;7DC805E8;Flexor Red Dot;0;0;0;0;0;0;ignore
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;2C0F0689;Stiff Tip Micro;0;0;0;0;0;0;ignore
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;E821DA9A;Stiff Tip Ranger;0;0;0;4.2;0;0;
+Hillinger-Heathen;1CDD313E;1CE22F73;lunette;F63E76D3;Stiff Tip Red Dot;0;0;0;0;0;0;ignore
+Hillinger-Heathen;1CDD313E;D0C15A3B;crosse;7549AB39;Standard;0;0;0;0;0;1;
+Hillinger-Heathen;1CDD313E;D0C15A3B;crosse;5B8A77BB;Heavy;0;0.8;0.8;0;0;0;
+Hauners-H-AT;1FEF3CBD;D0685340;corps;;;65.9;;;13.1;;1;viseurs rabattus

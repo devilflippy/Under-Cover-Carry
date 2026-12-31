@@ -3,7 +3,7 @@ struct Longue {
  uint32_t arme{};
  Guid id{};
  bool cachee=false;
- rangement::Refus refus{}; // option armes courtes, jamais oppose a une reprise
+ rangement::Refus refus{}; // armes courtes ou limite de taille, jamais oppose a une reprise
  page::Card carte{},vide{};
  uint64_t adresse=0,racine=0;
 };
@@ -278,7 +278,7 @@ void relever(const page::View& v){
   l.arme=match->item();l.id=match->guid();
   if(!estAcquise(l)){suivre(i,"exemplaire non achete",l.arme,l.id);l={};continue;}
   suivre(i,"trouvee, achetee",l.arme,l.id);
-  if(optionsRoue.armesCourtes)l.refus=verdictArme(i,*match);
+  if(optionsRoue.armesCourtes||optionsRoue.limiteTaille)l.refus=verdictArme(i,*match);
   if(!(old==l.id))say("ACQUISE arme %08X case %d guid=%016llX%016llX",l.arme,i,l.id.a,l.id.b);
  }
 }
@@ -304,6 +304,17 @@ bool premierPlan(){
  DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);return pid==GetCurrentProcessId();
 }
 rangement::Apparition apparition;
+// Une raison peut nommer plusieurs pieces : deux lignes si elle ne tient pas sur une.
+void ecrireRaison(const std::string& s){
+ constexpr float taille_=.018f,large=.37f;
+ size_t coupe=s.npos;
+ if(dessin::width(s.c_str(),taille_)>large)
+  for(size_t i=s.find(' ');i!=s.npos;i=s.find(' ',i+1))
+   if(coupe==s.npos||std::llabs((long long)(2*i)-(long long)s.size())<std::llabs((long long)(2*coupe)-(long long)s.size()))coupe=i;
+ if(coupe==s.npos){dessin::fit(s,0,.117f,taille_,large,dessin::kWhite);return;}
+ dessin::fit(s.substr(0,coupe),0,.106f,taille_,large,dessin::kWhite);
+ dessin::fit(s.substr(coupe+1),0,.128f,taille_,large,dessin::kWhite);
+}
 void afficherManuel(page::View& v,bool appui){
  static uint64_t finRefus=0;
  static int caseRefus=-1;
@@ -340,7 +351,7 @@ void afficherManuel(page::View& v,bool appui){
     say("REFUS %08X raison %d",l.arme,(int)refus);
     caseRefus=focus;
     finRefus=GetTickCount64()+2200;
-    if(refus>=rangement::Refus::arme)l.refus=refus; // corps change depuis le dernier releve
+    if(refus>=rangement::Refus::arme)l.refus=refus,prochain_releve=0; // une piece a change depuis le dernier releve
    }
   }
   const bool masque=l.cachee!=(attente==&l);
@@ -353,13 +364,19 @@ void afficherManuel(page::View& v,bool appui){
   }
   const bool impossible=!l.cachee&&attente!=&l&&l.refus!=rangement::Refus::aucun;
   dessin::g_opacite=roue;
-  if((masque||impossible)&&optionsRoue.oeil&&roue>0)badge(l.place,impossible);
+  if(optionsRoue.oeil&&roue>0){
+   if(masque)badge(l.place,Marque::cachee);
+   else if(impossible&&!optionsRoue.limiteTaille)badge(l.place,Marque::croix);
+   else if(optionsRoue.limiteTaille&&!l.cachee&&attente!=&l)
+    badge(l.place,verdicts[l.place].oeil==taille::vert?Marque::vert:verdicts[l.place].oeil==taille::rouge?Marque::rouge:Marque::croix);
+  }
   if(focus!=l.place)continue;
   dessin::g_opacite=choisie;
   if(choisie<=0)continue;
   if(impossible){
-   suivreTouche(l.place,"non : refusee par l'option armes courtes");
-   dessin::fit(raisonArme[l.refus==rangement::Refus::armeInconnue],0,.117f,.018f,.37f,dessin::kWhite);
+   suivreTouche(l.place,"non : refusee par les reglages d'armes");
+   if(optionsRoue.limiteTaille)ecrireRaison(verdicts[l.place].raison);
+   else dessin::fit(raisonArme[l.refus==rangement::Refus::armeInconnue],0,.117f,.018f,.37f,dessin::kWhite);
    continue;
   }
   if(!l.cachee&&finRefus&&GetTickCount64()<finRefus){
@@ -447,6 +464,7 @@ void manuel(){
    apparition.fermer();
    mesurerFenetre();
    for(auto& v:verdicts)v={};
+   tenueLue.lue=false;
   }else garderCouche();
   page::View v;
   if(normal(v)){
@@ -457,7 +475,10 @@ void manuel(){
    const auto now=GetTickCount64();
    if(now>=prochain_releve){relever(v);prochain_releve=now+350;}
    afficherManuel(v,appui.suivre(true,pressed));
-  }else{appui.suivre(false,pressed);if(ouv)nettoyer();attente=nullptr;prochain_releve=0;}
+  }else{ // Personnaliser peut avoir change les pieces
+   appui.suivre(false,pressed);if(ouv)nettoyer();attente=nullptr;prochain_releve=0;
+   if(optionsRoue.limiteTaille)for(auto& x:verdicts)x={};
+  }
   ouv=true;
  }
 }

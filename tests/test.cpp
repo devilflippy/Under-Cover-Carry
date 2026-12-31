@@ -30,7 +30,7 @@ void checkTranslations() {
         assert(f);
         const int count = table.speak(f);
         fclose(f);
-        assert(count == 23);
+        assert(count >= 23 && (std::string(locale) != "fr" || table.say("Too long: %s") == "Trop longue : %s"));
         for (const char* key : {"Short weapons only", "Weapon not recognized"})
             assert(table.words.count(key) && !table.say(key).empty());
         for (const char* key : {"One weapon already hidden", "Jacket, coat or hoodie required",

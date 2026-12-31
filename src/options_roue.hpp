@@ -1,5 +1,6 @@
 #pragma once
 #include "categories.hpp"
+#include "taille.hpp"
 
 namespace qmw {
 // Les deux modules gardent les memes options pendant toute la session.
@@ -8,6 +9,18 @@ struct Options {
     bool dissimulation, raccourcis, oeil, rappel, anticipation, stabiliser;
     bool uneSeule, vetement, armesCourtes;
     Categories categories{};
+    bool limiteTaille = false;
+    taille::Reglages mesure{};
+    static constexpr const char* kTaille = "Options.Concealment.Size";
+    // Une valeur illisible ou hors bornes laisse le reglage d'origine. La virgule vaut un point.
+    static float nombre(const char* ini, const char* cle, float usuel, float haut) {
+        char t[24]{};
+        GetPrivateProfileStringA(kTaille, cle, "", t, sizeof t, ini);
+        for (char& c : t) if (c == ',') c = '.';
+        char* fin = t; const float v = strtof(t, &fin);
+        while (*fin == ' ' || *fin == '\t') ++fin;
+        return fin == t || (*fin && *fin != ';') || !(v >= 0 && v <= haut) ? usuel : v;
+    }
     template<class Lire> static Options charger(Lire lire) {
         const bool active = lire("Dissimulation");
         const bool rappel = active && lire("RappelCoffre");
@@ -21,6 +34,20 @@ struct Options {
         // Tout est actif par defaut, sauf l'option armes courtes.
         Options result = charger([ini](const char* cle){ return touches::option(ini,"Options",cle,strcmp(cle,"ArmesCourtes")!=0); });
         if(result.armesCourtes)result.categories=Categories::charger(ini);
+        // La liste courte remplace la mesure : jamais les deux a la fois.
+        result.limiteTaille=result.dissimulation&&!result.armesCourtes&&touches::option(ini,kTaille,"LimiteTaille",true);
+        auto& m=result.mesure;
+        m.equite=touches::option(ini,kTaille,"Equite",true);
+        m.vestesCourtes=touches::option(ini,kTaille,"VestesCourtes",true);
+        m.crosseRentree=touches::option(ini,kTaille,"CrosseRentree",true);
+        m.souple=touches::option(ini,kTaille,"Souple",false);
+        const auto mm=[ini](const char* cle,float cm){return int(nombre(ini,cle,cm,50)*10+.5f);};
+        m.longueurOuvert=mm("MargeLongueurOuvert",3);
+        m.longueurFerme=mm("MargeLongueurFerme",4);
+        m.largeur=mm("MargeLargeur",3);
+        m.soupleMm=mm("SoupleCm",2);
+        m.soupleOuvert=nombre(ini,"SoupleOuvertPourcent",10,100);
+        m.soupleFerme=nombre(ini,"SoupleFermePourcent",15,100);
         return result;
     }
 };

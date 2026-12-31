@@ -115,7 +115,7 @@ int planche(const char* fichier){
    const auto [x,y]=rangement::positions[i];
    dessins<<"CASE "<<dessin::sx(x)<<' '<<dessin::sy(y)<<' '<<.1752f/ratio<<' '<<.118f<<'\n';
    rangement::afficher({i,rangement::Etat::portee,true,false,true,true},keys);
-   badge(i,mode==1);
+   badge(i,mode==1?Marque::croix:mode==2?Marque::vert:Marque::cachee);
   }
  }
  return 0;
