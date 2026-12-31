@@ -117,7 +117,8 @@ std::string raisonTaille(const Jugement& j){
  const int quoi=v.longueur&&v.hauteur?2:v.hauteur;
  if(v.impossible){
   constexpr const char* sans[]={"Too long for this outfit, whatever the parts","Too tall for this outfit, whatever the parts","Too big for this outfit, whatever the parts"};
-  return s+dire(sans[quoi]);
+  constexpr const char* fixe[]={"Unique weapon too long for this outfit","Unique weapon too tall for this outfit","Unique weapon too big for this outfit"};
+  return s+dire((j.montage.fixe?fixe:sans)[quoi]);
  }
  std::string noms;
  for(int i=0;i<v.n;++i){

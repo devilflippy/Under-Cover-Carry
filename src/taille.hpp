@@ -14,7 +14,8 @@ struct Piece {
 };
 struct Emplacement { uint32_t code; Genre genre; uint8_t usine; uint16_t debut; uint8_t nombre; };
 struct Modele { uint32_t arme,corps; int16_t longueur,hauteur,plancherHaut,plancherBas; uint16_t debut; uint8_t nombre; };
-// Une arme unique : le modele, un ecart mesure, et ses pieces d'usine, que l'inventaire du jeu ne liste pas.
+// Une arme unique, reconnue a son corps : le modele, un ecart mesure, et ses pieces d'usine, que l'inventaire du jeu ne liste pas.
+// Elle ne se modifie pas : une piece montee dessus ne change ni son dessin, ni sa taille.
 struct Unique { uint32_t corps,arme; int16_t longueur,hauteur; uint32_t usine[6]; uint32_t crosse; int16_t rentre; };
 struct Gabarit { int16_t face,faceLarge,cote,coteLarge; };
 enum Coupe : uint8_t { aucune, ouvertCourt, ouvertMoyen, ouvertLong, fermeCourt, fermeMoyen, fermeLong, combinaison };
@@ -64,6 +65,7 @@ struct Montage {
  const Modele* arme=nullptr;
  int ecartLongueur=0,ecartHauteur=0,n=0;
  std::array<Place,kEmplacements> places{};
+ bool fixe=false;     // arme unique : aucune piece ne se change
  uint32_t inconnue=0; // une piece montee dans un emplacement mesure, mais absente de la table
 
  static const Piece* chercher(const Emplacement& e,uint32_t code){
@@ -77,6 +79,7 @@ struct Montage {
   const Unique* unique=nullptr;
   for(int i=0;i<nombre;++i)if(lues[i].emplacement==arme->corps)
    for(const auto& u:uniques)if(u.corps==lues[i].piece)unique=&u;
+  fixe=unique!=nullptr;
   if(unique)ecartLongueur=unique->longueur,ecartHauteur=unique->hauteur;
   for(int k=0;k<arme->nombre&&n<kEmplacements;++k){
    const auto& e=emplacements[arme->debut+k];
@@ -84,7 +87,7 @@ struct Montage {
    p.ou=&e;
    const Piece* montee=nullptr;
    uint32_t lue=0;
-   for(int i=0;i<nombre;++i)if(lues[i].emplacement==e.code)lue=lues[i].piece;
+   if(!unique)for(int i=0;i<nombre;++i)if(lues[i].emplacement==e.code)lue=lues[i].piece;
    if(lue){
     montee=chercher(e,lue);
     if(!montee&&!inconnue)inconnue=lue;
@@ -97,6 +100,7 @@ struct Montage {
    p.nommee=montee&&montee->code?montee:nullptr;
    if(unique&&montee&&unique->crosse==montee->code)p.piece.rentre=unique->rentre;
    p.mini=p.piece;
+   if(unique)continue;
    const auto reduire=[&](const Piece& x){
     p.mini.avant=std::min(p.mini.avant,x.avant);p.mini.arriere=std::min(p.mini.arriere,x.arriere);
     p.mini.rentre=std::min(p.mini.rentre,x.rentre);p.mini.haut=std::min(p.mini.haut,x.haut);
@@ -132,7 +136,7 @@ inline Verdict juger(const Montage& m,const Gabarit& g,bool ferme,const Reglages
  for(int i=0;i<m.n;++i)if(m.places[i].piece.lunette)v.lunette=i;
  const auto essai=[&](unsigned reduites){return tient(m.mesurer(r.crosseRentree,reduites),g,ferme,r);};
  const unsigned tout=(1u<<m.n)-1;
- if(essai(0)){v.tient=v.lunette<0;return v;}
+ if(essai(0)){v.tient=v.lunette<0;v.impossible=!v.tient&&m.fixe;return v;}
  const auto t=m.mesurer(r.crosseRentree);
  v.longueur=tient({0,t.hauteur},g,ferme,r);
  v.hauteur=tient({t.longueur,0},g,ferme,r);
@@ -160,6 +164,7 @@ inline Oeil oeil(const Verdict& v){return v.tient?vert:v.impossible?croix:rouge;
 // L'oeil d'une piece, l'assemblage etant deja lu avec elle. Rien si une autre bloque deja.
 inline Oeil oeilPiece(const Montage& m,const Verdict& v,uint32_t emplacement,bool rentree){
  if(v.tient)return vert;
+ if(m.fixe)return sans;
  for(int i=0;i<m.n;++i){
   const auto& p=m.places[i];
   if(p.ou->code!=emplacement)continue;

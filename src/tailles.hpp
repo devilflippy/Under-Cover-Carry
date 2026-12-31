@@ -660,12 +660,15 @@ inline constexpr Modele modeles[] = {
 inline constexpr Unique uniques[] = {
     {0x00E292B5u, 0x298D4E30u, -4, 7, {0xEDA1A655u, 0xD102823Eu, 0xD5149C20u, 0x9BA8A4F5u, 0xE3D4F124u, 0x0D4E3DF8u}, 0x00000000u, 0}, // GRX 556
     {0x0A9F3C6Bu, 0x5EA6E528u, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Spangled Vatra
+    {0x0D6F81AEu, 0xA4C51AAEu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Hostile Super400
+    {0x11A1B24Au, 0x3A7F4DE1u, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Dirty Drifter
     {0x1CDB2CBBu, 0x1CDD313Eu, -9, -4, {0xB7AF74EDu, 0xBDB41DD7u, 0x841B48F9u, 0xE5884DEAu, 0x5B8A77BBu, 0}, 0x00000000u, 0}, // Vice City Heathen
     {0x1EAC0CE3u, 0x73C0E6BDu, -63, 45, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // San4San Gorse 425
     {0x2734929Au, 0x5EA6E528u, 0, 0, {0xDD72BC5Bu, 0x63D01389u, 0x29FE1666u, 0, 0, 0}, 0x00000000u, 0}, // Kolt & Associates Vatra
     {0x2C65966Eu, 0x5DD5E66Du, 2, 0, {0x993F8BABu, 0x6FC18602u, 0xD34CB9CAu, 0x224DCFF9u, 0xD92E72FAu, 0}, 0xD92E72FAu, -235}, // Pete's KZ-59
     {0x2D4B3165u, 0x298D4E30u, -4, -1, {0x3BF0C2F2u, 0xD102823Eu, 0xD5149C20u, 0xD87C9E58u, 0x5242F7D1u, 0}, 0x00000000u, 0}, // Raul's CQB 556
     {0x2F1C94E7u, 0x298D4E30u, -3, -1, {0xEDA1A655u, 0xE33D26B3u, 0x2B2BF784u, 0x9BA8A4F5u, 0x5242F7D1u, 0}, 0x00000000u, 0}, // Clunker 556
+    {0x4024A027u, 0xA4C51AAEu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Bruiser Super400
     {0x4CD636ACu, 0x1CDD313Eu, -11, -8, {0x816E086Bu, 0xBDB41DD7u, 0x92526567u, 0x70092165u, 0x7549AB39u, 0}, 0x00000000u, 0}, // Kingpin Heathen
     {0x53371ED1u, 0x42A2194Au, 0, 17, {0x169D84B4u, 0x61691D5Au, 0, 0, 0, 0}, 0x00000000u, 0}, // Dazzler DW-9
     {0x5F754AA1u, 0x298D4E30u, -5, -2, {0x276D19EBu, 0xE33D26B3u, 0xE353389Du, 0xC0256DEEu, 0x456F700Du, 0}, 0x00000000u, 0}, // Star Spangled 556
@@ -673,16 +676,25 @@ inline constexpr Unique uniques[] = {
     {0x619A96E0u, 0x5DD5E66Du, 0, -8, {0x0671660Du, 0xE3CC556Fu, 0x5376EE76u, 0x173639CAu, 0xDD660723u, 0xDA2FC475u}, 0x00000000u, 0}, // Nightmare KZ-59
     {0x62DD0D81u, 0x298D4E30u, -4, 0, {0xDBB90284u, 0x87B76FADu, 0x2B2BF784u, 0x9BA8A4F5u, 0xC46E2FAEu, 0x0ACBC3F4u}, 0x00000000u, 0}, // Cold War 556
     {0x6856D78Eu, 0x9B877501u, -7, -5, {0xA093831Eu, 0xF111BDC7u, 0x7579A82Du, 0xEE1562E6u, 0, 0}, 0x00000000u, 0}, // Guardia Brothers VF5
+    {0x6DBBEA37u, 0x73C0E6BDu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Basher Gorse 425
     {0x6FF3DB61u, 0x5DD5E66Du, 3, 1, {0xAAED2F06u, 0xA3C8248Du, 0xD34CB9CAu, 0x173639CAu, 0x3A32A110u, 0}, 0x00000000u, 0}, // Marabunta Grande KZ-59
     {0x79E5735Bu, 0x62315124u, -20, 9, {0x0E4E3CA1u, 0xF336A913u, 0, 0, 0, 0}, 0x00000000u, 0}, // Final Chapter KVGA-12
     {0x7AC01354u, 0x5EA6E528u, 0, 0, {0xDD72BC5Bu, 0x8EF369CFu, 0x29FE1666u, 0x63052D27u, 0, 0}, 0x00000000u, 0}, // Chronic Vatra
+    {0x80CDCB78u, 0x3A7F4DE1u, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Darknite Drifter
     {0x879291FCu, 0x42A2194Au, 0, 0, {0xC2ECAAD7u, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Furry DW-9
     {0x8AF6ECB7u, 0x298D4E30u, -5, 11, {0x3BF0C2F2u, 0xD102823Eu, 0x2B2BF784u, 0xD87C9E58u, 0x799A1CB0u, 0x0D4E3DF8u}, 0x00000000u, 0}, // Raul's Heist 556
+    {0x8BE3AA44u, 0xF6A49C8Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Backdoor Hobo
+    {0x92AC39DCu, 0x218CBD7Du, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Throttler Verro
     {0x9DA186B7u, 0x9B877501u, 1, 0, {0xACA8E4DFu, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Crabshack VF5
     {0x9F65ABB0u, 0xB371B958u, -31, -3, {0xCBD9D028u, 0x98AE8990u, 0x57FB9924u, 0xD1B184C9u, 0x604F6643u, 0}, 0x00000000u, 0}, // La Polilla Negra VF-G1
+    {0xA0BB0FA6u, 0xF238661Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Gutterball Moreland 850
+    {0xA634A68Bu, 0x8A47693Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Unpacked Comshot 12
+    {0xA9D4522Fu, 0xF238661Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // CPD Moreland 850
     {0xC40F3EC4u, 0x5EA6E528u, 0, 0, {0xDD72BC5Bu, 0x33572918u, 0, 0, 0, 0}, 0x00000000u, 0}, // Double Cross Vatra
     {0xC487DB86u, 0x5DD5E66Du, 5, 1, {0xAAED2F06u, 0xA3C8248Du, 0xD34CB9CAu, 0x68F95D4Fu, 0xA6845D23u, 0}, 0x00000000u, 0}, // La Polilla Negra KZ-59
     {0xD127A8DFu, 0x298D4E30u, -5, 0, {0xEDA1A655u, 0xD102823Eu, 0xD5149C20u, 0xF70AEB6Bu, 0xBAC978DEu, 0x0D4E3DF8u}, 0x00000000u, 0}, // Cockroach Xtreme 556
+    {0xD7979F08u, 0xF6A49C8Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Marabunta Grande Hobo
+    {0xD93F5080u, 0x6EE185ACu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Woodhatch Longshot
     {0xDAE3171Du, 0x01B42DD9u, 0, 0, {0x9B29FE0Bu, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Little Cuba Hind
     {0xE0FB4976u, 0x9B877501u, 0, 0, {0xF111BDC7u, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Midlife Crisis VF5
     {0xE2D331AFu, 0xD20C3144u, -5, -3, {0x824F2A44u, 0xF8ACF68Eu, 0xAB6499DCu, 0xFB5EE0D6u, 0x7B031D14u, 0}, 0x00000000u, 0}, // Guardia Brothers FRA
@@ -690,6 +702,10 @@ inline constexpr Unique uniques[] = {
     {0xE4E24E72u, 0x5DD5E66Du, 5, 0, {0xAAED2F06u, 0xE3CC556Fu, 0x8C30AB93u, 0x173639CAu, 0x9B60E368u, 0x327F35E0u}, 0x00000000u, 0}, // San4San KZ-59
     {0xE6E3A4E2u, 0xDD26FA33u, 0, 0, {0x2CE115FAu, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Final Chapter Shortstraw
     {0xEC0BDC6Au, 0x5DD5E66Du, 4, 0, {0xAAED2F06u, 0xA3C8248Du, 0xD34CB9CAu, 0x68F95D4Fu, 0x327F35E0u, 0}, 0x00000000u, 0}, // Drug Mule KZ-59
+    {0xEC552A26u, 0x8A47693Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Hellspawn Comshot 12
+    {0xF1652289u, 0x73C0E6BDu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Smuggler Gorse 425
+    {0xFC3C459Du, 0xF238661Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Watcher Pro Moreland 850
+    {0xFE7650ACu, 0x2E40179Cu, 0, 0, {0, 0, 0, 0, 0, 0}, 0x00000000u, 0}, // Nitepower AZ1200
 };
 // Jason, then Lucia: height and width of the front, then of the side. Zero: no such cut measured.
 inline constexpr Gabarit gabarits[2][7] = {

@@ -61,6 +61,14 @@ int main(){
  for(const auto& m:{monter(kz,{pete}),monter(kz,{pete,polymer}),monter(kz,{pete,0x993F8BAB,0x224DCFF9,polymer})})
   assert(m.mesurer(false).longueur-m.mesurer(true).longueur==235&&pres(m.mesurer(true).longueur,58.5)&&compter(m.mesurer(true))==3);
  printf("KZ-59 Standard Polymer     %5.1f, meme canon que Pete %5.1f  %d et %d tenues\n",classique.mesurer(true).longueur/10.,memes.mesurer(true).longueur/10.,compter(classique.mesurer(true)),compter(memes.mesurer(true)));
+ // Une piece montee sur une unique ne se voit pas : elle ne compte pas, et rien n'aide.
+ {
+  const auto nue=monter(vf5c,{0xE2E00556}),chargee=monter(vf5c,{0xE2E00556,0xEE1562E6,0xA093831E});
+  assert(nue.fixe&&nue.mesurer(true).longueur==chargee.mesurer(true).longueur&&nue.mesurer(true).hauteur==chargee.mesurer(true).hauteur);
+  const auto court=juger(nue,gabarit(ouvertCourt,false,usine),false,usine),moyen=juger(nue,gabarit(ouvertMoyen,false,usine),false,usine);
+  printf("Scrapper %d x %d mm, veste courte %d, moyenne %d\n",nue.mesurer(true).longueur,nue.mesurer(true).hauteur,oeil(court),oeil(moyen));
+  assert(oeil(court)==croix&&oeilPiece(nue,court,0xB77890EE,true)==sans);
+ }
  // Chaque unique est reconnue par son corps, sur son modele, et par lui seul.
  for(const auto& u:uniques){
   int vues=0;for(const auto& v:uniques)vues+=v.corps==u.corps;
