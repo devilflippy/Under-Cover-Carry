@@ -205,6 +205,11 @@ extern "C" __declspec(dllexport) void EssaiArmesVolees(BOOL active){
  essaiVolees=active!=0;
  say("OPTION armes volees %d",active);
 }
+extern "C" __declspec(dllexport) void EssaiTenue(int coupe){ // 0 : la vraie tenue
+ essaiCoupe=coupe;tenueLue.lue=false;
+ for(auto& v:verdicts)v={};
+ say("OPTION tenue supposee %d",coupe);
+}
 extern "C" __declspec(dllexport) void EssaiArmesCourtes(BOOL active){ // l'essai enchaine les deux reglages en un lancement
  optionsRoue.armesCourtes=active!=0;
  for(auto& v:verdicts)v={};

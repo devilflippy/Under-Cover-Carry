@@ -2,9 +2,15 @@
 // la tenue est lue une fois par ouverture, les pieces d'une arme une fois par arme. Rien par image, rien roue fermee.
 rangement::Exceptions exceptions;
 struct TenueLue { bool lue=false; rangement::Tenue etat{}; taille::Coupe coupe{}; bool lucia=false; } tenueLue;
+#ifdef UCC_ESSAI
+int essaiCoupe=0; // version d'essai seulement : la coupe a supposer quand l'essai n'a pas pu mettre sa veste
+#endif
 void lireTenue(){
  tenueLue={true,tenueActuelle(),taille::aucune,corpsPorte==rangement::corpsLucia};
  if(tenueLue.etat==rangement::Tenue::valide)tenueLue.coupe=gardeRobe.coupe(vetementPorte,tenueLue.lucia);
+#ifdef UCC_ESSAI
+ if(essaiCoupe)tenueLue.etat=rangement::Tenue::valide,tenueLue.coupe=taille::Coupe(essaiCoupe);
+#endif
  say("TAILLE tenue %08X etat %d coupe %d",vetementPorte,(int)tenueLue.etat,(int)tenueLue.coupe);
 }
 struct Pieces {
