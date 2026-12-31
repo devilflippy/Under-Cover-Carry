@@ -81,18 +81,18 @@ std::string placer(const char* cle,const std::string& quoi){
  if(const auto i=s.find("%s");i!=s.npos)s.replace(i,2,quoi);
  return s;
 }
-std::string nomPiece(const taille::Montage::Place& p){
+std::string nomPiece(const taille::Montage::Place& place){
  using taille::Genre;
  constexpr const char* genres[]={"Barrel","Stock","Muzzle device","Magazine","Optic","Sights","Carry handle"};
  constexpr const char* avec[]={"Barrel %s","Stock %s",nullptr,"Magazine %s",nullptr,"Sights %s","Carry handle %s"};
- const int g=(int)p.ou->genre;
- const std::string nom=p.nommee?p.nommee->nom:"";
+ const int g=(int)place.ou->genre;
+ const std::string nom=place.nommee?place.nommee->nom:"";
  if(nom.empty())return dessin::words.say(genres[g]);
  std::string dit;
  if(const auto pouce=nom.find("\" ");pouce!=nom.npos)dit=nom.substr(0,pouce+2)+dessin::words.say(nom.substr(pouce+2)); // 10.5" Short
- else if(p.ou->genre==Genre::crosse&&nom=="Light")dit=dessin::words.say("Light (stock)"); // « Light » est deja la lampe
+ else if(place.ou->genre==Genre::crosse&&nom=="Light")dit=dessin::words.say("Light (stock)"); // « Light » est deja la lampe
  else dit=dessin::words.say(nom);
- if(p.ou->genre==Genre::mire&&nom!="Standard"&&nom!="Tactical")return dit; // « Folding » se dit deja « mires rabattables »
+ if(place.ou->genre==Genre::mire&&nom!="Standard"&&nom!="Tactical")return dit; // « Folding » se dit deja « mires rabattables »
  return avec[g]?placer(avec[g],dit):dit;
 }
 std::string raisonTaille(const Jugement& j){
