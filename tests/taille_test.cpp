@@ -54,4 +54,17 @@ int main(){
   if(!(pres(a.longueur,c.ouverte)&&pres(b.longueur,c.rentree)&&n==c.tenues)){printf("  ATTENDU %.1f %.1f %d\n",c.ouverte,c.rentree,c.tenues);k=-1;}
  }
  assert(k>0);
+ // Meme code de crosse (Standard Polymer), deux armes : fixe sur la KZ-59 classique, rabattable sur celle de Pete, reconnue a son corps.
+ constexpr uint32_t pete=0x2C65966E,polymer=0xD92E72FA;
+ const auto classique=monter(kz,{polymer}),memes=monter(kz,{0x993F8BAB,0x224DCFF9,polymer});
+ assert(classique.mesurer(true).longueur==classique.mesurer(false).longueur&&memes.mesurer(true).longueur==memes.mesurer(false).longueur);
+ for(const auto& m:{monter(kz,{pete}),monter(kz,{pete,polymer}),monter(kz,{pete,0x993F8BAB,0x224DCFF9,polymer})})
+  assert(m.mesurer(false).longueur-m.mesurer(true).longueur==235&&pres(m.mesurer(true).longueur,58.5)&&compter(m.mesurer(true))==3);
+ printf("KZ-59 Standard Polymer     %5.1f, meme canon que Pete %5.1f  %d et %d tenues\n",classique.mesurer(true).longueur/10.,memes.mesurer(true).longueur/10.,compter(classique.mesurer(true)),compter(memes.mesurer(true)));
+ // Chaque unique est reconnue par son corps, sur son modele, et par lui seul.
+ for(const auto& u:uniques){
+  int vues=0;for(const auto& v:uniques)vues+=v.corps==u.corps;
+  const auto* m=modele(u.arme);assert(vues==1&&m);
+  const Lu l{m->corps,u.corps};Montage a;assert(a.lire(u.arme,&l,1)&&a.ecartLongueur==u.longueur&&a.ecartHauteur==u.hauteur);
+ }
 }
