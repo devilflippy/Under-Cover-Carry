@@ -4,7 +4,7 @@ Under Cover Carry
 設定
 下方為預設值。1 為開啟，0 為關閉。編輯檔案後請重新啟動遊戲。若已安裝 Kerosene，也可在其 Addons 選單找到相同設定。首次啟動時會轉換舊版檔案，並在同一目錄保留原檔。
 mods/UnderCoverCarry/Languages/UnderCoverCarry.zh-tw.txt
-使用服裝模組時，在 [Clothing.Addons] 中加入物品欄中服裝的雜湊值。類型與剪裁必須符合 INI 檔案的規定。短版和無袖上衣不符合要求。
+使用服裝模組時，在 [Clothing.Addons] 中加入物品欄中服裝的雜湊值。類型與剪裁必須符合 INI 檔案的規定。
 安裝
 備份存檔並關閉遊戲。安裝 VISE 和 ViceHook 後，將編譯套件 (ZIP) 中的 mods 複製到 vodka.exe 所在的資料夾。只下載原始碼 ZIP 無法執行。 首次啟動遊戲時會建立 INI 檔案。更新前請備份。
 操作

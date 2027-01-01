@@ -4,7 +4,7 @@ Under Cover Carry
 設定
 表示は初期値です。1 で有効、0 で無効です。ファイルの編集後にゲームを再起動してください。Kerosene を導入している場合は Addons メニューでも同じ設定ができます。初回起動時に旧版のファイルが変換され、元のファイルも同じ場所に残ります。
 mods/UnderCoverCarry/Languages/UnderCoverCarry.ja.txt
-服装 MOD は [Clothing.Addons] に所持品のハッシュ値を追加します。INI で許可された種類と丈を指定します。短い丈や袖なしの服は対象外です。
+服装 MOD は [Clothing.Addons] に所持品のハッシュ値を追加します。INI で許可された種類と丈を指定します。
 インストール
 セーブデータをバックアップしてゲームを終了します。VISE と ViceHook を導入後、ビルド済みのパッケージ (ZIP) から mods を vodka.exe と同じ場所にコピーします。ソースの ZIP だけでは動作しません。 初回起動時に INI が作成されます。更新前にバックアップしてください。
 操作方法

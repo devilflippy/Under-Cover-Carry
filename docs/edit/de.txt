@@ -4,7 +4,7 @@ Story-Modus • Anleitung
 Einstellungen
 Angezeigt sind die Standardwerte. 1 schaltet ein, 0 aus. Starte das Spiel nach Änderungen an der Datei neu. Mit Kerosene findest du dieselben Einstellungen im Menü Addons. Beim ersten Start wird die Datei einer älteren Version konvertiert und das Original daneben aufbewahrt.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.de.txt
-Bei Kleidungsmods den Hash des Inventargegenstands unter [Clothing.Addons] eintragen. Typ und Schnitt müssen in der INI-Datei zugelassen sein. Kurze und ärmellose Oberteile sind ausgeschlossen.
+Bei Kleidungsmods den Hash des Inventargegenstands unter [Clothing.Addons] eintragen. Typ und Schnitt müssen in der INI-Datei zugelassen sein.
 Installation
 Spielstand sichern und Spiel schließen. Nach der Installation von VISE und ViceHook mods aus dem kompilierten Paket (ZIP) neben vodka.exe kopieren. Das Quellcode-ZIP allein reicht nicht aus. Starte das Spiel einmal, um die INI-Datei zu erstellen. Sichere sie vor jedem Update.
 Steuerung

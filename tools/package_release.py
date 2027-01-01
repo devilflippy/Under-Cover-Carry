@@ -13,7 +13,7 @@ def write(target, entries):
         if archive.testzip() or archive.namelist() != sorted(entries):
             raise ValueError("Archive check failed: " + target.name)
     digest = sha256(target.read_bytes()).hexdigest()
-    target.with_suffix(".sha256").write_text(digest + "  " + target.name + "\n", encoding="ascii")
+    target.with_suffix(".sha256").write_text(digest + "  " + target.name + "\n", encoding="ascii", newline="\n")
     print(target.name, digest)
 
 

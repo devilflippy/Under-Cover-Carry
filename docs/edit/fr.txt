@@ -4,7 +4,7 @@ Mode histoire • Guide d’utilisation
 Réglages
 Valeurs par défaut. 1 = activé, 0 = désactivé. Relance le jeu après avoir modifié le fichier. Avec Kerosene, les mêmes réglages sont dans son menu Addons. Le fichier d’une ancienne version est converti au premier lancement. L’ancien reste à côté.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.fr.txt
-Pour les vêtements ajoutés par un mod, indique l’identifiant de l’article d’inventaire dans [Clothing.Addons]. Utilise un type et une coupe autorisés dans le fichier INI. Les hauts courts ou sans manches sont exclus.
+Pour les vêtements ajoutés par un mod, indique l’identifiant de l’article d’inventaire dans [Clothing.Addons]. Utilise un type et une coupe autorisés dans le fichier INI.
 Installation
 Sauvegarde ta partie et ferme le jeu. Une fois VISE et ViceHook installés, copie mods depuis la version compilée (ZIP) à côté de vodka.exe. Le ZIP des sources seul ne suffit pas. Lance le jeu une fois pour créer ton fichier INI. Sauvegarde-le avant une mise à jour.
 Commandes
