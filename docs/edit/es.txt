@@ -2,13 +2,13 @@ Under Cover Carry
 Español (España)
 Modo Historia • Guía
 Ajustes
-Valores predeterminados. Usa 1 para activar y 0 para desactivar. Reinicia tras los cambios.
+Valores predeterminados. Usa 1 para activar y 0 para desactivar. Reinicia el juego tras editar el archivo. Con Kerosene, estos ajustes también están en su menú Addons. Al iniciar por primera vez se convierte el archivo de la versión anterior y se conserva el original a su lado.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.es.txt
 Para mods de ropa, añade el hash del artículo del inventario en [Clothing.Addons]. Usa un tipo y un corte admitidos en el INI. Se excluyen prendas cortas o sin mangas.
 Instalación
 Haz una copia de la partida y cierra el juego. Con VISE y ViceHook instalados, copia mods del paquete compilado (ZIP) junto a vodka.exe. El ZIP del código fuente por sí solo no basta. Inicia el juego una vez para crear tu INI. Haz una copia antes de actualizar.
 Controles
-Ponte una chaqueta, un abrigo o una sudadera con capucha y cremallera. Mantén Tab o LB/L1 y señala un arma larga comprada. Pulsa B o abajo en la cruceta. Pulsa otra vez para cancelar. Suelta la rueda para confirmar. Repite para recuperar el arma. Ojo tachado = oculta. X roja = no permitida. Recupérala antes de guardar, cargar, cambiar de personaje o desinstalar.
+Ponte una chaqueta, un abrigo o una sudadera con capucha y cremallera. Mantén Tab o LB/L1 y señala un arma larga comprada. Pulsa B o abajo en la cruceta. Pulsa otra vez para cancelar. Suelta la rueda para confirmar. Repite para recuperar el arma. Ojo tachado: oculta. Ojo verde: se puede ocultar. Ojo rojo: una pieza la hace demasiado grande. Cruz roja: ninguna pieza lo arregla. Recupérala antes de guardar, cargar, cambiar de personaje o desinstalar.
 Idioma
 En UnderCoverCarry.ini deja Language = auto para seguir al juego o elige Language = es. En el archivo UTF-8 indicado abajo cambia solo el texto a la derecha del signo igual. Reinicia el juego.
 Desinstalación

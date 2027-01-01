@@ -2,13 +2,13 @@ Under Cover Carry
 Deutsch
 Story-Modus • Anleitung
 Einstellungen
-Angezeigt sind die Standardwerte. 1 schaltet ein, 0 aus. Nach Änderungen neu starten.
+Angezeigt sind die Standardwerte. 1 schaltet ein, 0 aus. Starte das Spiel nach Änderungen an der Datei neu. Mit Kerosene findest du dieselben Einstellungen im Menü Addons. Beim ersten Start wird die Datei einer älteren Version konvertiert und das Original daneben aufbewahrt.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.de.txt
 Bei Kleidungsmods den Hash des Inventargegenstands unter [Clothing.Addons] eintragen. Typ und Schnitt müssen in der INI-Datei zugelassen sein. Kurze und ärmellose Oberteile sind ausgeschlossen.
 Installation
 Spielstand sichern und Spiel schließen. Nach der Installation von VISE und ViceHook mods aus dem kompilierten Paket (ZIP) neben vodka.exe kopieren. Das Quellcode-ZIP allein reicht nicht aus. Starte das Spiel einmal, um die INI-Datei zu erstellen. Sichere sie vor jedem Update.
 Steuerung
-Trage eine Jacke, einen Mantel oder einen Kapuzenpulli mit Reißverschluss. Halte Tab oder LB/L1 und wähle eine gekaufte Langwaffe. Drücke B oder das Steuerkreuz nach unten. Erneutes Drücken bricht ab. Lass die Taste für das Waffenrad los, um zu bestätigen. Wiederhole den Vorgang zum Zurückholen. Durchgestrichenes Auge = versteckt. Rotes X = gesperrt. Hole die Waffe vor dem Speichern, Laden, Charakterwechsel oder Deinstallieren zurück.
+Trage eine Jacke, einen Mantel oder einen Kapuzenpulli mit Reißverschluss. Halte Tab oder LB/L1 und wähle eine gekaufte Langwaffe. Drücke B oder das Steuerkreuz nach unten. Erneutes Drücken bricht ab. Lass die Taste für das Waffenrad los, um zu bestätigen. Wiederhole den Vorgang zum Zurückholen. Durchgestrichenes Auge: versteckt. Grünes Auge: Verstecken möglich. Rotes Auge: Ein Teil macht die Waffe zu groß. Rotes Kreuz: Kein Teilewechsel hilft. Hole die Waffe vor dem Speichern, Laden, Charakterwechsel oder Deinstallieren zurück.
 Sprache
 In UnderCoverCarry.ini übernimmt Language = auto die Spielsprache. Alternativ Language = de setzen. In der folgenden UTF-8-Datei nur den Text rechts vom Gleichheitszeichen ändern. Spiel neu starten.
 Deinstallation

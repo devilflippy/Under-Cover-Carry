@@ -2,13 +2,13 @@ Under Cover Carry
 Polski
 Tryb fabularny • Instrukcja
 Ustawienia
-Podano wartości domyślne. 1 włącza, 0 wyłącza. Po edycji uruchom grę ponownie.
+Podano wartości domyślne. 1 włącza, 0 wyłącza. Po edycji pliku uruchom grę ponownie. Jeśli masz Kerosene, te same ustawienia znajdziesz w menu Addons. Przy pierwszym uruchomieniu plik starszej wersji zostaje przekonwertowany, a oryginał pozostaje obok nowego pliku.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.pl.txt
 Dla modów odzieży wpisz hash przedmiotu z ekwipunku w [Clothing.Addons]. Wybierz typ i krój dopuszczony w INI. Krótkie ubrania i stroje bez rękawów są wykluczone.
 Instalacja
 Zrób kopię zapisu i zamknij grę. Po instalacji VISE i ViceHook skopiuj mods ze skompilowanego pakietu (ZIP) obok vodka.exe. Sam plik ZIP ze źródłami nie wystarczy. Uruchom grę, aby utworzyć plik INI. Przed aktualizacją zrób kopię.
 Sterowanie
-Załóż kurtkę, płaszcz lub rozpinaną bluzę z kapturem. Przytrzymaj Tab lub LB/L1 i wskaż kupioną broń długą. Naciśnij B lub dół krzyżaka. Naciśnij ponownie, aby anulować. Puść przycisk koła, aby potwierdzić. Powtórz, by odzyskać broń. Przekreślone oko = ukryta. Czerwony X = niedostępna. Odzyskaj broń przed zapisem, wczytaniem gry, zmianą postaci lub odinstalowaniem.
+Załóż kurtkę, płaszcz lub rozpinaną bluzę z kapturem. Przytrzymaj Tab lub LB/L1 i wskaż kupioną broń długą. Naciśnij B lub dół krzyżaka. Naciśnij ponownie, aby anulować. Puść przycisk koła, aby potwierdzić. Powtórz, by odzyskać broń. Przekreślone oko: broń ukryta. Zielone oko: można ukryć. Czerwone oko: część za bardzo powiększa broń. Czerwony krzyżyk: zmiana części nie pomoże. Odzyskaj broń przed zapisem, wczytaniem gry, zmianą postaci lub odinstalowaniem.
 Język
 W UnderCoverCarry.ini zostaw Language = auto dla języka gry lub ustaw Language = pl. W podanym pliku UTF-8 zmieniaj tylko tekst na prawo od znaku równości. Uruchom grę ponownie.
 Usuwanie moda

@@ -2,13 +2,13 @@ Under Cover Carry
 Italiano
 Modalità Storia • Guida
 Impostazioni
-Valori predefiniti. Usa 1 per attivare e 0 per disattivare. Riavvia dopo le modifiche.
+Valori predefiniti. Usa 1 per attivare e 0 per disattivare. Riavvia il gioco dopo aver modificato il file. Con Kerosene trovi le stesse impostazioni nel menu Addons. Al primo avvio il file della versione precedente viene convertito e l’originale resta accanto al nuovo.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.it.txt
 Per le mod di abbigliamento inserisci l’hash dell’articolo dell’inventario in [Clothing.Addons]. Scegli tipo e taglio ammessi nel file INI. Capi corti o senza maniche sono esclusi.
 Installazione
 Fai una copia del salvataggio e chiudi il gioco. Dopo aver installato VISE e ViceHook, copia mods dal pacchetto compilato (ZIP) accanto a vodka.exe. Lo ZIP dei sorgenti da solo non basta. Avvia il gioco una volta per creare il file INI. Salvalo prima di ogni aggiornamento.
 Comandi
-Indossa una giacca, un cappotto o una felpa con cappuccio e zip. Tieni premuto Tab o LB/L1 e seleziona un’arma lunga acquistata. Premi B o la freccia giù sul tasto direzionale. Premi di nuovo per annullare. Rilascia la ruota per confermare. Ripeti per recuperare l’arma. Occhio barrato = nascosta. X rossa = esclusa. Recuperala prima di salvare, caricare, cambiare personaggio o disinstallare.
+Indossa una giacca, un cappotto o una felpa con cappuccio e zip. Tieni premuto Tab o LB/L1 e seleziona un’arma lunga acquistata. Premi B o la freccia giù sul tasto direzionale. Premi di nuovo per annullare. Rilascia la ruota per confermare. Ripeti per recuperare l’arma. Occhio barrato: nascosta. Occhio verde: occultabile. Occhio rosso: un componente la rende troppo grande. Croce rossa: nessun componente può risolvere il problema. Recuperala prima di salvare, caricare, cambiare personaggio o disinstallare.
 Lingua
 In UnderCoverCarry.ini lascia Language = auto per seguire la lingua del gioco oppure imposta Language = it. Nel file UTF-8 indicato sotto modifica solo il testo a destra del segno di uguale. Riavvia il gioco.
 Disinstallazione
