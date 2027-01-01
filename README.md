@@ -23,7 +23,7 @@ Conceal an owned long gun from the weapon wheel and retrieve it from the same sl
 
 - A gun can be hidden only if it fits under what you wear. Its length, its height, its parts and the cut of the garment all count. You can change the margins or turn this off.
 - An eye shows the result in the wheel, with the reason. With [Quick Mount Wheel](https://github.com/devilflippy/Quick-Mount-Wheel) 1.1.0, each part has its own eye.
-- The game no longer runs at 60 FPS while the wheel is open.
+- The mod no longer holds the game at 60 FPS while the wheel is open.
 - Settings are in English, sorted by topic, and have a page in the Kerosene menu.
 
 ### In-game settings with Kerosene
