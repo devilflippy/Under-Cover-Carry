@@ -35,6 +35,7 @@ struct Files {
     std::wstring config() const {
         return seed(base+L".ini",oldBase+L".ini",base+L".default.ini");
     }
+    std::wstring model() const { return base+L".default.ini"; } // the template
     std::wstring presets() const {
         return seed(base+L".memoire.txt",oldBase+L".memoire.txt");
     }

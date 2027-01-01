@@ -18,6 +18,7 @@
 #include "permutation.hpp"
 #include "options_roue.hpp"
 #include "armes_courtes.hpp"
+#include "menu_rows.hpp"
 namespace {
 void (*g_wait)(DWORD);void (*g_init)(uint64_t);void (*g_push)(uint64_t);uint64_t* (*g_call)();
 bool native(uint64_t id, const uint64_t* args, int n, uint64_t out[2]) {
@@ -112,10 +113,8 @@ char ini[MAX_PATH]{};
 modfiles::Files files;
 std::string raisonArme[2]; // prets a l'affichage, refaits seulement si la langue change
 void loadLanguage(){
-    char code[24]{};
-    GetPrivateProfileStringA("Langue","Langue","auto",code,sizeof code,ini);
-    std::string lang=code;
-    if(!langue::plain(lang)||!_stricmp(code,"auto")){
+    std::string lang=settings::text(ini,"General","Language");
+    if(!langue::plain(lang)||!_stricmp(lang.c_str(),"auto")){
         uint64_t out[2]{};
         native(langue::kGame,nullptr,0,out);
         lang=langue::of_game((uint32_t)out[0],langue::of_windows(GetUserDefaultUILanguage()));
@@ -143,15 +142,34 @@ bool wheelPaces(){
     return pace && pace();
 }
 #include "inventory.hpp"
+bool enMarche=false; // le script a lu ses options
+void chargerCommandes(){ // les listes ajoutees a la main, la manette et les touches
+ if(optionsRoue.vetement)gardeRobe.charger(ini);
+ if(optionsRoue.armesCourtes||optionsRoue.limiteTaille)armesAjoutees.charger(ini);
+ if(optionsRoue.limiteTaille)exceptions.charger(ini);
+ controller.configure(settings::flag(ini,"Controller","Enabled"),ini);
+ keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
+}
+void changerOptions(const char*,const char*){ // une ligne de la page de Kerosene vient de changer, sur le meme fil que script()
+ if(!enMarche)return;
+ auto o=qmw::Options::depuisIni(ini);
+ if(!o.dissimulation)return; // au prochain lancement : une arme cachee doit pouvoir revenir
+ o.rappel=optionsRoue.rappel;o.anticipation=optionsRoue.anticipation;
+ optionsRoue=o;
+ chargerCommandes();
+ for(auto& v:verdicts)v={};
+}
+const kerosene::Host kKerosene={"devilflippy.undercovercarry","Under Cover Carry","1.2.0",ini,
+ [](const std::string& t){return dessin::words.say(t);},
+ []{return std::vector<kerosene::Row>(std::begin(menu::kRows),std::end(menu::kRows));},
+ [](const char* section,const char*,const std::string& typed){return touches::known(typed,!strcmp(section,"Controller"));},
+ changerOptions};
 void script(){
  g_wait(2000);
  optionsRoue=qmw::Options::depuisIni(ini);
  if(!optionsRoue.dissimulation){startup("disabled in configuration");return;}
- if(optionsRoue.vetement)gardeRobe.charger(ini);
- if(optionsRoue.armesCourtes||optionsRoue.limiteTaille)armesAjoutees.charger(ini);
- if(optionsRoue.limiteTaille)exceptions.charger(ini);
- controller.configure(touches::option(ini,"Manette","Active",true),ini);
- keys.load(ini,GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(),nullptr)));
+ chargerCommandes();
+ enMarche=true;
  if(!montage::start(native,startup,gameImage))return;
  if(!page::start(montage::g_base)){startup("incompatible wheel UI code");return;}
  {
@@ -162,11 +180,20 @@ void script(){
      !page::copy(montage::g_base+0x81ac0,b,sizeof b)||memcmp(b,sig2,sizeof sig2)){
    startup("concealment code unreadable or incompatible");return;
   }
-  startup("1.2.0-dev: waiting for player and inventory");
+  startup("1.2.0: waiting for player and inventory");
   manuel();
  }
 }
 }
+KEROSENE_ADDON_MANIFEST("devilflippy.undercovercarry","Under Cover Carry","1.2.0",1);
+extern "C" KEROSENE_EXPORT int32_t KEROSENE_CALL kerosene_addon_info(KeroseneAddonInfoV1* out){return kerosene::info(out,kKerosene);}
+extern "C" KEROSENE_EXPORT int32_t KEROSENE_CALL kerosene_addon_init(const KeroseneApiV1* api){
+ if(!g_init||!g_call)return KEROSENE_ERROR; // le mod lui-meme n'a pas pu demarrer
+ loadLanguage();
+ return kerosene::start(api,kKerosene);
+}
+extern "C" KEROSENE_EXPORT void KEROSENE_CALL kerosene_addon_shutdown(void){kerosene::stop();}
+
 // VISE detects dynamically bound ViceHook HUD clients by this optional
 // callback (cf54652c). DllMain still registers the script once for loaders
 // without callbacks. Do not call natives or register a second script here.
@@ -186,6 +213,7 @@ BOOL WINAPI DllMain(HINSTANCE self,DWORD reason,LPVOID){
  const auto config=files.config();
  BOOL lost=FALSE;
  if(!WideCharToMultiByte(CP_ACP,0,config.c_str(),-1,ini,sizeof ini,nullptr,&lost)||lost)return FALSE;
+ settings::upgrade(ini,config,files.model(),L"1.2.0");
  const hote::Api from(path);
  gameImage.bind(from,from.provider==hote::Provider::bridge);
  from(hostLog,"logLine");

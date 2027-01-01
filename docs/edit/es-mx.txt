@@ -10,27 +10,7 @@ Haz una copia de la partida y cierra el juego. Con VISE y ViceHook instalados, c
 Controles
 Ponte una chamarra, un abrigo o una sudadera con capucha y cierre. Mantén Tab o LB/L1 y señala un arma larga comprada. Pulsa B o abajo en la cruceta. Pulsa otra vez para cancelar. Suelta la rueda para confirmar. Repite para recuperar el arma. Ojo tachado = oculta. X roja = no permitida. Recupérala antes de guardar, cargar, cambiar de personaje o desinstalar.
 Idioma
-En UnderCoverCarry.ini deja Langue = auto para seguir al juego o elige Langue = es-mx. En el archivo UTF-8 indicado abajo cambia solo el texto a la derecha del signo igual. Reinicia el juego.
+En UnderCoverCarry.ini deja Language = auto para seguir al juego o elige Language = es-mx. En el archivo UTF-8 indicado abajo cambia solo el texto a la derecha del signo igual. Reinicia el juego.
 Desinstalación
 Con el juego cerrado, guarda tus ajustes y elimina solo los archivos del mod. Conserva las carpetas compartidas.
-Dissimulation|1|Ocultar y recuperar armas largas en propiedad.
-UneSeuleArme|1|Ocultar solo un arma a la vez.
-VetementRequis|1|Comprobar la prenda al ocultar. Se rechazan prendas desconocidas.
-RaccourcisDissimulation|1|Mostrar botones junto a las casillas válidas.
-OeilBarre|1|Marcar las armas ocultas con un ojo tachado.
-RappelCoffre|1|Recuperar armas al usar el inventario de la cajuela.
-RappelAnticipeCoffre|1|Anticipar la recuperación al abrir la cajuela, incluso en otro vehículo. Con 0 se espera al cierre del inventario.
-LimiteRoue60|0|Reducir el parpadeo de la rueda a unos 60 Hz. Otros scripts pueden ralentizarse.
-Active|1|Activar el control para este mod.
-ArmesCourtes|1|Usa la lista corta. Con 0 se omiten los filtros de tamaño y categoría.
-El valor 1 añade todos los modelos de esa categoría. Con 0 se mantiene la selección básica. En un INI anterior añade ArmesCourtes = 1 en [Options.Concealment.Restrictions] y copia [Weapons.Categories] de UnderCoverCarry.default.ini.
 En una prueba desapareció un Kozlov Hind robado al guardarlo en la cajuela de un vehículo. No se probó la versión comprada en la cajuela. Evita guardar allí un Hind robado.
-Mitraillettes|Subrifles
-FusilsAPompe|escopetas
-FusilsAssaut|rifles de asalto
-Fusils|rifles
-FusilsPrecision|rifles de precisión
-Mitrailleuses|ametralladoras
-Lanceurs|lanzadores
-ArmesSpeciales|armas especiales
-Autres|otros grupos

@@ -7,13 +7,13 @@ enum class Classe : unsigned { Mitraillettes, FusilsAPompe, FusilsAssaut, Fusils
 struct Categories {
     unsigned ajouts = 0;
     static constexpr const char* noms[] = {
-        "Mitraillettes", "FusilsAPompe", "FusilsAssaut", "Fusils", "FusilsPrecision", "Mitrailleuses", "Lanceurs", "ArmesSpeciales", "Autres"
+        "SMGs", "Shotguns", "AssaultRifles", "Rifles", "SniperRifles", "MachineGuns", "Launchers", "SpecialWeapons", "OtherWeapons"
     };
     static_assert(sizeof(noms)/sizeof(noms[0]) == unsigned(Classe::Nombre));
     static Categories charger(const char* ini) {
         Categories resultat;
         for(unsigned i=0; i<unsigned(Classe::Nombre); ++i)
-            if(touches::option(ini,"Weapons.Categories",noms[i],false))
+            if(settings::flag(ini,"GunList",noms[i]))
                 resultat.ajouts |= 1u << i;
         return resultat;
     }

@@ -1,6 +1,7 @@
 // Optional, read-only PlayStation input for hosts that cannot see Vodka's HID pads.
 // No registration of raw input, no driver, thread, hook or changes to the game window.
 #pragma once
+#include "settings.hpp"
 #include "controller.hpp"
 #include <vector>
 
@@ -127,9 +128,7 @@ struct ControllerInput {
     }
     void configure(bool active, const char* configPath) {
         enabled = active;
-        char value[24]{};
-        GetPrivateProfileStringA("Manette","Symboles","auto",value,sizeof value,configPath);
-        state.style = symbols(value);
+        state.style = symbols(settings::text(configPath,"Controller","ButtonSymbols").c_str());
     }
     void poll(bool keep) {
         Samples inputs{};

@@ -146,8 +146,8 @@ int main(int argc,char** argv){
   assert(armes.scies.size()==1&&armes.scie(0x2234ABCD));++tests;
  }
  // Neuf options indépendantes à la lecture, puis application des dépendances.
- const char* names[]={"Dissimulation","RaccourcisDissimulation","OeilBarre",
-                      "RappelCoffre","RappelAnticipeCoffre","LimiteRoue60","UneSeuleArme","VetementRequis","ArmesCourtes"};
+ const char* names[]={"General/Concealment","Display/ButtonHint","Display/ConcealmentEyes",
+                      "Trunk/RecallAtTrunk","Trunk/EarlyRecall","Advanced/LimitWheelTo60FPS","Rules/OneGunOnly","Rules/OuterwearRequired"};
  auto check=[](qmw::Options o,int bits){
   const bool active=(bits&1)!=0;
   assert(o.dissimulation==active);
@@ -161,24 +161,12 @@ int main(int argc,char** argv){
   assert(o.armesCourtes==(active&&(bits&256)));
  };
  for(int bits=0;bits<512;++bits){
-  check(qmw::Options::charger([&](const char* key){
-   for(int i=0;i<9;++i)if(!strcmp(key,names[i]))return bool(bits&(1<<i));
+  check(qmw::Options::charger([&](const char* section,const char* key){
+   for(int i=0;i<8;++i)if(std::string(section)+"/"+key==names[i])return bool(bits&(1<<i));
    assert(false);return false;
-  }),bits);++tests;
+  },(bits&256)!=0),bits);++tests;
  }
  if(argc==3){check(qmw::Options::depuisIni(argv[1]),atoi(argv[2]));++tests;}
- if(argc==4){
-  assert(strlen(argv[3])==std::size(touches::kPaths));
-  int i=0;
-  for(auto& path:touches::kPaths){
-   const bool expected=argv[3][i++]=='1';
-   if(touches::option(argv[1],path.legacy,path.key,!expected)!=expected){
-    printf("Erreur INI %s / %s\n",path.branch,path.key);return 1;
-   }
-   ++tests;
-  }
-  check(qmw::Options::depuisIni(argv[1]),atoi(argv[2]));++tests;
- }
  for(int i:{4,6}){
   Passage coffre;
   coffre.noter(i,false,false,true);coffre.noter(i,true,true,true);coffre.noter(i,true,false,false);

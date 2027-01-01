@@ -10,27 +10,7 @@ Fai una copia del salvataggio e chiudi il gioco. Dopo aver installato VISE e Vic
 Comandi
 Indossa una giacca, un cappotto o una felpa con cappuccio e zip. Tieni premuto Tab o LB/L1 e seleziona un’arma lunga acquistata. Premi B o la freccia giù sul tasto direzionale. Premi di nuovo per annullare. Rilascia la ruota per confermare. Ripeti per recuperare l’arma. Occhio barrato = nascosta. X rossa = esclusa. Recuperala prima di salvare, caricare, cambiare personaggio o disinstallare.
 Lingua
-In UnderCoverCarry.ini lascia Langue = auto per seguire la lingua del gioco oppure imposta Langue = it. Nel file UTF-8 indicato sotto modifica solo il testo a destra del segno di uguale. Riavvia il gioco.
+In UnderCoverCarry.ini lascia Language = auto per seguire la lingua del gioco oppure imposta Language = it. Nel file UTF-8 indicato sotto modifica solo il testo a destra del segno di uguale. Riavvia il gioco.
 Disinstallazione
 A gioco chiuso salva le impostazioni e rimuovi solo i file della mod. Conserva le cartelle condivise.
-Dissimulation|1|Nascondi o recupera armi lunghe di tua proprietà.
-UneSeuleArme|1|Nascondi una sola arma alla volta.
-VetementRequis|1|Controlla il capospalla quando nascondi l’arma. Gli abiti sconosciuti sono esclusi.
-RaccourcisDissimulation|1|Mostra i tasti accanto agli spazi idonei.
-OeilBarre|1|Segnala le armi nascoste con un occhio barrato.
-RappelCoffre|1|Recupera le armi quando usi l’inventario del bagagliaio.
-RappelAnticipeCoffre|1|Anticipa il recupero a bagagliaio aperto, anche su un altro veicolo. Con 0 attendi la chiusura dell’inventario.
-LimiteRoue60|0|Riduci lo sfarfallio della ruota a circa 60 Hz. Altri script possono rallentare.
-Active|1|Attiva il controller per questa mod.
-ArmesCourtes|1|Usa la lista delle armi corte. Con 0 ignora i filtri di dimensione e categoria.
-Imposta 1 per aggiungere tutti i modelli di una categoria. Con 0 resta la selezione di base. Nei vecchi INI aggiungi ArmesCourtes = 1 in [Options.Concealment.Restrictions] e copia [Weapons.Categories] da UnderCoverCarry.default.ini.
 Durante una prova un Kozlov Hind rubato è sparito dopo essere stato riposto nel bagagliaio. La versione acquistata non è stata provata nel bagagliaio. Evita di riporvi un Hind rubato.
-Mitraillettes|Mitra
-FusilsAPompe|fucili a pompa
-FusilsAssaut|fucili d’assalto
-Fusils|fucili
-FusilsPrecision|fucili di precisione
-Mitrailleuses|mitragliatrici
-Lanceurs|lanciatori
-ArmesSpeciales|armi speciali
-Autres|altri gruppi

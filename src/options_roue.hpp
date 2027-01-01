@@ -3,51 +3,44 @@
 #include "taille.hpp"
 
 namespace qmw {
-// Les deux modules gardent les memes options pendant toute la session.
-// En particulier, ne jamais abandonner une carte cachee en cours de partie.
+// Dissimulation et les rappels du coffre gardent leur valeur pendant toute la session : ne jamais abandonner une
+// carte cachee en cours de partie. Le reste peut changer depuis la page de Kerosene (changerOptions).
 struct Options {
     bool dissimulation, raccourcis, oeil, rappel, anticipation, stabiliser;
     bool uneSeule, vetement, armesCourtes;
     Categories categories{};
     bool limiteTaille = false;
     taille::Reglages mesure{};
-    static constexpr const char* kTaille = "Options.Concealment.Size";
-    // Une valeur illisible ou hors bornes laisse le reglage d'origine. La virgule vaut un point.
-    static float nombre(const char* ini, const char* cle, float usuel, float haut) {
-        char t[24]{};
-        GetPrivateProfileStringA(kTaille, cle, "", t, sizeof t, ini);
-        for (char& c : t) if (c == ',') c = '.';
-        char* fin = t; const float v = strtof(t, &fin);
-        while (*fin == ' ' || *fin == '\t') ++fin;
-        return fin == t || (*fin && *fin != ';') || !(v >= 0 && v <= haut) ? usuel : v;
-    }
-    template<class Lire> static Options charger(Lire lire) {
-        const bool active = lire("Dissimulation");
-        const bool rappel = active && lire("RappelCoffre");
-        return {active, active && lire("RaccourcisDissimulation"),
-                active && lire("OeilBarre"),
-                rappel, rappel && lire("RappelAnticipeCoffre"), lire("LimiteRoue60"),
-                active && lire("UneSeuleArme"), active && lire("VetementRequis"),
-                active && lire("ArmesCourtes")};
+    template<class Lire> static Options charger(Lire lire, bool liste) {
+        const bool active = lire("General","Concealment");
+        const bool rappel = active && lire("Trunk","RecallAtTrunk");
+        return {active, active && lire("Display","ButtonHint"),
+                active && lire("Display","ConcealmentEyes"),
+                rappel, rappel && lire("Trunk","EarlyRecall"), lire("Advanced","LimitWheelTo60FPS"),
+                active && lire("Rules","OneGunOnly"), active && lire("Rules","OuterwearRequired"),
+                active && liste};
     }
     static Options depuisIni(const char* ini) {
-        // Tout est actif par defaut, sauf l'option armes courtes et la limite a 60 images par seconde.
-        Options result = charger([ini](const char* cle){ return touches::option(ini,"Options",cle,strcmp(cle,"ArmesCourtes")&&strcmp(cle,"LimiteRoue60")); });
+        const auto lire=[ini](const char* section,const char* cle){ return settings::flag(ini,section,cle); };
+        // [Rules] GunLimit : la taille, la liste courte, ou rien. Une valeur inconnue vaut la taille.
+        const std::string limite=settings::text(ini,"Rules","GunLimit");
+        const bool liste=!_stricmp(limite.c_str(),"list");
+        Options result = charger(lire,liste);
         if(result.armesCourtes)result.categories=Categories::charger(ini);
-        // La liste courte remplace la mesure : jamais les deux a la fois.
-        result.limiteTaille=result.dissimulation&&!result.armesCourtes&&touches::option(ini,kTaille,"LimiteTaille",true);
+        result.limiteTaille=result.dissimulation&&!liste&&_stricmp(limite.c_str(),"none");
         auto& m=result.mesure;
-        m.equite=touches::option(ini,kTaille,"Equite",true);
-        m.vestesCourtes=touches::option(ini,kTaille,"VestesCourtes",true);
-        m.crosseRentree=touches::option(ini,kTaille,"CrosseRentree",true);
-        m.souple=touches::option(ini,kTaille,"Souple",false);
-        const auto mm=[ini](const char* cle,float cm){return int(nombre(ini,cle,cm,50)*10+.5f);};
-        m.longueurOuvert=mm("MargeLongueurOuvert",3);
-        m.longueurFerme=mm("MargeLongueurFerme",4);
-        m.largeur=mm("MargeLargeur",3);
-        m.soupleMm=mm("SoupleCm",2);
-        m.soupleOuvert=nombre(ini,"SoupleOuvertPourcent",10,100);
-        m.soupleFerme=nombre(ini,"SoupleFermePourcent",15,100);
+        m.equite=lire("SizeLimit","SameSizesForBoth");
+        m.vestesCourtes=lire("SizeLimit","ShortJackets");
+        m.crosseRentree=lire("SizeLimit","FoldStocks");
+        m.souple=lire("SizeLimit","Forgiving");
+        const auto nombre=[ini](const char* cle,float haut){return settings::number(ini,"SizeLimit",cle,0,haut);};
+        const auto mm=[&](const char* cle){return int(nombre(cle,50)*10+.5f);};
+        m.longueurOuvert=mm("ExtraLengthOpen");
+        m.longueurFerme=mm("ExtraLengthClosed");
+        m.largeur=mm("ExtraHeight");
+        m.soupleMm=mm("ForgivingExtra");
+        m.soupleOuvert=nombre("ForgivingOpenPercent",100);
+        m.soupleFerme=nombre("ForgivingClosedPercent",100);
         return result;
     }
 };

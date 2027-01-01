@@ -1,4 +1,7 @@
-"""Build the three-page guides from docs/edit. Requires Python 3 and ReportLab."""
+"""Build the guides from docs/edit. Requires Python 3 and ReportLab.
+
+The settings tables use the texts of the Kerosene menu: src/menu_rows.hpp, translated in mods/*/Languages, with the default
+values of the settings template. Nothing to translate twice. The same script is used by both mods."""
 import os
 import re
 from pathlib import Path
@@ -8,10 +11,14 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 
-DOC = Path(__file__).resolve().parents[1] / "docs"
+ROOT = Path(__file__).resolve().parents[1]
+DOC = ROOT / "docs"
 FONTS = Path(os.environ.get("GUIDE_FONTS", "C:/Windows/Fonts"))
 EAST = {"ja": "YuGothM.ttc", "ko": "malgun.ttf", "zh-cn": "msyh.ttc", "zh-tw": "msjh.ttc"}
 W, H = A4
+TEMPLATE = next(ROOT.glob("mods/*/*.default.ini"))
+MOD = TEMPLATE.parent.name
+VERSION = re.search(r"(\d+\.\d+\.\d+) - settings", TEMPLATE.read_text("utf-8")).group(1)
 INK, DIM, PAPER, LINE = "#161D30", "#4C586A", "#FFFFFF", "#D9DFE7"
 
 
@@ -27,7 +34,7 @@ def wrap(text, face, size, width):
     line = ""
     for word in re.findall(r"[^\s\u3000-\u9fff\uf900-\ufaff]+|[^\s]|\s+", text):
         if line and fm.stringWidth(line+word, face, size) > width:
-            if word in "、。，）！？」" and fm.stringWidth(line+word, face, size) <= width+size:
+            if word in "、。，）！？」:" and fm.stringWidth(line+word, face, size) <= width+size:
                 line += word
                 continue
             result.append(line.rstrip())
@@ -38,13 +45,51 @@ def wrap(text, face, size, width):
     return result
 
 
+def defaults():
+    """Section -> key -> default value, in the order of the template."""
+    found, section = {}, None
+    for line in TEMPLATE.read_text("utf-8").splitlines():
+        if line.startswith("["):
+            section = found.setdefault(line[1:line.index("]")], {})
+        elif "=" in line and not line.startswith(";"):
+            key, value = line.split("=", 1)
+            section[key.strip()] = value.strip()
+    return found
+
+
+def table(code):
+    """The settings of the menu as (section, None) titles and (key, value, text) rows. Keys and buttons are left out."""
+    words = {}
+    for line in (TEMPLATE.parent / "Languages" / f"{MOD}.{code}.txt").read_text("utf-8-sig").splitlines():
+        if " = " in line and not line.startswith("#"):
+            key, text = line.split(" = ", 1)
+            words[key] = text
+    usual = defaults()
+    rows, last = [], None
+    source = (ROOT / "src" / "menu_rows.hpp").read_text("utf-8")
+    for kind, section, key, label, description, choices in re.findall(
+            r'\{Kind::(\w+), "([^"]*)", "([^"]*)", "([^"]*)", (?:"([^"]*)"|k\w+)(?:, "([^"]*)")?', source):
+        if kind in ("page", "head", "back", "typed"):
+            continue
+        if section != last:
+            rows.append((section, None))
+            last = section
+        text = words.get(label, label)
+        if description:
+            text += (":" if code in EAST else ". ") + words.get(description, description)
+        if kind == "list" and choices:
+            names = ", ".join(v + " = " + words.get(name, name) for v, name in (c.split("=", 1) for c in choices.split("|")))
+            text += " (" + names + ")"
+        rows.append((key, usual[section][key], text))
+    return rows
+
+
 def build(path, output=DOC, installation=None):
     code = path.stem
     lines = path.read_text("utf-8-sig").splitlines()
-    title, lang, label, settings, default, translation, extra, *rest = lines
-    parts, rows = rest[:8], rest[8:18]
-    intro, warning, *categories = rest[18:]
-    assert len(categories) == 9
+    title, lang, label, settings, default, translation, extra, *parts = lines
+    warning = parts.pop() if len(parts) == 9 else ""
+    assert len(parts) == 8, code
     folder = "mods/"
     if installation:
         folder = "plugins/"
@@ -80,7 +125,7 @@ def build(path, output=DOC, installation=None):
     def header(n):
         rect(0, 0, W, 114, INK)
         rect(0, 0, 8, 114, accent)
-        put(42, 33, "GTA VI    /    1.1.0" + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
+        put(42, 33, "GTA VI    /    " + VERSION + ("    /    6Mods" if installation else ""), "Bold", 10, accent)
         put(W-42, 33, lang, body, 11, PAPER, True)
         put(40, 76, title, "Bold", 31, PAPER)
         put(42, 99, label if n == 1 else settings, body, 12, PAPER)
@@ -90,7 +135,7 @@ def build(path, output=DOC, installation=None):
         url = "github.com/devilflippy/" + slug
         put(134, 815, url, "Regular", 9, DIM)
         c.linkURL("https://"+url, (134, H-822, 366, H-802), relative=0)
-        put(W-42, 815, "0%d  /  03" % n, "Bold", 10, dark, True)
+        put(W-42, 815, "0%d" % n, "Bold", 10, dark, True)
 
     header(1)
     for size in (12, 11.5, 11, 10.5, 10):
@@ -119,62 +164,54 @@ def build(path, output=DOC, installation=None):
             y += min(48, 12 + spare/3)
     assert y <= 788, (code, y)
     c.showPage()
-    header(2)
+    page = 2
+    header(page)
     ini = title.replace(" ", "") + ".ini"
     put(42, 144, folder + title.replace(" ", "") + "/" + ini, "Bold", 12, dark)
     y = 165
     for line in wrap(default, body, 11, W-84):
         put(42, y, line, body, 11)
         y += 16
-    y += 9
-    for size in (10.8, 10.5, 10, 9.5):
-        table = [(key, value, wrap(desc, body, size, W-268)) for key,value,desc in
-                 (row.split("|", 2) for row in rows)]
-        leading = size*1.25
-        space = (778-y-sum(len(r[2]) for r in table)*leading-(126 if extra != "-" else 0))/len(table)
-        if space >= 6:
-            break
-    if space < 6:
-        raise ValueError(("page 2",code))
-    space = min(space, 25)
-    for i, (key, value, paragraph) in enumerate(table):
-        height = len(paragraph)*leading+space
-        rect(42, y, W-84, height, "#F0F4F7" if i%2 == 0 else PAPER)
-        pos = y+space/2+size
-        put(50, pos, key, "Bold", 9.4)
-        put(206, pos, value, "Bold", 11, dark, True)
-        for line in paragraph:
-            put(222, pos, line, body, size)
-            pos += leading
+    y += 4
+    size, leading, odd = 10, 12.5, False
+    rows = table(code)
+    for i, row in enumerate(rows):
+        paragraph = wrap(row[2], body, size, W-298) if len(row) == 3 else []
+        height = len(paragraph)*leading + 9 if paragraph else 27
+        needed = height if paragraph else height + 4*leading + 9  # a title stays with its first row
+        if y + needed > 781:
+            c.showPage()
+            page += 1
+            header(page)
+            y = 130
+        if not paragraph:
+            put(42, y+19, "[" + row[0] + "]", "Bold", 11.5, dark)
+            odd = False
+        else:
+            rect(42, y, W-84, height, PAPER if odd else "#F0F4F7")
+            odd = not odd
+            pos = y + 4.5 + size
+            put(50, pos, row[0], "Bold", 9.4)
+            put(236, pos, row[1], "Bold", 10.5, dark, True)
+            for line in paragraph:
+                put(252, pos, line, body, size)
+                pos += leading
         y += height
-    if extra != "-":
-        y += 34
-        put(42, y, "[Clothing.Addons]", "Bold", 12, dark)
-        for line in wrap(extra, body, 11, W-84):
+    for head, text in (("[Clothing.Addons]", extra if extra != "-" else ""), ("Kozlov Hind", warning)):
+        if not text:
+            continue
+        paragraph = wrap(text, body, 11, W-84)
+        if y + 40 + 16*len(paragraph) > 781:
+            c.showPage()
+            page += 1
+            header(page)
+            y = 120
+        y += 32
+        put(42, y, head, "Bold", 12, dark)
+        for line in paragraph:
             y += 16
             put(42, y, line, body, 11)
     assert y <= 781, (code, y)
-    c.showPage()
-    header(3)
-    put(42, 151, "[Weapons.Categories]", "Bold", 17, dark)
-    y = 179
-    for line in wrap(intro, body, 11, W-84):
-        put(42, y, line, body, 11)
-        y += 16
-    y += 14
-    for idx, row in enumerate(categories):
-        key, name = row.split("|")
-        rect(42, y, W-84, 31, "#F0F4F7" if idx % 2 == 0 else PAPER)
-        put(53, y+20, key+" = 0", "Bold", 10)
-        put(238, y+20, name, body, 11)
-        y += 31
-    y += 37
-    put(42, y, "Kozlov Hind", "Bold", 15, dark)
-    y += 23
-    for line in wrap(warning, body, 11.5, W-84):
-        put(42, y, line, body, 11.5)
-        y += 17
-    assert y <= 784, (code, y)
     c.showPage()
     c.save()
 

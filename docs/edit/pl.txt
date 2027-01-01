@@ -10,27 +10,7 @@ Zrób kopię zapisu i zamknij grę. Po instalacji VISE i ViceHook skopiuj mods z
 Sterowanie
 Załóż kurtkę, płaszcz lub rozpinaną bluzę z kapturem. Przytrzymaj Tab lub LB/L1 i wskaż kupioną broń długą. Naciśnij B lub dół krzyżaka. Naciśnij ponownie, aby anulować. Puść przycisk koła, aby potwierdzić. Powtórz, by odzyskać broń. Przekreślone oko = ukryta. Czerwony X = niedostępna. Odzyskaj broń przed zapisem, wczytaniem gry, zmianą postaci lub odinstalowaniem.
 Język
-W UnderCoverCarry.ini zostaw Langue = auto dla języka gry lub ustaw Langue = pl. W podanym pliku UTF-8 zmieniaj tylko tekst na prawo od znaku równości. Uruchom grę ponownie.
+W UnderCoverCarry.ini zostaw Language = auto dla języka gry lub ustaw Language = pl. W podanym pliku UTF-8 zmieniaj tylko tekst na prawo od znaku równości. Uruchom grę ponownie.
 Usuwanie moda
 Zamknij grę, zachowaj kopię ustawień i usuń tylko pliki moda. Zostaw wspólne foldery.
-Dissimulation|1|Ukrywanie i wyjmowanie własnej broni długiej.
-UneSeuleArme|1|Ukrywanie tylko jednej sztuki naraz.
-VetementRequis|1|Sprawdzanie okrycia przy ukrywaniu. Nieznane stroje są odrzucane.
-RaccourcisDissimulation|1|Skróty przy dostępnych polach.
-OeilBarre|1|Przekreślone oko przy ukrytej broni.
-RappelCoffre|1|Przywrócenie broni przy użyciu ekwipunku w bagażniku.
-RappelAnticipeCoffre|1|Wcześniejszy zwrot przy otwartym bagażniku, także innego auta. Przy 0 dopiero po zamknięciu ekwipunku.
-LimiteRoue60|0|Ograniczenie migotania koła przy około 60 Hz. Inne skrypty mogą zwolnić.
-Active|1|Obsługa kontrolera w modzie.
-ArmesCourtes|1|Używa listy krótkiej broni. Wartość 0 wyłącza filtry rozmiaru i kategorii.
-Wpisz 1, aby dodać wszystkie modele z kategorii. Przy 0 zachowasz podstawowy wybór. W starszym INI dodaj ArmesCourtes = 1 w [Options.Concealment.Restrictions] i skopiuj [Weapons.Categories] z UnderCoverCarry.default.ini.
 Podczas testu skradziony Kozlov Hind zniknął po schowaniu w bagażniku pojazdu. Kupionej wersji nie testowano w bagażniku. Nie chowaj tam skradzionego Hinda.
-Mitraillettes|Pistolety maszynowe
-FusilsAPompe|strzelby
-FusilsAssaut|karabiny szturmowe
-Fusils|karabiny
-FusilsPrecision|karabiny wyborowe
-Mitrailleuses|karabiny maszynowe
-Lanceurs|wyrzutnie
-ArmesSpeciales|broń specjalna
-Autres|pozostałe grupy

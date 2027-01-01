@@ -1,4 +1,4 @@
-// UnderCoverCarry : la langue de la page. UnderCoverCarry.ini, [Langue] : « auto » suit le jeu, sinon le code d'un fichier UnderCoverCarry.<code>.txt.
+// UnderCoverCarry : la langue de la page. UnderCoverCarry.ini, [General] Language : « auto » suit le jeu, sinon le code d'un fichier UnderCoverCarry.<code>.txt.
 // Un fichier absent, ou un texte absent du fichier : l'anglais.
 #pragma once
 #include <windows.h>

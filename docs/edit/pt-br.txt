@@ -10,27 +10,7 @@ Faça uma cópia do jogo salvo e feche o jogo. Com VISE e ViceHook instalados, c
 Controles
 Use jaqueta, casaco ou moletom com capuz e zíper. Segure Tab ou LB/L1 e selecione uma arma longa comprada. Aperte B ou para baixo no direcional. Aperte novamente para cancelar. Solte a roda para confirmar. Repita para recuperar a arma. Olho riscado = oculta. X vermelho = bloqueada. Recupere a arma antes de salvar, carregar, trocar de personagem ou desinstalar.
 Idioma
-Em UnderCoverCarry.ini, deixe Langue = auto para seguir o jogo ou defina Langue = pt-br. No arquivo UTF-8 abaixo, altere apenas o texto à direita do sinal de igual. Reinicie o jogo.
+Em UnderCoverCarry.ini, deixe Language = auto para seguir o jogo ou defina Language = pt-br. No arquivo UTF-8 abaixo, altere apenas o texto à direita do sinal de igual. Reinicie o jogo.
 Desinstalação
 Com o jogo fechado, guarde suas configurações e remova apenas os arquivos do mod. Preserve as pastas compartilhadas.
-Dissimulation|1|Esconder e recuperar armas longas próprias.
-UneSeuleArme|1|Esconder só uma arma por vez.
-VetementRequis|1|Verificar a roupa ao esconder. Roupas desconhecidas são recusadas.
-RaccourcisDissimulation|1|Exibir atalhos junto aos espaços válidos.
-OeilBarre|1|Marcar armas escondidas com um olho riscado.
-RappelCoffre|1|Recuperar armas ao usar o inventário do porta-malas.
-RappelAnticipeCoffre|1|Antecipar a recuperação com o porta-malas aberto, até em outro veículo. Com 0, aguarda o fechamento do inventário.
-LimiteRoue60|0|Reduzir a cintilação da roda a cerca de 60 Hz. Outros scripts podem ficar lentos.
-Active|1|Ativar o controle para este mod.
-ArmesCourtes|1|Usa a lista de armas curtas. Com 0 ignora os filtros de tamanho e categoria.
-Use 1 para adicionar todos os modelos da categoria. Com 0 a seleção básica continua disponível. No INI antigo, adicione ArmesCourtes = 1 em [Options.Concealment.Restrictions] e copie [Weapons.Categories] de UnderCoverCarry.default.ini.
 Em um teste, um Kozlov Hind roubado sumiu ao ser guardado no porta-malas. Não testamos a versão comprada no porta-malas. Evite guardar um Hind roubado nele.
-Mitraillettes|Submetralhadoras
-FusilsAPompe|escopetas
-FusilsAssaut|fuzis de assalto
-Fusils|rifles
-FusilsPrecision|rifles de precisão
-Mitrailleuses|metralhadoras
-Lanceurs|lançadores
-ArmesSpeciales|armas especiais
-Autres|outros grupos

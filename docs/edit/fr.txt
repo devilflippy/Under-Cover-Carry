@@ -2,35 +2,15 @@ Under Cover Carry
 Français
 Mode histoire • Guide d’utilisation
 Réglages
-Valeurs par défaut. Mets 1 pour activer ou 0 pour désactiver. Redémarre après modification.
+Valeurs par défaut. 1 = activé, 0 = désactivé. Relance le jeu après avoir modifié le fichier. Avec Kerosene, les mêmes réglages sont dans son menu Addons. Le fichier d’une ancienne version est converti au premier lancement. L’ancien reste à côté.
 mods/UnderCoverCarry/Languages/UnderCoverCarry.fr.txt
 Pour les vêtements ajoutés par un mod, indique l’identifiant de l’article d’inventaire dans [Clothing.Addons]. Utilise un type et une coupe autorisés dans le fichier INI. Les hauts courts ou sans manches sont exclus.
 Installation
 Sauvegarde ta partie et ferme le jeu. Une fois VISE et ViceHook installés, copie mods depuis la version compilée (ZIP) à côté de vodka.exe. Le ZIP des sources seul ne suffit pas. Lance le jeu une fois pour créer ton fichier INI. Sauvegarde-le avant une mise à jour.
 Commandes
-Porte une veste, un manteau ou un sweat à capuche zippé. Maintiens Tab ou LB/L1 et survole une arme longue achetée. Appuie sur B ou sur le bas de la croix directionnelle. Un second appui annule. Relâche la roue pour confirmer. Recommence pour récupérer l’arme. Œil barré = cachée. Croix rouge = refusée. Ressors ton arme avant de sauvegarder, charger, changer de personnage ou désinstaller.
+Porte une veste, un manteau ou un sweat à capuche zippé. Maintiens Tab ou LB/L1 et survole une arme longue achetée. Appuie sur B ou sur le bas de la croix directionnelle. Un second appui annule. Relâche la roue pour confirmer. Recommence pour récupérer l’arme. Œil barré : cachée. Œil vert : peut être cachée. Œil rouge : une pièce la rend trop grande. Croix rouge : aucune pièce n’y changerait rien. Ressors ton arme avant de sauvegarder, charger, changer de personnage ou désinstaller.
 Langue
-Dans UnderCoverCarry.ini, garde Langue = auto pour suivre le jeu ou indique Langue = fr. Dans le fichier UTF-8 ci-dessous, modifie uniquement le texte à droite du signe égal. Relance le jeu.
+Dans UnderCoverCarry.ini, garde Language = auto pour suivre le jeu ou indique Language = fr. Dans le fichier UTF-8 ci-dessous, modifie uniquement le texte à droite du signe égal. Relance le jeu.
 Désinstallation
 Jeu fermé, conserve une copie de tes réglages et retire uniquement les fichiers du mod. Garde les dossiers partagés.
-Dissimulation|1|Dissimuler et ressortir les armes longues possédées.
-UneSeuleArme|1|Limiter la dissimulation à une seule arme à la fois.
-VetementRequis|1|Contrôler le vêtement au moment de cacher l’arme. Les tenues inconnues sont refusées.
-RaccourcisDissimulation|1|Afficher les raccourcis à côté des cases compatibles.
-OeilBarre|1|Signaler une arme cachée par un œil barré.
-RappelCoffre|1|Rappeler les armes à l’utilisation de l’inventaire du coffre.
-RappelAnticipeCoffre|1|Anticiper le rappel devant un coffre ouvert, parfois sur un autre véhicule. À 0, attendre la fermeture de l’inventaire.
-LimiteRoue60|0|Limiter le jeu à environ 60 FPS dans la roue, seulement si le mod y scintille.
-Active|1|Activer les commandes à la manette pour ce mod.
-ArmesCourtes|1|Part de la liste courte. À 0, les filtres de taille et de catégorie sont ignorés.
-Mets une catégorie à 1 pour ajouter tous ses modèles. À 0, la sélection de base reste autorisée. Avec un ancien INI, ajoute ArmesCourtes = 1 sous [Options.Concealment.Restrictions] et copie [Weapons.Categories] depuis UnderCoverCarry.default.ini.
 Lors d’un essai, un Kozlov Hind volé a disparu après son rangement dans le coffre d’un véhicule. La version achetée n’a pas été testée au coffre. Évite d’y déposer un Hind volé.
-Mitraillettes|Mitraillettes
-FusilsAPompe|fusils à pompe
-FusilsAssaut|fusils d’assaut
-Fusils|fusils
-FusilsPrecision|fusils de précision
-Mitrailleuses|mitrailleuses
-Lanceurs|lanceurs
-ArmesSpeciales|armes spéciales
-Autres|autres groupes

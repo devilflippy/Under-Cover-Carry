@@ -6,7 +6,7 @@ struct Words {
     std::map<std::string, std::string> words;      // la langue
     int speak(FILE* f) {
         words.clear();
-        char line[400];
+        char line[1200];
         while (fgets(line, sizeof line, f)) {
             std::string s = line;
             if (s.compare(0, 3, "\xEF\xBB\xBF") == 0) s.erase(0, 3); // fichier enregistre par le Bloc-notes

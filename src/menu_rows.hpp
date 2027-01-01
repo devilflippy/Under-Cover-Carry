@@ -1,0 +1,57 @@
+// The Kerosene page of Under Cover Carry, row by row. English texts; the translations are in Languages.
+#pragma once
+#include "kerosene_page.hpp"
+
+namespace menu {
+using kerosene::Kind;
+using kerosene::Row;
+inline constexpr Row kRows[] = {
+    {Kind::onoff, "General", "Concealment", "Concealment", "Turns the whole mod on or off the next time the game starts. Retrieve your hidden guns first."},
+    {Kind::list, "General", "Language", "Language", "Language of the mod. This menu follows the next time the game starts.", kerosene::kLanguages},
+    {Kind::head, "", "", "Rules", ""},
+    {Kind::onoff, "Rules", "OneGunOnly", "One hidden gun at a time", "Off: you can hide both long guns."},
+    {Kind::onoff, "Rules", "OuterwearRequired", "Suitable clothing required", "You need a jacket, a coat or a zip-up hoodie to hide a gun. You can always take it back."},
+    {Kind::list, "Rules", "GunLimit", "Gun limit", "Size: the gun must fit under what you wear. List: short guns only. None: any long gun.", "size=Size|list=List|none=None"},
+    {Kind::page, "", "", "Size limit", "Margins, jackets and stocks.", "Rules/GunLimit=size"},
+    {Kind::onoff, "SizeLimit", "SameSizesForBoth", "Same sizes for Jason and Lucia", "Off: each has their own sizes."},
+    {Kind::onoff, "SizeLimit", "ShortJackets", "Allow short jackets", "Off: short jackets cannot hide anything."},
+    {Kind::onoff, "SizeLimit", "FoldStocks", "Count stocks as folded", "Folding and collapsible stocks count as folded. Off: as open."},
+    {Kind::head, "", "", "Margins", ""},
+    {Kind::real, "SizeLimit", "ExtraLengthOpen", "Length, open jacket", "How far the gun may stick out, in centimeters.", "", 0, 50, .5f, "%.1f cm"},
+    {Kind::real, "SizeLimit", "ExtraLengthClosed", "Length, closed jacket", "How far the gun may stick out, in centimeters.", "", 0, 50, .5f, "%.1f cm"},
+    {Kind::real, "SizeLimit", "ExtraHeight", "Height of the gun", "How far the gun may stick out, in centimeters.", "", 0, 50, .5f, "%.1f cm"},
+    {Kind::head, "", "", "Forgiving mode", ""},
+    {Kind::onoff, "SizeLimit", "Forgiving", "More forgiving on length", "Allows a share of the outfit's height, plus a few centimeters. Never stricter than the margins."},
+    {Kind::real, "SizeLimit", "ForgivingOpenPercent", "Open jacket", "Share of the outfit's height.", "", 0, 100, 1, "%.0f%%"},
+    {Kind::real, "SizeLimit", "ForgivingClosedPercent", "Closed jacket", "Share of the outfit's height.", "", 0, 100, 1, "%.0f%%"},
+    {Kind::real, "SizeLimit", "ForgivingExtra", "Extra centimeters", "Added to that share.", "", 0, 50, .5f, "%.1f cm"},
+    {Kind::page, "", "", "Gun list", "The short list is always allowed. Each switch adds a whole category.", "Rules/GunLimit=list"},
+    {Kind::onoff, "GunList", "SMGs", "SMGs", ""},
+    {Kind::onoff, "GunList", "Shotguns", "Shotguns", ""},
+    {Kind::onoff, "GunList", "AssaultRifles", "Assault rifles", ""},
+    {Kind::onoff, "GunList", "Rifles", "Rifles", ""},
+    {Kind::onoff, "GunList", "SniperRifles", "Sniper rifles", ""},
+    {Kind::onoff, "GunList", "MachineGuns", "Machine guns", ""},
+    {Kind::onoff, "GunList", "Launchers", "Launchers", ""},
+    {Kind::onoff, "GunList", "SpecialWeapons", "Special weapons", ""},
+    {Kind::onoff, "GunList", "OtherWeapons", "Other weapons", "Guns added by mods, when their group is none of the above."},
+    {Kind::back, "", "", "", ""},
+    {Kind::head, "", "", "Trunk", ""},
+    {Kind::onoff, "Trunk", "RecallAtTrunk", "Take guns back at the trunk", "Hidden guns come back when you use the trunk weapon inventory. Applies the next time the game starts."},
+    {Kind::onoff, "Trunk", "EarlyRecall", "Take them back early", "As soon as you press the wheel button behind an open trunk, even another vehicle's. Applies the next time the game starts."},
+    {Kind::head, "", "", "Display", ""},
+    {Kind::onoff, "Display", "ButtonHint", "Show the button", "Next to the ammo. Off: the button still works."},
+    {Kind::onoff, "Display", "ConcealmentEyes", "Concealment eyes", "Crossed out: hidden. Green: can be hidden. Red: a part prevents it. Red cross: no part would help."},
+    {Kind::head, "", "", "More settings", ""},
+    {Kind::page, "", "", "Keyboard", "Keys of the mod."},
+    {Kind::typed, "Keyboard", "OpenWheel", "Open the wheel", "Match the game's own binding."},
+    {Kind::typed, "Keyboard", "Conceal", "Hide or take back", "Avoid C, which the game uses in the wheel."},
+    {Kind::page, "", "", "Controller", "Buttons of the mod."},
+    {Kind::onoff, "Controller", "Enabled", "Controller", "Off: the mod ignores the controller. The game's own controls do not change."},
+    {Kind::list, "Controller", "ButtonSymbols", "Button symbols", "", "auto=Auto|xbox=Xbox|ps=PlayStation"},
+    {Kind::typed, "Controller", "OpenWheel", "Open the wheel", "Match the game's own binding."},
+    {Kind::typed, "Controller", "Conceal", "Hide or take back", "Xbox or PlayStation button name."},
+    {Kind::page, "", "", "Advanced", "Leave this alone unless you have a problem."},
+    {Kind::onoff, "Advanced", "LimitWheelTo60FPS", "Limit the wheel to 60 FPS", "Holds the whole game at about 60 FPS while the wheel is open. With Quick Mount Wheel installed, its own setting decides."},
+};
+} // namespace menu

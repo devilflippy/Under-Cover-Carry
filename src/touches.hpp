@@ -7,17 +7,18 @@
 #include <string>
 #include <vector>
 #include "manette.hpp"
+#include "settings.hpp"
 
 namespace touches {
 enum Action { tenir, ouvrir, precedent, suivant, dissimuler, valider, silencieux, lampe, fermer, derniere, preset1, preset2, preset3, objets, kActions };
 constexpr int kWheelUp = 0x101, kWheelDown = 0x102;
 struct Default { const char* key; const char* value; };
 constexpr Default kDefaults[kActions] = {
-    {"Tenir", "Tab"}, {"Ouvrir", "Mouse1"}, {"Precedent", "Aucune"}, {"Suivant", "Aucune"}, {"Dissimuler", "B"},
-    {"Valider", "Espace"}, {"Silencieux", "R"}, {"Lampe", "Haut"}, {"Fermer", "Ctrl, Echap"},
-    {"DernierePiece", "F"}, {"Prereglage1", "1"}, {"Prereglage2", "2"}, {"Prereglage3", "3"}, {"Objets", "Mouse2"}};
-// La manette, [Manette]. Tenir, Ouvrir, Silencieux, Lampe et Fermer sont ceux du jeu : les changer ici ne les change pas dans le jeu.
-constexpr const char* kPad[kActions] = {"LB", "RT", "Aucune", "Aucune", "DpadDown", "A", "X", "DpadUp", "B", "DpadDown", "Y", "Aucune", "Aucune", "RB"};
+    {"OpenWheel", "Tab"}, {"OpenCustomize", "Mouse1"}, {"PreviousSlot", "None"}, {"NextSlot", "None"}, {"Conceal", "B"},
+    {"Confirm", "Space"}, {"Suppressor", "R"}, {"Flashlight", "Up"}, {"Close", "Ctrl, Esc"},
+    {"RestorePart", "F"}, {"Preset1", "1"}, {"Preset2", "2"}, {"Preset3", "3"}, {"Items", "Mouse2"}};
+// La manette, [Controller]. OpenWheel, OpenCustomize, Suppressor, Flashlight et Close sont ceux du jeu : les changer ici ne les change pas dans le jeu.
+constexpr const char* kPad[kActions] = {"LB", "RT", "None", "None", "DpadDown", "A", "X", "DpadUp", "B", "DpadDown", "Y", "None", "None", "RB"};
 struct Name { const char* name; int vk; const char* shown; };
 constexpr Name kNames[] = { // plusieurs noms pour une touche : le premier sert a l'affichage
     {"Mouse1", VK_LBUTTON, "Left click"}, {"Mouse2", VK_RBUTTON, "Right click"}, {"Mouse3", VK_MBUTTON, "Middle click"}, {"Mouse4", VK_XBUTTON1, "Mouse 4"},
@@ -28,32 +29,6 @@ constexpr Name kNames[] = { // plusieurs noms pour une touche : le premier sert 
     {"Bas", VK_DOWN, "Down"}, {"Down", VK_DOWN, ""}, {"Gauche", VK_LEFT, "Left"}, {"Left", VK_LEFT, ""}, {"Droite", VK_RIGHT, "Right"}, {"Right", VK_RIGHT, ""},
     {"Verrmaj", VK_CAPITAL, "Caps"}, {"CapsLock", VK_CAPITAL, ""}, {"Suppr", VK_DELETE, "Del"}, {"Delete", VK_DELETE, ""}, {"Inser", VK_INSERT, "Ins"}, {"Insert", VK_INSERT, ""}};
 
-// Les raccourcis homonymes (Lampe, DernierePiece...) restent dans leurs propres sections.
-struct OptionPath { const char *branch, *legacy, *key; };
-inline constexpr OptionPath kPaths[] = {
-    {"Options.Concealment", "Options", "Dissimulation"},
-    {"Options.Concealment.Restrictions", "Options", "UneSeuleArme"},
-    {"Options.Concealment.Restrictions", "Options", "VetementRequis"},
-    {"Options.Concealment.Restrictions", "Options", "ArmesCourtes"},
-    {"Options.Concealment.Indicators", "Options", "RaccourcisDissimulation"},
-    {"Options.Concealment.Indicators", "Options", "OeilBarre"},
-    {"Options.Concealment.Trunk", "Options", "RappelCoffre"},
-    {"Options.Concealment.Trunk", "Options", "RappelAnticipeCoffre"},
-    {"Options.Display.FramePacing", "Options", "LimiteRoue60"},
-    {"Options.Controls.Controller", "Manette", "Active"},
-};
-// 0 ou 1. La nouvelle branche prime, avec repli sur les anciens fichiers.
-inline bool option(const char* ini, const char* part, const char* name, bool usual) {
-    char t[24]{};
-    for (const auto& path : kPaths) if (!strcmp(path.key,name) && !strcmp(path.legacy,part)) {
-        GetPrivateProfileStringA(path.branch, name, "", t, sizeof t, ini);
-        break;
-    }
-    if (!*t) GetPrivateProfileStringA(part, name, "", t, sizeof t, ini);
-    char* end = t; const long v = strtol(t, &end, 10);
-    while (*end == ' ' || *end == '\t') ++end;
-    return end == t || (*end && *end != ';') || (v != 0 && v != 1) ? usual : v == 1;
-}
 inline int code(const char* s) {
     for (const Name& n : kNames) if (!_stricmp(n.name, s)) return n.vk;
     const char c = (char)toupper((unsigned char)s[0]);
@@ -67,6 +42,14 @@ inline std::string shown(int vk) {
     char t[8];
     if (vk >= VK_F1 && vk <= VK_F24) { snprintf(t, sizeof t, "F%d", vk - VK_F1 + 1); return t; }
     return std::string(1, (char)vk);
+}
+// Typed in the menu: every word must be a key or a button, or None or auto.
+inline bool known(const std::string& typed, bool pad) {
+    char copy[128]; snprintf(copy, sizeof copy, "%s", typed.c_str());
+    int words = 0;
+    for (char* p = strtok(copy, ", \t"); p; p = strtok(nullptr, ", \t"), ++words)
+        if (_stricmp(p, "None") && (pad ? !manette::code(p) : !code(p) && _stricmp(p, "auto"))) return false;
+    return words > 0;
 }
 struct Keys {
     std::vector<int> of[kActions];
@@ -85,7 +68,6 @@ struct Keys {
         }
         if (pad[action].empty() && !none && strcmp(text, kPad[action])) set_pad(action, kPad[action]);
     }
-    bool mouse = true;        // la souris choisit l'emplacement
     std::string refused;      // ce qui n'a pas ete compris, pour le journal
     void set(int action, const char* text, HKL layout) {
         of[action].clear();
@@ -106,16 +88,13 @@ struct Keys {
     void load(const char* ini, HKL layout) {
         refused.clear();
         for (int i = 0; i < kActions; ++i) {
-            char v[128];
-            GetPrivateProfileStringA("Touches", kDefaults[i].key, kDefaults[i].value, v, sizeof v, ini);
-            set(i, v, layout);
-            GetPrivateProfileStringA("Manette", kDefaults[i].key, kPad[i], v, sizeof v, ini);
-            set_pad(i, v);
+            const auto read = [&](const char* section, const char* usual) { // an action this mod does not offer keeps its usual key
+                const std::string v = settings::text(ini, section, kDefaults[i].key);
+                return v.empty() ? std::string(usual) : v;
+            };
+            set(i, read("Keyboard", kDefaults[i].value).c_str(), layout);
+            set_pad(i, read("Controller", kPad[i]).c_str());
         }
-        mouse = option(ini, "Touches", "Souris", true);
-        const auto cut = [&](int a) { of[a].clear(); pad[a].clear(); }; // une fonction coupee n'a plus de touche, donc plus rien a l'ecran
-        if (!option(ini, "Options", "Prereglages", true)) cut(preset1), cut(preset2), cut(preset3);
-        if (!option(ini, "Options", "DernierePiece", true)) cut(derniere);
     }
     std::string first(int action) const { return of[action].empty() ? "" : shown(of[action][0]); }
 };

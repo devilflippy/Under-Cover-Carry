@@ -10,27 +10,7 @@ mods/UnderCoverCarry/Languages/UnderCoverCarry.ja.txt
 操作方法
 ジャケット、コート、ジップパーカーを着用します。Tab または LB/L1 を押しながら購入済みの長物を選び、B または方向キーの下を押します。もう一度押すとキャンセル、ホイールのボタンを離すと確定します。同じ操作で取り出せます。斜線付きの目は隠した状態、赤い×は対象外です。セーブ、ロード、キャラクター変更、アンインストールの前に武器を取り出してください。
 言語
-UnderCoverCarry.ini で Langue = auto にするとゲームの言語に従います。固定するには Langue = ja を指定します。下の UTF-8 ファイルでは等号の右側だけを編集し、ゲームを再起動します。
+UnderCoverCarry.ini で Language = auto にするとゲームの言語に従います。固定するには Language = ja を指定します。下の UTF-8 ファイルでは等号の右側だけを編集し、ゲームを再起動します。
 アンインストール
 ゲームを終了し、設定を保存して、この MOD のファイルだけを削除します。共用フォルダーは残してください。
-Dissimulation|1|所有する長銃を隠す、または取り出す。
-UneSeuleArme|1|同時に隠せる武器を一つに制限する。
-VetementRequis|1|隠すときに上着を確認する。未認識の服は対象外。
-RaccourcisDissimulation|1|対象の枠の横に操作ボタンを表示する。
-OeilBarre|1|隠した武器に斜線付きの目を表示する。
-RappelCoffre|1|トランクの武器一覧の使用時に武器を戻す。
-RappelAnticipeCoffre|1|トランクを開けた段階で武器を戻す。他の車両でも作動する場合あり。0 では一覧を閉じた後に戻す。
-LimiteRoue60|0|約 60 Hz でホイールのちらつきを抑える。他のスクリプトが遅くなる場合あり。
-Active|1|この MOD でコントローラーを使用する。
-ArmesCourtes|1|短い武器のリストを使用します。0 でサイズとカテゴリーの制限が解除されます。
-1 でカテゴリーの全モデルを追加し、0 で基本リストを維持します。以前の INI には [Options.Concealment.Restrictions] に ArmesCourtes = 1 を追加し、UnderCoverCarry.default.ini から [Weapons.Categories] をコピーしてください。
 テスト中に盗んだ Kozlov Hind を車のトランクに入れると消失しました。購入品では未検証です。盗んだ Hind はトランクに入れないでください。
-Mitraillettes|サブマシンガン
-FusilsAPompe|ショットガン
-FusilsAssaut|アサルトライフル
-Fusils|ライフル
-FusilsPrecision|スナイパーライフル
-Mitrailleuses|マシンガン
-Lanceurs|ランチャー
-ArmesSpeciales|特殊武器
-Autres|その他
