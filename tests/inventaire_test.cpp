@@ -13,7 +13,7 @@ uint32_t main_=0;
 uint8_t* jeu; // image du jeu
 alignas(16) uint8_t entite[0x100],equipement[0x20],porteur[0x200],tenues[6][0x30];
 bool panne=false; int deplacements=0,ajouts=0,natifs=0;
-uint64_t horloge=1000;
+uint64_t horloge=1000,joueur=1;int sonInventaire=1;
 void poser(uint64_t ou,const void* v,size_t n){memcpy((void*)ou,v,n);}
 void retour(uint32_t rva,void* v){uint8_t c[12]={0x48,0xB8};memcpy(c+2,&v,8);c[10]=0xFF;c[11]=0xE0;memcpy(jeu+rva,c,12);}
 uint64_t rendEntite(const Ped*){if(panne)RaiseException(EXCEPTION_ACCESS_VIOLATION,0,0,nullptr);return (uint64_t)entite;}
@@ -43,8 +43,8 @@ uint64_t* appeler(){
  const auto* a=arguments;++natifs;resultat[0]=resultat[1]=0;
  const auto guid=[&](int i){Guid g;memcpy(&g,(void*)a[i],16);return g;};
  switch(natifEnCours){
- case kPlayerPed:resultat[0]=1;resultat[1]=2;break;
- case montage::kInventory:resultat[0]=1;break;
+ case kPlayerPed:resultat[0]=joueur;resultat[1]=joueur?2:0;break;
+ case montage::kInventory:resultat[0]=sonInventaire;break;
  case montage::kHeld:resultat[0]=main_;break;
  case montage::kTake:main_=(uint32_t)a[2]==montage::kBareHands?0:(uint32_t)a[2];ranger();break;
  case montage::kItem:
@@ -168,6 +168,18 @@ int main(int argc,char** argv){
  sortieCoffre=1;finirCoffre();assert(par(A)->place==5&&deplacements==2);
  sortieCoffre=1;finirCoffre();assert(!longues[4].cachee&&!longues[4].arme&&deplacements==2);intact();
  carte(4,duke);assert(touche(4));
+ // Partie rechargee : nouveau joueur, puis nouvel inventaire. Le mod les suit, et l'arme cachee de l'autre revient avec lui.
+ for(auto [j,inv]:{std::pair{5,1},std::pair{1,9},std::pair{5,9}}){
+  depart(5,4,0);touche(4);assert(transfert(longues[4])&&longues[4].cachee);
+  joueur=j;sonInventaire=inv;assert(!joueurValide());
+  suivreJoueur();assert(joueurValide()&&!longues[4].cachee&&!attente);
+  carte(4,0);carte(6,mediator);assert(touche(6)&&longues[6].id==B);
+  joueur=0;suivreJoueur();assert(p.a==(uint64_t)j);          // personne : rien ne change
+  joueur=1;sonInventaire=1;suivreJoueur();assert(joueurValide()&&longues[4].cachee&&longues[4].id==A);
+  sortieCoffre=1;finirCoffre();assert(par(A)->place>=4);intact();controles+=6;
+ }
+ depart(5,4,0);
+ joueur=7;suivreJoueur();assert(joueurValide()&&touche(4)&&touche(6));joueur=1;suivreJoueur();assert(joueurValide()&&touche(4));
  // Depot volontaire au coffre : respecte.
  assert(transfert(longues[4]));par(A)->reserve=true;sortieCoffre=1;finirCoffre();
  assert(!longues[4].cachee&&par(A)->place<0&&deplacements==3);controles+=6;

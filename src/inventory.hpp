@@ -322,6 +322,32 @@ void ecrirePhrase(const std::string& s){
  phrase.preparer(s);
  for(size_t i=0;i<phrase.lignes.size();++i)dessin::text(phrase.lignes[i].c_str(),0,phrase.y(i),phrase.ecrite,dessin::kWhite);
 }
+// Une sauvegarde rechargee ou un changement de personnage donne un autre joueur, ou un autre inventaire : le mod le suit. Ce que
+// l'autre avait cache est mis de cote et lui revient avec lui. N'est appele que roue du jeu a l'ecran, donc partie chargee.
+struct Garde { Ped p{}; int inventaire=0; Longue longues[8]{}; };
+Garde garde;
+void suivreJoueur(){
+ const auto m=me();
+ if(!(m.a|m.b)||native_true(0x7736AFC7CCE82124ULL,m,true))return;
+ const int inv=montage::inventory(m);
+ if(!inv||(m.a==p.a&&m.b==p.b&&inv==inventaire))return;
+ Garde avant;
+ avant.p=p;avant.inventaire=inventaire;
+ std::copy(std::begin(longues),std::end(longues),avant.longues);
+ const bool revient=garde.p.a==m.a&&garde.p.b==m.b&&garde.inventaire==inv;
+ for(int i=0;i<8;++i){
+  longues[i]=revient?garde.longues[i]:Longue{};
+  longues[i].adresse=longues[i].racine=0;
+ }
+ const bool aCacher=std::any_of(std::begin(avant.longues),std::end(avant.longues),[](const Longue& l){return l.cachee;});
+ if(aCacher)garde=avant;else if(revient)garde={};
+ p=m;inventaire=inv;
+ attente=nullptr;prochain_releve=0;
+ passageCoffre=rangementVoulu=false;sortieCoffre=0;cartesCoffre={};
+ for(auto& v:verdicts)v={};
+ tenueLue.lue=false;
+ startup("player or inventory changed, following the new one");
+}
 void afficherManuel(page::View& v,bool appui){
  static uint64_t finRefus=0;
  static int caseRefus=-1;
@@ -402,12 +428,9 @@ void afficherManuel(page::View& v,bool appui){
  }
 }
 void manuel(){
- for(int i=0;i<240;i++){p=me();if(p.a|p.b)break;g_wait(500);}
- if(!(p.a|p.b)){startup("player not found during initialization");return;}
+ for(p=me();!(p.a|p.b);p=me())g_wait(500); // le menu principal peut durer
  g_wait(34500);p=me();
- if(!(p.a|p.b)){startup("player unavailable after loading");return;}
- inventaire=montage::inventory(p);
- if(!joueurValide()){startup("player or inventory unavailable");return;}
+ inventaire=p.a|p.b?montage::inventory(p):0; // pas encore la : suivreJoueur le prendra a la premiere roue
  startup(controller.enabled ? "ready" : "ready (controller disabled)");
  CadenceRoue cadence;
  bool padHeld=false, seenHost=false, seenSony=false;
@@ -445,7 +468,10 @@ void manuel(){
   if(!tab&&!lb&&!ouv)continue;
   if(!premierPlan()||!joueurValide()){
    if(ouv)nettoyer();
-   ouv=false;attente=nullptr;prochain_releve=0;continue;
+   ouv=false;attente=nullptr;prochain_releve=0;
+   page::View roue;
+   if((tab||lb)&&premierPlan()&&normal(roue))suivreJoueur();
+   continue;
   }
   if(!tab&&!lb){
    nettoyer();ouv=false;prochain_releve=0;

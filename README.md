@@ -109,7 +109,7 @@ Ownership, clothing and the one-gun limit still apply according to their own rul
 - For added clothes, put the item's eight-digit inventory hash in [Clothing.Addons] in the INI, followed by an allowed garment type and cut. For example, **0x1234ABCD = jacket, regular** illustrates the syntax with a fictional ID. Ask the clothing author for the actual hash. Visual-only replacements without new IDs inherit the original classification.
 - Early trunk recall can trigger at another vehicle with an open trunk. Set EarlyRecall to 0 to wait until the actual inventory closes. Explicit deposits take priority. Verify the inventory before saving.
 - Machine guns, rifles, sniper rifles and scopes never pass the size limit. Neither do launchers, except the Hauners H-AT (not its Story Version), which is measured like any other gun. Put a gun under `[Weapons.Exceptions]` to always accept or refuse it.
-- Hidden state is session-local. Retrieve weapons before saving, changing character, reloading or removing the mod. Restart after a profile change if the original player or inventory handle is no longer valid.
+- Hidden state is session-local. Retrieve weapons before saving, changing character, reloading or removing the mod. After a save is loaded, the mod follows the new player the next time the wheel opens.
 - [Quick Mount Wheel](https://github.com/devilflippy/Quick-Mount-Wheel) can use the optional hidden-weapon identifier to show calculated stats. Its workshop rules remain separate.
 
 ## Editing and rebuilding
