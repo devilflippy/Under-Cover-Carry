@@ -304,16 +304,23 @@ bool premierPlan(){
  DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);return pid==GetCurrentProcessId();
 }
 rangement::Apparition apparition;
-// Une raison peut nommer plusieurs pieces : deux lignes si elle ne tient pas sur une.
-void ecrireRaison(const std::string& s){
- constexpr float taille_=.018f,large=.37f;
- size_t coupe=s.npos;
- if(dessin::width(s.c_str(),taille_)>large)
-  for(size_t i=s.find(' ');i!=s.npos;i=s.find(' ',i+1))
-   if(coupe==s.npos||std::llabs((long long)(2*i)-(long long)s.size())<std::llabs((long long)(2*coupe)-(long long)s.size()))coupe=i;
- if(coupe==s.npos){dessin::fit(s,0,.117f,taille_,large,dessin::kWhite);return;}
- dessin::fit(s.substr(0,coupe),0,.106f,taille_,large,dessin::kWhite);
- dessin::fit(s.substr(coupe+1),0,.128f,taille_,large,dessin::kWhite);
+// Les phrases tiennent dans le trou du bas de la roue, entre les deux cases voisines et au-dessus de celle du bas : jusqu'a quatre
+// lignes, puis plus petit. Ne se recalcule que si la phrase change : mesurer un texte n'est pas gratuit.
+struct Phrase {
+ static constexpr float taille=.018f,large=.240f,pas=.022f; static constexpr int rangs=4;
+ std::string texte; int police=-1; std::vector<std::string> lignes; float ecrite=taille;
+ void preparer(const std::string& s){
+  if(s==texte&&police==dessin::g_font)return;
+  texte=s;police=dessin::g_font;lignes=dessin::wrap(s,taille,large,rangs);
+  float plus=0;for(const auto& l:lignes)plus=std::max(plus,dessin::width(l.c_str(),taille));
+  ecrite=plus>large?taille*large/plus:taille; // la meme taille pour toutes les lignes
+ }
+ float y(size_t i)const{return (lignes.size()<2?.117f:lignes.size()<4?.106f:.099f)+pas*(float)i+(taille-ecrite)/2;}
+};
+void ecrirePhrase(const std::string& s){
+ static Phrase phrase;
+ phrase.preparer(s);
+ for(size_t i=0;i<phrase.lignes.size();++i)dessin::text(phrase.lignes[i].c_str(),0,phrase.y(i),phrase.ecrite,dessin::kWhite);
 }
 void afficherManuel(page::View& v,bool appui){
  static uint64_t finRefus=0;
@@ -375,14 +382,14 @@ void afficherManuel(page::View& v,bool appui){
   if(choisie<=0)continue;
   if(impossible){
    suivreTouche(l.place,"non : refusee par les reglages d'armes");
-   if(optionsRoue.limiteTaille)ecrireRaison(verdicts[l.place].raison);
-   else dessin::fit(raisonArme[l.refus==rangement::Refus::armeInconnue],0,.117f,.018f,.37f,dessin::kWhite);
+   if(optionsRoue.limiteTaille)ecrirePhrase(verdicts[l.place].raison);
+   else ecrirePhrase(raisonArme[l.refus==rangement::Refus::armeInconnue]);
    continue;
   }
   if(!l.cachee&&finRefus&&GetTickCount64()<finRefus){
    const char* message=refus==rangement::Refus::deja?"One weapon already hidden":
                         refus==rangement::Refus::tenue?"Jacket, coat or hoodie required":"Outfit not recognized";
-   dessin::fit(dessin::capitals(dessin::words.say(message)),0,.117f,.018f,.37f,dessin::kWhite);
+   ecrirePhrase(dessin::capitals(dessin::words.say(message)));
    continue;
   }
   if(attente&&attente!=&l)suivreTouche(l.place,"non : une autre arme attend la fermeture");
@@ -390,7 +397,7 @@ void afficherManuel(page::View& v,bool appui){
   if(optionsRoue.raccourcis&&(!attente||attente==&l))rangement::afficher({l.place,masque?rangement::Etat::reserve:rangement::Etat::portee,true,false,true,true},keys);
   if(l.cachee||attente==&l){
    const char* texte=attente==&l?(masque?"Hide on close":"Retrieve on close"):"Concealed";
-   dessin::fit(dessin::capitals(dessin::words.say(texte)),0,.117f,.018f,.37f,dessin::kWhite);
+   ecrirePhrase(dessin::capitals(dessin::words.say(texte)));
   }
  }
 }

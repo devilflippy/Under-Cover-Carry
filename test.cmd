@@ -13,6 +13,8 @@ cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DN
 build\verdict_test.exe || exit /b 1
 cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /DPUBLIE /Isrc tests\inventaire_test.cpp /Fo:build\inventaire_test.obj /Fe:build\inventaire_test.exe /link user32.lib || exit /b 1
 build\inventaire_test.exe || exit /b 1
+cl /nologo /utf-8 /std:c++20 /EHa /O2 /MT /W4 /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /DPUBLIE /Isrc tests\largeur_test.cpp /Fo:build\largeur_test.obj /Fe:build\largeur_test.exe /link user32.lib gdi32.lib || exit /b 1
+build\largeur_test.exe || exit /b 1
 cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /Isrc tests\settings_test.cpp /Fo:build\settings_test.obj /Fe:build\settings_test.exe /link user32.lib || exit /b 1
 build\settings_test.exe || exit /b 1
 cd build

@@ -1,6 +1,7 @@
 #pragma once
 #include <cmath>
 #include <initializer_list>
+#include <vector>
 #include "touches.hpp"
 #include "words.hpp"
 
@@ -65,6 +66,46 @@ inline std::string capitals(std::string s) { // é, à, ç... comprises
 inline void fit(const std::string& s, float x, float y, float size, float most, uint32_t c, bool edge = true) {
     const float w = width(s.c_str(), size), k = w > most ? most / w : 1;
     text(s.c_str(), x, y + size * (1 - k) / 2, size * k, c, 1, edge);
+}
+
+// Les endroits ou une ligne peut finir : apres une espace, ou entre deux caracteres chinois ou japonais (qui n'ont pas d'espaces).
+inline std::vector<size_t> breaks(const std::string& s) {
+    const auto code = [&](size_t i) { const auto b = [&](size_t k) { return k < s.size() ? (unsigned)(unsigned char)s[k] : 0u; }; return (b(i) & 0xF0) == 0xE0 ? (b(i) & 15) << 12 | (b(i + 1) & 63) << 6 | (b(i + 2) & 63) : b(i); };
+    const auto ideogram = [](unsigned c) { return c >= 0x3041 && c <= 0x9FFF; };
+    const auto tail = [](unsigned c) { // ne commence jamais une ligne : petits kana, signe de longue
+        for (const unsigned x : {0x3041u, 0x3043u, 0x3045u, 0x3047u, 0x3049u, 0x3063u, 0x3083u, 0x3085u, 0x3087u, 0x30A1u, 0x30A3u, 0x30A5u, 0x30A7u, 0x30A9u, 0x30C3u, 0x30E3u, 0x30E5u, 0x30E7u, 0x30FCu}) if (c == x) return true;
+        return false;
+    };
+    std::vector<size_t> out;
+    for (size_t i = 1; i < s.size(); ++i) {
+        if (((unsigned char)s[i] & 0xC0) == 0x80) continue;
+        if (s[i - 1] == ' ') { out.push_back(i); continue; }
+        size_t before = i - 1;
+        while (before && ((unsigned char)s[before] & 0xC0) == 0x80) --before;
+        const unsigned a = code(before), b = code(i);
+        if (ideogram(b) && !tail(b) && (ideogram(a) || a == 0x3001 || a == 0x3002 || a >= 0xFF00)) out.push_back(i);
+    }
+    return out;
+}
+// Un texte sur le moins de lignes possible, de longueurs proches ; au-dela de « rows », la plus longue depasse et fit la reduit.
+inline std::vector<std::string> wrap(const std::string& s, float size, float most, int rows) {
+    const float all = width(s.c_str(), size);
+    if (all <= most) return {s};
+    auto cuts = breaks(s);
+    cuts.push_back(s.size());
+    const auto piece = [&](size_t a, size_t b) { while (b > a && s[b - 1] == ' ') --b; return s.substr(a, b - a); };
+    const auto lay = [&](float room) { // remplit chaque ligne jusqu'a « room »
+        std::vector<std::string> out; size_t from = 0, last = 0;
+        for (const size_t c : cuts) {
+            if (last > from && width(piece(from, c).c_str(), size) > room) out.push_back(piece(from, last)), from = last;
+            last = c;
+        }
+        out.push_back(piece(from, s.size()));
+        return out;
+    };
+    const int n = std::min(rows, std::max(2, (int)lay(most).size()));
+    for (float room = all / n; room < all; room += most * .02f) if (auto out = lay(room); (int)out.size() <= n) return out;
+    return {s};
 }
 
 inline bool g_playstation = false;
