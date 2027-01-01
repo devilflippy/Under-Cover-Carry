@@ -53,6 +53,7 @@ Sights = Mires
 Carry handle = Poignée de transport
 Barrel %s = Canon %s
 Stock %s = Crosse %s
+Stock %s, even collapsed = Crosse %s, même rentrée
 Magazine %s = Chargeur %s
 Sights %s = Mires %s
 Carry handle %s = Poignée de transport %s

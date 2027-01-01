@@ -40,6 +40,7 @@ int main(){
  for(const Cas& c:std::initializer_list<Cas>{
   {"Vatra Light",vatra,{0x63D01389},65,45.7,10},{"DW-9 Heavy",dw9,{0x61691D5A},55.8,40,13},{"DW-9 Light",dw9,{0x7DE6435A},60.6,40,13},
   {"VF5C Light",vf5c,{0xBB150CD0},57.6,32,13},{"VF5 Light",vf5,{0xBB150CD0},70.2,44.7,10},
+  {"VF5 Standard",vf5,{},68.7,53.7,5},{"VF5C Standard",vf5c,{0xB1907884},56.2,41.2,13},{"Midlife Crisis",vf5,{0xE0FB4976},68.7,53.7,5},
   {"Duke 7 pouces",duke,{0x0D9EE64F,0x58E0FEDB,0x9BA8A4F5},57.5,53.4,5},{"Duke 7 pouces sans crosse",duke,{0x0D9EE64F,0x58E0FEDB,0x9BA8A4F5,0x5242F7D1},52.1,52.1,5},
   {"KZ-59 10 pouces Light",kz,{0x0671660D,0x327F35E0},74.4,51.4,8},{"KZ-59 12 pouces Light",kz,{0x993F8BAB,0x327F35E0},79.4,56.4,5},
   {"KVGA-12 court",kvga,{0x7F5C15BE},80,54.6,5},{"FRA court Light",fra,{0xCE2CC1FE,0x7B031D14},87.2,61.2,2},

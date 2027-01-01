@@ -169,7 +169,12 @@ int main(){
   // Une ou l'autre : VF5C, bouche longue sans nom et crosse d'origine, sous une veste longue.
   porter(taille::ouvertLong);
   x=monter(vf5c,{{0xB77890EE,0x935A2D71},{0x8BC7F872,0xB1907884}});
-  dire(vf5c,x,taille::rouge,"Too long: Muzzle device or Stock Standard, change just one");
+  dire(vf5c,x,taille::rouge,"Too long: Muzzle device or Stock Standard, even collapsed, change just one");
+  // VF5 d'origine : 53,7 cm crosse rentree, 68,7 ouverte. Une veste ouverte longue la cache, une moyenne non.
+  dire(rangement::vf5,{},taille::vert,"");
+  porter(taille::ouvertMoyen);dire(rangement::vf5,{},taille::rouge,"Too long: Stock Standard, even collapsed");
+  optionsRoue.mesure.crosseRentree=false;porter(taille::ouvertLong);dire(rangement::vf5,{},taille::rouge,"Too long: Stock Standard");
+  optionsRoue.mesure.crosseRentree=true;
   optionsRoue.mesure.vestesCourtes=false;porter(taille::ouvertCourt);dire(vf5c,{},taille::croix,"This jacket is too short");optionsRoue.mesure.vestesCourtes=true;
   dire(0xE685E32F,{},taille::croix,"This weapon type cannot be hidden");
   dire(0x5DDF8E20,{},taille::croix,"This weapon type cannot be hidden"); // H-AT de l'histoire

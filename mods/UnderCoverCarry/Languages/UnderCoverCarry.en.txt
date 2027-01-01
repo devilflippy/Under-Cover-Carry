@@ -53,6 +53,7 @@ Sights = Sights
 Carry handle = Carry handle
 Barrel %s = Barrel %s
 Stock %s = Stock %s
+Stock %s, even collapsed = Stock %s, even collapsed
 Magazine %s = Magazine %s
 Sights %s = Sights %s
 Carry handle %s = Carry handle %s

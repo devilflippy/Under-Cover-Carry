@@ -292,7 +292,7 @@ Vom-Feuer-VF5;9B877501;FF43F038;lunette;7DCDE75B;Stiff Tip Red Dot;0;0;0;0;0;0;i
 Vom-Feuer-VF5;9B877501;FF43F038;lunette;4B37022E;;0;0;0;5.4;0;0;
 Vom-Feuer-VF5;9B877501;FF43F038;lunette;B3024837;;0;0;0;4.5;0;0;
 Vom-Feuer-VF5;9B877501;FF43F038;lunette;C94CF542;;0;0;0;2.1;0;0;
-Vom-Feuer-VF5;9B877501;019D465D;crosse;B1907884;Standard;0;0;0;0;0;1;
+Vom-Feuer-VF5;9B877501;019D465D;crosse;B1907884;Standard;0;15.0;0;0;0;1;estime
 Vom-Feuer-VF5;9B877501;019D465D;crosse;A093831E;Heavy;0;17.5;17.5;0;0;0;corrige
 Vom-Feuer-VF5;9B877501;019D465D;crosse;BB150CD0;Light;0;16.5;-9.1;0;0;0;corrige
 Vom-Feuer-VF5;9B877501;019D465D;crosse;ACA8E4DF;;0;-9.1;-9.1;0;0;0;
@@ -320,7 +320,7 @@ Vom-Feuer-VF5C;EDDA1BF8;FF43F038;lunette;C94CF542;;0;0;0;2.1;0;0;
 Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;DEEA4961;Removed;0;0;0;0;0;1;
 Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;A093831E;Heavy;0;26.5;26.5;0;0;0;corrige
 Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;BB150CD0;Light;0;25.5;0;0;0;0;corrige
-Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;B1907884;Standard;0;9.1;9.1;0;0;0;
+Vom-Feuer-VF5C;EDDA1BF8;8BC7F872;crosse;B1907884;Standard;0;24.1;9.1;0;0;0;estime
 Kozlov-Hind;01B42DD9;20CBEDC5;corps;;;43.2;;;26.4;1;
 Kozlov-Hind;01B42DD9;A06E8236;chargeur;D34CB9CA;30-Round Metal;0;0;0;0;0;1;
 Kozlov-Hind;01B42DD9;A06E8236;chargeur;7F9C1EE8;10-Round Metal;0;0;0;0;-6.5;0;

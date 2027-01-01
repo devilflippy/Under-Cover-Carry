@@ -99,6 +99,8 @@ std::string nomPiece(const taille::Montage::Place& place){
  else if(place.ou->genre==Genre::crosse&&nom=="Light")dit=dessin::words.say("Light (stock)"); // « Light » est deja la lampe
  else dit=dessin::words.say(nom);
  if(place.ou->genre==Genre::mire&&nom!="Standard"&&nom!="Tactical")return dit; // « Folding » se dit deja « mires rabattables »
+ // Une crosse deja comptee rentree et encore trop longue : le dire, sinon on la croit comptee ouverte.
+ if(place.ou->genre==Genre::crosse&&optionsRoue.mesure.crosseRentree&&place.piece.rentre<place.piece.arriere)return placer("Stock %s, even collapsed",dit);
  return avec[g]?placer(avec[g],dit):dit;
 }
 std::string raisonTaille(const Jugement& j){

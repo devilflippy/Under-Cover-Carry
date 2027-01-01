@@ -296,7 +296,7 @@ inline constexpr Piece pieces[] = {
     {0x4B37022Eu, 0, 0, 0, 54, rien, false, ""},
     {0xB3024837u, 0, 0, 0, 45, rien, false, ""},
     {0xC94CF542u, 0, 0, 0, 21, rien, false, ""},
-    {0xB1907884u, 0, 0, 0, rien, rien, false, "Standard"},
+    {0xB1907884u, 0, 150, 0, rien, rien, false, "Standard"},
     {0xA093831Eu, 0, 175, 175, rien, rien, false, "Heavy"},
     {0xBB150CD0u, 0, 165, -91, rien, rien, false, "Light"},
     {0xACA8E4DFu, 0, -91, -91, rien, rien, false, ""},
@@ -324,7 +324,7 @@ inline constexpr Piece pieces[] = {
     {0xDEEA4961u, 0, 0, 0, rien, rien, false, "Removed"},
     {0xA093831Eu, 0, 265, 265, rien, rien, false, "Heavy"},
     {0xBB150CD0u, 0, 255, 0, rien, rien, false, "Light"},
-    {0xB1907884u, 0, 91, 91, rien, rien, false, "Standard"},
+    {0xB1907884u, 0, 241, 91, rien, rien, false, "Standard"},
     // Kozlov-Hind
     {0xD34CB9CAu, 0, 0, 0, rien, 0, false, "30-Round Metal"},
     {0x7F9C1EE8u, 0, 0, 0, rien, -65, false, "10-Round Metal"},
