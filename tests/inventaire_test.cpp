@@ -163,11 +163,6 @@ int main(int argc,char** argv){
    intact();controles+=12;
   }
  }
- // Coffre : reprise automatique de l'exemplaire exact dans la sixieme place, puis carte rendue au jeu.
- depart(5,4,0);touche(4);assert(transfert(longues[4]));
- sortieCoffre=1;finirCoffre();assert(par(A)->place==5&&deplacements==2);
- sortieCoffre=1;finirCoffre();assert(!longues[4].cachee&&!longues[4].arme&&deplacements==2);intact();
- carte(4,duke);assert(touche(4));
  // Partie rechargee : nouveau joueur, puis nouvel inventaire. Le mod les suit, et l'arme cachee de l'autre revient avec lui.
  for(auto [j,inv]:{std::pair{5,1},std::pair{1,9},std::pair{5,9}}){
   depart(5,4,0);touche(4);assert(transfert(longues[4])&&longues[4].cachee);
@@ -180,6 +175,11 @@ int main(int argc,char** argv){
  }
  depart(5,4,0);
  joueur=7;suivreJoueur();assert(joueurValide()&&touche(4)&&touche(6));joueur=1;suivreJoueur();assert(joueurValide()&&touche(4));
+ // Coffre : reprise automatique de l'exemplaire exact dans la sixieme place, puis carte rendue au jeu.
+ depart(5,4,0);touche(4);assert(transfert(longues[4]));
+ sortieCoffre=1;finirCoffre();assert(par(A)->place==5&&deplacements==2);
+ sortieCoffre=1;finirCoffre();assert(!longues[4].cachee&&!longues[4].arme&&deplacements==2);intact();
+ carte(4,duke);assert(touche(4));
  // Depot volontaire au coffre : respecte.
  assert(transfert(longues[4]));par(A)->reserve=true;sortieCoffre=1;finirCoffre();
  assert(!longues[4].cachee&&par(A)->place<0&&deplacements==3);controles+=6;
