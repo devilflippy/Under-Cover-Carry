@@ -52,8 +52,12 @@ header = """#pragma once
 namespace rangement {
 inline constexpr uint32_t vetements[] = {
 """
+# Every top of the game, accepted or not: anything else worn on the torso comes from a mod (AddedClothes).
+tops = sorted(code for code, (category, *_) in items.items() if category < 10 or category == 29)
+tops = 'inline constexpr uint32_t hautsDuJeu[] = {\n' + ''.join(
+    '    ' + ' '.join(f'0x{h:08X}u,' for h in tops[i:i + 10]) + '\n' for i in range(0, len(tops), 10)) + '};\n'
 rows = ''.join(f'    0x{h:08X}u, // {label}\n' for h, label, _ in sorted(accepted))
-(here.parent / 'src/catalogue_tenues.hpp').write_text(header + rows + '};\n}\n', encoding='utf-8', newline='\n')
+(here.parent / 'src/catalogue_tenues.hpp').write_text(header + rows + '};\n' + tops + '}\n', encoding='utf-8', newline='\n')
 for title, group in (('accepted', accepted), ('rejected', refused)):
     print(len(group), title, {p: sum(x[2] == p for x in group) for p in 'JL'}, len({x[1:] for x in group}), 'models')
 print(len(unknown), 'models without a verdict, rejected:')

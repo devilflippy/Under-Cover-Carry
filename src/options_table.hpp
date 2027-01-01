@@ -6,6 +6,7 @@ inline constexpr Entry kEntries[] = {
     {"General", "Language", "auto", "Langue/Langue"},
     {"Rules", "OneGunOnly", "1", "Options.Concealment.Restrictions/UneSeuleArme|Options/UneSeuleArme"},
     {"Rules", "OuterwearRequired", "1", "Options.Concealment.Restrictions/VetementRequis|Options/VetementRequis"},
+    {"Rules", "AddedClothes", "jackets", ""},
     {"Rules", "GunLimit", "size", ""}, // see inherited()
     {"SizeLimit", "SameSizesForBoth", "1", "Options.Concealment.Size/Equite"},
     {"SizeLimit", "ShortJackets", "1", "Options.Concealment.Size/VestesCourtes"},

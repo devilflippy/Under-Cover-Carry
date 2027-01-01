@@ -65,10 +65,25 @@ inline taille::Coupe coupeDeclaree(std::string_view description){
  const bool longue=trim(description.substr(sep+1))=="long",sweat=trim(description.substr(0,sep))=="hoodie";
  return sweat?longue?taille::fermeLong:taille::fermeMoyen:longue?taille::ouvertLong:taille::ouvertMoyen;
 }
+// Le vetement d'un mod (Leonida Outfitters, par exemple) que personne n'a declare : sa categorie dans le jeu suffit.
+// Hauts a capuche et gilets : seulement si tout est accepte, rien ne dit s'ils s'ouvrent jusqu'en bas.
+enum class Ajoutes : uint8_t { declares, vestes, tous }; // [Rules] AddedClothes
+constexpr taille::Coupe coupeCategorie(uint32_t categorie,Ajoutes regle){
+ if(regle==Ajoutes::declares)return taille::aucune;
+ switch(categorie){ // chaque fois : normale, alt, proxy
+  case 0xB82D0DBAu:case 0xAD664D61u:case 0x53D302D9u:return taille::ouvertMoyen; // jackets
+  case 0xE06D30CEu:case 0xECE2D351u:case 0x9DEBFCC2u:return taille::ouvertLong;  // coats
+  case 0x70D4BE6Au:case 0x0818A780u:case 0x7C3C43E7u:return regle==Ajoutes::tous?taille::fermeMoyen:taille::aucune;  // hoodies
+  case 0xAC641C9Au:case 0x69BE105Fu:case 0x58FED40Cu:return regle==Ajoutes::tous?taille::ouvertMoyen:taille::aucune; // gilets
+ }
+ return taille::aucune;
+}
 static_assert(std::size(vetements)==std::size(taille::coupes));
 struct Catalogue {
  // Une declaration explicite de remplacement peut aussi exclure un original.
  std::vector<std::pair<uint32_t,taille::Coupe>> ajouts;
+ std::vector<std::pair<uint32_t,taille::Coupe>> devines; // vetements de mods deja vus portes, refus compris
+ Ajoutes regle=Ajoutes::declares;
  bool tronque=false;
  void ajouter(std::string_view ligne){
   std::string valeur;
@@ -76,15 +91,29 @@ struct Catalogue {
  }
  void trier(){std::sort(ajouts.begin(),ajouts.end());} // doublon contradictoire : refuse avant accepte
  void charger(const char* ini){
-  ajouts.clear();
+  ajouts.clear();devines.clear();
   tronque=!lireSection(ini,"Clothing.Addons",[&](const char* s){ajouter(s);});
   trier();
+ }
+ const std::pair<uint32_t,taille::Coupe>* declare(uint32_t hash)const{
+  const auto it=std::lower_bound(ajouts.begin(),ajouts.end(),std::pair{hash,taille::aucune});
+  return it!=ajouts.end()&&it->first==hash?&*it:nullptr;
+ }
+ const std::pair<uint32_t,taille::Coupe>* devine(uint32_t hash)const{
+  const auto it=std::find_if(devines.begin(),devines.end(),[hash](const auto& d){return d.first==hash;});
+  return it!=devines.end()?&*it:nullptr;
+ }
+ // Un vetement porte. lire : sa categorie, demandee au jeu une seule fois, et jamais pour un vetement du jeu ou declare.
+ template<class Lire> void decouvrir(uint32_t hash,Lire lire){
+  if(tronque||regle==Ajoutes::declares||!hash||declare(hash)||devine(hash)||
+     std::binary_search(std::begin(hautsDuJeu),std::end(hautsDuJeu),hash))return;
+  devines.emplace_back(hash,coupeCategorie(lire(hash),regle));
  }
  // aucune : vetement refuse.
  taille::Coupe coupe(uint32_t hash,bool lucia=false)const{
   if(tronque)return taille::aucune;
-  const auto it=std::lower_bound(ajouts.begin(),ajouts.end(),std::pair{hash,taille::aucune});
-  if(it!=ajouts.end()&&it->first==hash)return it->second;
+  if(const auto* d=declare(hash))return d->second;
+  if(const auto* d=devine(hash))return d->second;
   const auto v=std::lower_bound(std::begin(vetements),std::end(vetements),hash);
   return v!=std::end(vetements)&&*v==hash?taille::coupe(int(v-std::begin(vetements)),lucia):taille::aucune;
  }

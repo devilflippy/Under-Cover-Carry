@@ -17,6 +17,12 @@ uint32_t corpsActif(){
   default:return 0;
  }
 }
+// La categorie d'une piece de tenue, 0 si le jeu n'en donne pas. Meme appel que Kerosene, src/tattoos.cpp (MIT).
+uint32_t categorieVetement(uint32_t item){
+ const auto c=(uint32_t)invoke_native(0xDD880D8F2B9452E2ULL,item);
+ say("TENUE ajoutee %08X categorie %08X",item,c);
+ return c;
+}
 rangement::Tenue tenueActuelle(Record* candidat=nullptr, Record* debardeur=nullptr){
  using rangement::Tenue;
  if(!joueurValide()||gardeRobe.tronque)return Tenue::inconnue;
@@ -32,10 +38,11 @@ rangement::Tenue tenueActuelle(Record* candidat=nullptr, Record* debardeur=nullp
   rangement::Lecture etat;
   uint32_t portes[32]{};unsigned nombre=0;
   Record choix,haut;
-  if(armoire.kids()>8192)return Tenue::inconnue;
+  if(armoire.kids()>65536)return Tenue::inconnue; // Leonida Outfitters ajoute plus de 24 000 pieces
   for(uint32_t n=0;n<armoire.kids();++n){
    Record objet;
    if(!montage::child(inventaire,armoire.guid(),n,objet))continue;
+   if(objet.fitted())gardeRobe.decouvrir(objet.item(),categorieVetement);
    etat.noter(gardeRobe,objet.item(),objet.fitted());
    if(objet.fitted()&&nombre<32)portes[nombre++]=objet.item();
    if(candidat&&!objet.fitted()&&gardeRobe.accepte(objet.item()))choix=objet;

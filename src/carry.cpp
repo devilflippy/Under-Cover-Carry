@@ -144,6 +144,7 @@ bool wheelPaces(){
 #include "inventory.hpp"
 bool enMarche=false; // le script a lu ses options
 void chargerCommandes(){ // les listes ajoutees a la main, la manette et les touches
+ gardeRobe.regle=rangement::Ajoutes(optionsRoue.vetementsAjoutes);
  if(optionsRoue.vetement)gardeRobe.charger(ini);
  if(optionsRoue.armesCourtes||optionsRoue.limiteTaille)armesAjoutees.charger(ini);
  if(optionsRoue.limiteTaille)exceptions.charger(ini);

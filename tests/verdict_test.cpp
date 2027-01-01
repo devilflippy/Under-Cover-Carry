@@ -21,7 +21,8 @@ Longue longues[8]{};
 int inventaire=1,appels=0;
 alignas(16) Ped p{1,2};
 qmw::Options optionsRoue{};
-bool joueurValide(){return false;} // la tenue reste illisible ici : seule l'arme est jugee, la taille recoit sa tenue a la main
+bool joueurPresent=false;
+bool joueurValide(){return joueurPresent;} // la tenue reste illisible ici : seule l'arme est jugee, la taille recoit sa tenue a la main
 bool native(uint64_t id,const uint64_t* args,int n,uint64_t out[2]){return montage::g_call(id,args,n,out);}
 void say(const char*,...){}
 #include "lecture_garde_robe.hpp"
@@ -46,6 +47,50 @@ bool jeu(uint64_t id,const uint64_t* a,int,uint64_t* out){
  return true;
 }
 Record arme(uint32_t item){armeSimulee=item;Record r;ecrire(r,item,0,true,(uint32_t)pieces.size());return r;}
+// Une garde-robe simulee : le corps de Jason, des pieces rangees, puis ce qui est porte.
+int categoriesLues=0,piecesRangees=0;
+std::vector<uint32_t> portes;
+uint32_t categorieSimulee=0;
+bool garderobe(uint64_t id,const uint64_t* a,int,uint64_t* out){
+ out[0]=0;
+ if(id==0x6DEF2C9A2589560CULL)out[0]=0xB7431D4F0C0A634FULL;
+ else if(id==0xE7A37576779202C1ULL){((uint64_t*)a[4])[0]=9;out[0]=1;}
+ else if(id==montage::kItem){ecrire(*(Record*)a[2],0x350BCC77,0,true,uint32_t(1+piecesRangees+portes.size()));out[0]=1;}
+ else if(id==montage::kChild){
+  const auto n=(size_t)a[2],debut=size_t(1+piecesRangees);auto& r=*(Record*)a[3];
+  if(!n)ecrire(r,rangement::corpsJason,0,false,0);
+  else if(n<debut)ecrire(r,0x70000000u+(uint32_t)n,0,false,0);
+  else ecrire(r,portes[n-debut],0,true,0);
+  out[0]=1;
+ }else if(id==0xDD880D8F2B9452E2ULL){++categoriesLues;out[0]=categorieSimulee;}
+ else assert(false);
+ return true;
+}
+void vetementsAjoutes(){
+ using rangement::Ajoutes;
+ using rangement::Tenue;
+ const auto avant=montage::g_call;
+ montage::g_call=garderobe;joueurPresent=true;
+ constexpr uint32_t veste=0x2234ABC0,refusee=0x2468B0C7; // un vetement de mod ; 777 Hoodie, refuse au tri
+ struct Cas { uint32_t categorie; Ajoutes regle; taille::Coupe coupe; };
+ for(const auto& c:{Cas{0xB82D0DBA,Ajoutes::vestes,taille::ouvertMoyen},Cas{0xE06D30CE,Ajoutes::vestes,taille::ouvertLong},
+                    Cas{0x70D4BE6A,Ajoutes::vestes,taille::aucune},Cas{0x70D4BE6A,Ajoutes::tous,taille::fermeMoyen},
+                    Cas{0xAC641C9A,Ajoutes::tous,taille::ouvertMoyen},Cas{0x1B3E549C,Ajoutes::tous,taille::aucune},
+                    Cas{0,Ajoutes::tous,taille::aucune},Cas{0xB82D0DBA,Ajoutes::declares,taille::aucune}}){
+  gardeRobe={};gardeRobe.regle=c.regle;categorieSimulee=c.categorie;portes={veste};categoriesLues=0;
+  for(int i=0;i<2;++i)assert(tenueActuelle()==(c.coupe?Tenue::valide:Tenue::inadequate)); // la seconde fois sans rien demander
+  assert(categoriesLues==(c.regle!=Ajoutes::declares)&&gardeRobe.coupe(veste)==c.coupe);
+ }
+ // Un vetement du jeu refuse au tri le reste, et la liste du joueur passe avant la categorie.
+ gardeRobe={};gardeRobe.regle=Ajoutes::tous;categorieSimulee=0xB82D0DBA;categoriesLues=0;portes={refusee};
+ assert(tenueActuelle()==Tenue::inadequate&&!categoriesLues);
+ gardeRobe.ajouter("0x2234ABC0 = none");gardeRobe.trier();portes={veste};
+ assert(tenueActuelle()==Tenue::inadequate&&!categoriesLues);
+ // Une garde-robe remplie par Leonida Outfitters.
+ gardeRobe={};gardeRobe.regle=Ajoutes::vestes;piecesRangees=25000;
+ assert(tenueActuelle()==Tenue::valide&&categoriesLues==1&&vetementPorte==veste);
+ gardeRobe={};piecesRangees=0;montage::g_call=avant;joueurPresent=false;
+}
 template<class F> int compter(F f){appels=0;f();return appels;}
 }
 int main(){
@@ -89,6 +134,8 @@ int main(){
   assert(compter([&]{assert(verdictArme(2,r)==attendu);})==cout);
   assert(!compter([&]{assert(verdictArme(2,r)==attendu);}));
  }
+ vetementsAjoutes();
+ assert(qmw::Options::depuisIni("mods\\UnderCoverCarry\\UnderCoverCarry.default.ini").vetementsAjoutes==1);
  // Option coupee : limite ne regarde que les regles de la 1.0.2.
  optionsRoue.armesCourtes=false;
  l={};l.arme=0x298D4E30;l.refus=Refus::arme;

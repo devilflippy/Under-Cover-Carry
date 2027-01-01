@@ -11,6 +11,7 @@ inline constexpr Row kRows[] = {
     {Kind::head, "", "", "Rules", ""},
     {Kind::onoff, "Rules", "OneGunOnly", "One hidden gun at a time", "Off: you can hide both long guns."},
     {Kind::onoff, "Rules", "OuterwearRequired", "Suitable clothing required", "You need a jacket, a coat or a zip-up hoodie to hide a gun. You can always take it back."},
+    {Kind::list, "Rules", "AddedClothes", "Clothes added by mods", "Which ones can hide a gun. Listed: only those in the settings file.", "jackets=Jackets and coats|all=Also hoodies and gilets|listed=Listed"},
     {Kind::list, "Rules", "GunLimit", "Gun limit", "Size: the gun must fit under what you wear. List: short guns only. None: any long gun.", "size=Size|list=List|none=None"},
     {Kind::page, "", "", "Size limit", "Margins, jackets and stocks.", "Rules/GunLimit=size"},
     {Kind::onoff, "SizeLimit", "SameSizesForBoth", "Same sizes for Jason and Lucia", "Off: each has their own sizes."},

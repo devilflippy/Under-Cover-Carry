@@ -10,6 +10,7 @@ struct Options {
     bool uneSeule, vetement, armesCourtes;
     Categories categories{};
     bool limiteTaille = false;
+    uint8_t vetementsAjoutes = 1; // rangement::Ajoutes : 0 declares, 1 vestes et manteaux, 2 tous
     taille::Reglages mesure{};
     template<class Lire> static Options charger(Lire lire, bool liste) {
         const bool active = lire("General","Concealment");
@@ -28,6 +29,8 @@ struct Options {
         Options result = charger(lire,liste);
         if(result.armesCourtes)result.categories=Categories::charger(ini);
         result.limiteTaille=result.dissimulation&&!liste&&_stricmp(limite.c_str(),"none");
+        const std::string ajoutes=settings::text(ini,"Rules","AddedClothes");
+        result.vetementsAjoutes=!_stricmp(ajoutes.c_str(),"listed")?0:!_stricmp(ajoutes.c_str(),"all")?2:1;
         auto& m=result.mesure;
         m.equite=lire("SizeLimit","SameSizesForBoth");
         m.vestesCourtes=lire("SizeLimit","ShortJackets");
