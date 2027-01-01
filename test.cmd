@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 if not exist build mkdir build
 cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /DPUBLIE /Isrc tests\test.cpp /Fo:build\tests.obj /Fe:build\tests.exe /link user32.lib || exit /b 1
-cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /DNOMINMAX /Isrc tests\controller_test.cpp /Fo:build\controller_test.obj /Fe:build\controller_test.exe /link user32.lib || exit /b 1
+cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DNOMINMAX /Isrc tests\controller_test.cpp /Fo:build\controller_test.obj /Fe:build\controller_test.exe /link user32.lib || exit /b 1
 build\controller_test.exe || exit /b 1
 cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /DNOMINMAX /Isrc tests\modfiles_test.cpp /Fo:build\modfiles_test.obj /Fe:build\modfiles_test.exe /link user32.lib || exit /b 1
 build\modfiles_test.exe || exit /b 1
