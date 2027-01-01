@@ -14,6 +14,8 @@ Récupère les armes dissimulées avant de sauvegarder et de quitter le jeu. Jeu
 
 Au premier lancement, le mod crée `plugins/UnderCoverCarry/UnderCoverCarry.ini` depuis l’ancien fichier s’il existe encore ou depuis `UnderCoverCarry.default.ini`. Un fichier personnel déjà présent dans le nouveau dossier est prioritaire. S’il vient d’une ancienne version, ses réglages passent aux nouveaux noms anglais et l’ancien fichier reste à côté, sous le nom `UnderCoverCarry.before-1.2.0.ini`. Modifie le fichier personnel, le modèle est remplacé lors des mises à jour. Si nécessaire, restaure tes fichiers personnels dans `plugins/UnderCoverCarry/` avec le jeu fermé. Le mod ne supprime aucun ancien fichier.
 
+Avec Kerosene, installe aussi Under-Cover-Carry-1.2.0-6Mods-Kerosene.zip. Ce petit fichier va dans `mods`, à côté de Kerosene.asi, et affiche les réglages du mod dans le menu Addons de Kerosene.
+
 Pour les commandes, consulte docs/fr.pdf dans le ZIP.
 
 ## English
@@ -29,5 +31,7 @@ Retrieve concealed weapons before saving and exiting. Close the game and back up
 3. Verify that all 15 files target VISE plugins with subfolders intact. Keep UnderCoverCarry.asi in plugins and the Languages folder under UnderCoverCarry. Do not replace the loader.
 
 On first launch the mod creates `plugins/UnderCoverCarry/UnderCoverCarry.ini` from a remaining legacy INI or from `UnderCoverCarry.default.ini`. An existing personal INI in the new location always wins. If it comes from an older version, its settings move to the new English names and the old file stays beside it as `UnderCoverCarry.before-1.2.0.ini`. Edit the personal file. Updates replace the template. If needed, restore your personal files to `plugins/UnderCoverCarry/` while the game is closed. The mod never deletes legacy files.
+
+With Kerosene, also install Under-Cover-Carry-1.2.0-6Mods-Kerosene.zip. This small file goes to `mods`, next to Kerosene.asi, and shows the settings of the mod in the Addons menu of Kerosene.
 
 See docs/en.pdf inside the ZIP for controls.

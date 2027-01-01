@@ -30,6 +30,8 @@ Conceal an owned long gun from the weapon wheel and retrieve it from the same sl
 
 With [Kerosene](https://github.com/ACDevkit/Kerosene) loaded from the same folder as the mod, its menu shows a **Under Cover Carry** page under **Addons** with the same settings, in the mod's language. Kerosene is optional. Without it, edit the INI file. Both change the same file.
 
+**With 6Mods**, Kerosene goes to `mods/` and this mod to `plugins/`, so Kerosene cannot see it. Also install [Under-Cover-Carry-1.2.0-6Mods-Kerosene.zip](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.2.0/Under-Cover-Carry-1.2.0-6Mods-Kerosene.zip), a small link file for Kerosene's folder. You do not need it with the manual ZIP.
+
 ### Updating from 1.1.0 or older
 
 Settings names are now in English. On first launch the mod rewrites your settings file with the new names and keeps your values. Your old file stays beside it as `UnderCoverCarry.before-1.2.0.ini`. The size limit then replaces the short list, unless you had turned on a weapon category: in that case you keep your list. If you had turned the list off, any long gun stays allowed.
