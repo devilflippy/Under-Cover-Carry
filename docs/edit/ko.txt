@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|사용 가능한 칸 옆에 단축키를 표시합니�
 OeilBarre|1|숨긴 무기에 빗금 친 눈을 표시합니다.
 RappelCoffre|1|트렁크 무기 목록을 이용할 때 무기를 복원합니다.
 RappelAnticipeCoffre|1|트렁크를 열면 미리 복원합니다. 다른 차량에서도 작동할 수 있습니다. 0이면 목록을 닫을 때까지 기다립니다.
-AntiClignotement|1|약 60 Hz로 깜박임을 줄입니다. 다른 스크립트가 느려질 수 있습니다.
+LimiteRoue60|0|약 60 Hz로 깜박임을 줄입니다. 다른 스크립트가 느려질 수 있습니다.
 Active|1|이 모드에서 컨트롤러를 사용합니다.
 ArmesCourtes|1|짧은 무기 목록을 사용합니다. 0이면 크기 및 분류 제한이 해제됩니다.
 1은 해당 분류의 모든 모델을 추가하고 0은 기본 목록을 유지합니다. 기존 INI의 [Options.Concealment.Restrictions]에 ArmesCourtes = 1을 추가하고 UnderCoverCarry.default.ini에서 [Weapons.Categories]를 복사하세요.

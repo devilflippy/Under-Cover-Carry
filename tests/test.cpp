@@ -147,7 +147,7 @@ int main(int argc,char** argv){
  }
  // Neuf options indépendantes à la lecture, puis application des dépendances.
  const char* names[]={"Dissimulation","RaccourcisDissimulation","OeilBarre",
-                      "RappelCoffre","RappelAnticipeCoffre","AntiClignotement","UneSeuleArme","VetementRequis","ArmesCourtes"};
+                      "RappelCoffre","RappelAnticipeCoffre","LimiteRoue60","UneSeuleArme","VetementRequis","ArmesCourtes"};
  auto check=[](qmw::Options o,int bits){
   const bool active=(bits&1)!=0;
   assert(o.dissimulation==active);

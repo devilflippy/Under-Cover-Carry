@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Tasten neben geeigneten Feldern zeigen.
 OeilBarre|1|Verborgene Waffen mit einem durchgestrichenen Auge markieren.
 RappelCoffre|1|Waffen beim Nutzen des Kofferrauminventars zurückholen.
 RappelAnticipeCoffre|1|Schon am offenen Kofferraum zurückholen, eventuell auch bei anderen Fahrzeugen. Bei 0 erst nach Schließen des Inventars.
-AntiClignotement|1|Flackern im Rad bei etwa 60 Hz mindern. Andere Skripte können langsamer werden.
+LimiteRoue60|0|Flackern im Rad bei etwa 60 Hz mindern. Andere Skripte können langsamer werden.
 Active|1|Controller für diese Mod aktivieren.
 ArmesCourtes|1|Kurze Waffen als Grundlage. 0 deaktiviert Größen- und Kategoriefilter.
 Mit 1 kommen alle Modelle einer Kategorie hinzu. Bei 0 bleibt die Grundauswahl erhalten. In älteren INI-Dateien ArmesCourtes = 1 unter [Options.Concealment.Restrictions] ergänzen und [Weapons.Categories] aus UnderCoverCarry.default.ini kopieren.

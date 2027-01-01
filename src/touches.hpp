@@ -39,7 +39,7 @@ inline constexpr OptionPath kPaths[] = {
     {"Options.Concealment.Indicators", "Options", "OeilBarre"},
     {"Options.Concealment.Trunk", "Options", "RappelCoffre"},
     {"Options.Concealment.Trunk", "Options", "RappelAnticipeCoffre"},
-    {"Options.Display.FramePacing", "Options", "AntiClignotement"},
+    {"Options.Display.FramePacing", "Options", "LimiteRoue60"},
     {"Options.Controls.Controller", "Manette", "Active"},
 };
 // 0 ou 1. La nouvelle branche prime, avec repli sur les anciens fichiers.

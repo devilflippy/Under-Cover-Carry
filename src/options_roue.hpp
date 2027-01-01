@@ -26,13 +26,13 @@ struct Options {
         const bool rappel = active && lire("RappelCoffre");
         return {active, active && lire("RaccourcisDissimulation"),
                 active && lire("OeilBarre"),
-                rappel, rappel && lire("RappelAnticipeCoffre"), lire("AntiClignotement"),
+                rappel, rappel && lire("RappelAnticipeCoffre"), lire("LimiteRoue60"),
                 active && lire("UneSeuleArme"), active && lire("VetementRequis"),
                 active && lire("ArmesCourtes")};
     }
     static Options depuisIni(const char* ini) {
-        // Tout est actif par defaut, sauf l'option armes courtes.
-        Options result = charger([ini](const char* cle){ return touches::option(ini,"Options",cle,strcmp(cle,"ArmesCourtes")!=0); });
+        // Tout est actif par defaut, sauf l'option armes courtes et la limite a 60 images par seconde.
+        Options result = charger([ini](const char* cle){ return touches::option(ini,"Options",cle,strcmp(cle,"ArmesCourtes")&&strcmp(cle,"LimiteRoue60")); });
         if(result.armesCourtes)result.categories=Categories::charger(ini);
         // La liste courte remplace la mesure : jamais les deux a la fois.
         result.limiteTaille=result.dissimulation&&!result.armesCourtes&&touches::option(ini,kTaille,"LimiteTaille",true);

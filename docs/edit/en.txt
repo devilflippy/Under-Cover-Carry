@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Show shortcuts beside eligible slots.
 OeilBarre|1|Mark hidden guns with a crossed-out eye.
 RappelCoffre|1|Recall guns when using the trunk inventory.
 RappelAnticipeCoffre|1|Recall at an open trunk before the menu loads. Can trigger at another vehicle. Off waits for inventory close.
-AntiClignotement|1|Reduce wheel flicker at about 60 Hz. Other scripts may slow down.
+LimiteRoue60|0|Hold the game at about 60 FPS in the wheel, only if the mod flickers there.
 Active|1|Enable controller input for this mod.
 ArmesCourtes|1|Start with the short list. Set to 0 to ignore size and category filters.
 Set a category to 1 to add all its models. At 0, the original short list still applies. If upgrading an older INI, add ArmesCourtes = 1 under [Options.Concealment.Restrictions] and copy [Weapons.Categories] from UnderCoverCarry.default.ini.

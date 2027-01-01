@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Skróty przy dostępnych polach.
 OeilBarre|1|Przekreślone oko przy ukrytej broni.
 RappelCoffre|1|Przywrócenie broni przy użyciu ekwipunku w bagażniku.
 RappelAnticipeCoffre|1|Wcześniejszy zwrot przy otwartym bagażniku, także innego auta. Przy 0 dopiero po zamknięciu ekwipunku.
-AntiClignotement|1|Ograniczenie migotania koła przy około 60 Hz. Inne skrypty mogą zwolnić.
+LimiteRoue60|0|Ograniczenie migotania koła przy około 60 Hz. Inne skrypty mogą zwolnić.
 Active|1|Obsługa kontrolera w modzie.
 ArmesCourtes|1|Używa listy krótkiej broni. Wartość 0 wyłącza filtry rozmiaru i kategorii.
 Wpisz 1, aby dodać wszystkie modele z kategorii. Przy 0 zachowasz podstawowy wybór. W starszym INI dodaj ArmesCourtes = 1 w [Options.Concealment.Restrictions] i skopiuj [Weapons.Categories] z UnderCoverCarry.default.ini.

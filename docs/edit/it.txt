@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Mostra i tasti accanto agli spazi idonei.
 OeilBarre|1|Segnala le armi nascoste con un occhio barrato.
 RappelCoffre|1|Recupera le armi quando usi l’inventario del bagagliaio.
 RappelAnticipeCoffre|1|Anticipa il recupero a bagagliaio aperto, anche su un altro veicolo. Con 0 attendi la chiusura dell’inventario.
-AntiClignotement|1|Riduci lo sfarfallio della ruota a circa 60 Hz. Altri script possono rallentare.
+LimiteRoue60|0|Riduci lo sfarfallio della ruota a circa 60 Hz. Altri script possono rallentare.
 Active|1|Attiva il controller per questa mod.
 ArmesCourtes|1|Usa la lista delle armi corte. Con 0 ignora i filtri di dimensione e categoria.
 Imposta 1 per aggiungere tutti i modelli di una categoria. Con 0 resta la selezione di base. Nei vecchi INI aggiungi ArmesCourtes = 1 in [Options.Concealment.Restrictions] e copia [Weapons.Categories] da UnderCoverCarry.default.ini.

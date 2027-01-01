@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Afficher les raccourcis à côté des cases compatible
 OeilBarre|1|Signaler une arme cachée par un œil barré.
 RappelCoffre|1|Rappeler les armes à l’utilisation de l’inventaire du coffre.
 RappelAnticipeCoffre|1|Anticiper le rappel devant un coffre ouvert, parfois sur un autre véhicule. À 0, attendre la fermeture de l’inventaire.
-AntiClignotement|1|Réduire le scintillement de la roue à environ 60 Hz. D’autres scripts peuvent ralentir.
+LimiteRoue60|0|Limiter le jeu à environ 60 FPS dans la roue, seulement si le mod y scintille.
 Active|1|Activer les commandes à la manette pour ce mod.
 ArmesCourtes|1|Part de la liste courte. À 0, les filtres de taille et de catégorie sont ignorés.
 Mets une catégorie à 1 pour ajouter tous ses modèles. À 0, la sélection de base reste autorisée. Avec un ancien INI, ajoute ArmesCourtes = 1 sous [Options.Concealment.Restrictions] et copie [Weapons.Categories] depuis UnderCoverCarry.default.ini.

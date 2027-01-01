@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|在可用欄位旁顯示快速鍵。
 OeilBarre|1|用有斜線的眼睛標記隱藏的武器。
 RappelCoffre|1|使用後車廂武器清單時取回武器。
 RappelAnticipeCoffre|1|在開啟的後車廂旁提前取回，其他車輛也可能觸發。設為 0 時等到關閉清單。
-AntiClignotement|1|以約 60 Hz 減少輪盤閃爍，可能使其他指令碼變慢。
+LimiteRoue60|0|以約 60 Hz 減少輪盤閃爍，可能使其他指令碼變慢。
 Active|1|允許此模組使用控制器。
 ArmesCourtes|1|使用短型武器清單。設為 0 可關閉尺寸及類別限制。
 設為 1 可加入該類別的所有型號，0 保留基本清單。若使用舊版 INI，請在 [Options.Concealment.Restrictions] 下加入 ArmesCourtes = 1，並從 UnderCoverCarry.default.ini 複製 [Weapons.Categories] 區段。

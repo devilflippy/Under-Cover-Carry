@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Exibir atalhos junto aos espaços válidos.
 OeilBarre|1|Marcar armas escondidas com um olho riscado.
 RappelCoffre|1|Recuperar armas ao usar o inventário do porta-malas.
 RappelAnticipeCoffre|1|Antecipar a recuperação com o porta-malas aberto, até em outro veículo. Com 0, aguarda o fechamento do inventário.
-AntiClignotement|1|Reduzir a cintilação da roda a cerca de 60 Hz. Outros scripts podem ficar lentos.
+LimiteRoue60|0|Reduzir a cintilação da roda a cerca de 60 Hz. Outros scripts podem ficar lentos.
 Active|1|Ativar o controle para este mod.
 ArmesCourtes|1|Usa a lista de armas curtas. Com 0 ignora os filtros de tamanho e categoria.
 Use 1 para adicionar todos os modelos da categoria. Com 0 a seleção básica continua disponível. No INI antigo, adicione ArmesCourtes = 1 em [Options.Concealment.Restrictions] e copie [Weapons.Categories] de UnderCoverCarry.default.ini.

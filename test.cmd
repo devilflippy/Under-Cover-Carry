@@ -15,6 +15,6 @@ cl /nologo /utf-8 /std:c++20 /EHsc /O2 /MT /W4 /WX /D_CRT_SECURE_NO_WARNINGS /DN
 build\inventaire_test.exe || exit /b 1
 cd build
 tests.exe "%~dp0tests\wardrobe.ini" || exit /b 1
-tests.exe "%~dp0mods\UnderCoverCarry\UnderCoverCarry.default.ini" 255 || exit /b 1
-tests.exe "%~dp0tests\reglages-1.0.2.ini" 255 || exit /b 1
+tests.exe "%~dp0mods\UnderCoverCarry\UnderCoverCarry.default.ini" 223 || exit /b 1
+tests.exe "%~dp0tests\reglages-1.0.2.ini" 223 || exit /b 1
 exit /b 0

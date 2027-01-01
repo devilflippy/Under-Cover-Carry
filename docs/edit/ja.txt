@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|対象の枠の横に操作ボタンを表示する。
 OeilBarre|1|隠した武器に斜線付きの目を表示する。
 RappelCoffre|1|トランクの武器一覧の使用時に武器を戻す。
 RappelAnticipeCoffre|1|トランクを開けた段階で武器を戻す。他の車両でも作動する場合あり。0 では一覧を閉じた後に戻す。
-AntiClignotement|1|約 60 Hz でホイールのちらつきを抑える。他のスクリプトが遅くなる場合あり。
+LimiteRoue60|0|約 60 Hz でホイールのちらつきを抑える。他のスクリプトが遅くなる場合あり。
 Active|1|この MOD でコントローラーを使用する。
 ArmesCourtes|1|短い武器のリストを使用します。0 でサイズとカテゴリーの制限が解除されます。
 1 でカテゴリーの全モデルを追加し、0 で基本リストを維持します。以前の INI には [Options.Concealment.Restrictions] に ArmesCourtes = 1 を追加し、UnderCoverCarry.default.ini から [Weapons.Categories] をコピーしてください。

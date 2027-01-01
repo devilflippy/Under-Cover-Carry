@@ -20,7 +20,7 @@ RaccourcisDissimulation|1|Mostrar botones junto a las casillas válidas.
 OeilBarre|1|Marcar las armas ocultas con un ojo tachado.
 RappelCoffre|1|Recuperar armas al usar el inventario de la cajuela.
 RappelAnticipeCoffre|1|Anticipar la recuperación al abrir la cajuela, incluso en otro vehículo. Con 0 se espera al cierre del inventario.
-AntiClignotement|1|Reducir el parpadeo de la rueda a unos 60 Hz. Otros scripts pueden ralentizarse.
+LimiteRoue60|0|Reducir el parpadeo de la rueda a unos 60 Hz. Otros scripts pueden ralentizarse.
 Active|1|Activar el control para este mod.
 ArmesCourtes|1|Usa la lista corta. Con 0 se omiten los filtros de tamaño y categoría.
 El valor 1 añade todos los modelos de esa categoría. Con 0 se mantiene la selección básica. En un INI anterior añade ArmesCourtes = 1 en [Options.Concealment.Restrictions] y copia [Weapons.Categories] de UnderCoverCarry.default.ini.
